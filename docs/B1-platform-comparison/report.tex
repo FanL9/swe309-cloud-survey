@@ -1,0 +1,273 @@
+% LaTeX conversion of B1.docx.
+\section{B-I. Comparison of Cloud Hosting Approaches}
+
+Company A has only three IT staff, so the amount of server
+administration matters. This comparison uses Amazon EC2 (IaaS) and
+Google Cloud Run (serverless/PaaS) in Singapore, a nearby region for
+Malaysian users. Both services support a custom survey application, but
+they place different responsibilities on the customer. Table 1 compares
+their features using the vendors\textquotesingle{} technical
+documentation (Amazon Web Services, n.d.-a, n.d.-b, n.d.-c; Google
+Cloud, n.d.-a, n.d.-b, n.d.-c).
+
+\textbf{Table 1. Comparison of Amazon EC2 and Google Cloud Run}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2068}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3994}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3938}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Criteria}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Amazon EC2 (AWS)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Google Cloud Run}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Service model & IaaS & Serverless / PaaS \\
+OS and runtime & Company A maintains the VM OS, runtime and application.
+& Google maintains the hosting platform; Company A maintains application
+code and dependencies. \\
+Scaling & Auto Scaling requires configuration; a continuously running VM
+does not scale to zero on HTTP requests. & Automatically adds or removes
+service instances; can scale to zero when minimum instances = 0. \\
+Persistent storage & 20 GB EBS volume; DynamoDB Standard used as the
+comparison response store. & Firestore Standard proposed as the selected
+live response store. \\
+Identity and access & AWS IAM and security groups; staff login still
+needs application controls. & Google Cloud IAM and service accounts;
+staff login still needs application controls. \\
+Logging / monitoring & Amazon CloudWatch (requires appropriate
+configuration). & Cloud Logging and Cloud Monitoring. \\
+Deployment region & Singapore (ap-southeast-1); AWS Malaysia is an
+additional available region. & Singapore (asia-southeast1, Tier 2
+pricing). \\
+Operating effort & Higher: OS patching, runtime, scaling and failure
+recovery. & Lower: mainly code, configuration and data controls. \\
+Main cost drivers & EC2 running hours, EBS, IPv4, database requests and
+transfer. & CPU/memory usage, requests, Firestore operations and
+transfer. \\
+\end{longtable}
+}
+
+\emph{Note:} Information is based on official AWS and Google Cloud
+documentation (Amazon Web Services, n.d.-b, n.d.-c, n.d.-d; Google
+Cloud, n.d.-a, n.d.-b, n.d.-f).
+
+For cost comparison, the case assumes 500 normal submissions per day for
+30 days, plus one 10-minute campaign at 50 requests per second. This
+represents about 45,000 requests and 45,000 database writes per month.
+Each response is assumed to be 1 KB, with one later database read and
+approximately 0.05 GB of data in the first month. Both official
+calculator exports were checked on 23 November 2026, using Singapore and
+USD (Amazon Web Services, 2026; Google Cloud, 2026).
+
+The AWS export quotes USD 21.19 for one Linux t3.small EC2 instance with
+20 GB EBS and USD 0.04 for DynamoDB, a combined USD 21.23. At 100\%
+utilisation, the AWS calculator uses a standard 730-hour month. The
+export does not separately list a public IPv4 address, so one address is
+added at the published USD 0.005/hour rate: USD 3.65 (Amazon Web
+Services, n.d.-e). This gives a baseline estimate of USD 24.88.
+
+The Google Cloud CSV export reports USD 0.3535 for Cloud Run and USD 0
+for Firestore. Its calculator uses the nearest preset of 50,000 requests
+instead of the case\textquotesingle s 45,000, with 1 vCPU, 512 MiB, 200
+milliseconds per request and a minimum of zero instances. Firestore was
+entered as 1,500 daily reads and writes, so the CSV reflects an average
+day rather than the single campaign peak. Table 2 records the calculator
+amounts and the separate adjustments.
+
+\textbf{Table 2. Monthly Hosting Cost Comparison}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2469}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3827}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3704}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Cost item}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{AWS: EC2 + DynamoDB}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Google: Cloud Run + Firestore}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Region / pricing & Singapore / On-Demand & Singapore / request-based,
+Tier 2 \\
+Calculator workload & 1 Linux t3.small VM, 100\% utilisation
+(\textasciitilde730 h), 20 GB EBS; 0.05 GB database & 50,000
+requests/month, 1 vCPU, 512 MiB; 1,500 database reads and writes/day \\
+Compute + storage from export & EC2 including EBS: 21.19 & Cloud Run:
+0.3535 (displayed as 0.35) \\
+Live database from export & DynamoDB Standard: 0.04 & Firestore: 0.00
+under average-day inputs \\
+Exported calculator subtotal & 21.23 & 0.3535 (displayed as 0.35) \\
+Separate adjustment & One public IPv4: +3.65 (730 h × 0.005) & Peak-day
+excess Firestore writes: +0.0116235 (\textasciitilde0.012) \\
+Total baseline estimate & 24.88 & 0.3651235 (\textasciitilde0.37) \\
+\end{longtable}
+}
+
+\emph{Note:} The exported calculator subtotals are primary evidence; the
+adjustments were calculated separately and are not part of those
+exports. On the assumed campaign day, Firestore receives about 30,500
+writes, exceeding its 20,000 free daily writes by 10,500; at USD 0.1107
+per 100,000 additional writes, the difference is about USD 0.012 (Google
+Cloud, n.d.-e). The Google CSV uses 45,625 estimated operations because
+its monthly conversion differs slightly from the 30-day case assumption;
+its preset traffic shape also uses a one-hour spike, rather than the
+case\textquotesingle s 10-minute event. Neither estimate includes
+internet egress, backups, additional recovery infrastructure, taxes or
+three-year retention growth. Free-tier eligibility and other activity in
+the same billing account can change actual charges (Google Cloud,
+n.d.-d).
+
+Cloud Run is recommended because its automatic scaling and managed
+infrastructure fit Company A\textquotesingle s small IT team and brief
+traffic peaks. A low baseline estimate supports the choice, but the
+large price difference should not be treated as an equal-capacity
+benchmark: EC2 runs continuously with 2 vCPUs and 2 GiB RAM, while the
+Cloud Run example uses 1 vCPU and 512 MiB only as needed. EC2 offers
+more server control, but OS patching, scaling configuration and failure
+recovery would increase the workload of Company A\textquotesingle s
+three-person IT team. Cloud Run may also have a cold-start delay.
+Neither estimate represents a tested, highly available production
+system.
+
+The proposed region, release/configuration information,
+general-availability status and date checked are recorded in Table 3.
+These are planned services and pricing assumptions, not claims that
+Company A has already deployed or load-tested the application.
+
+\textbf{Table 3. Proposed Service Records}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3094}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1887}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3526}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Service and configuration}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Region}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Version / release; status}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Amazon EC2, t3.small Linux VM & ap-southeast-1 & Ubuntu Server 24.04 LTS
+(planned; not in calculator export); EC2 GA \\
+Amazon EBS gp3, 20 GB & ap-southeast-1 & gp3 volume type; GA \\
+Amazon DynamoDB Standard, On-Demand & ap-southeast-1 & Managed service
+(no customer-selected version); GA \\
+Google Cloud Run service; request-based & asia-southeast1 & Managed
+service (no fixed customer-selected platform release); GA \\
+Firestore (Standard pricing assumed) & asia-southeast1 & Standard
+edition; GA \\
+\end{longtable}
+}
+
+\textbf{References}
+
+Amazon Web Services. (2026, November 23). AWS Pricing Calculator: Amazon
+EC2 and DynamoDB estimate {[}PDF export supplied with this report{]}.
+
+Amazon Web Services. (n.d.-a). AWS Regions and Availability Zones.
+\url{https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html}
+
+Amazon Web Services. (n.d.-b). Choose your scaling method (EC2 Auto
+Scaling).
+\url{https://docs.aws.amazon.com/autoscaling/ec2/userguide/scaling-overview.html}
+
+Amazon Web Services. (n.d.-c). Identity and access management for Amazon
+EC2.
+\url{https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-iam.html}
+
+Amazon Web Services. (n.d.-d). Monitor your instances using CloudWatch.
+\url{https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-cloudwatch.html}
+
+Amazon Web Services. (n.d.-e). Amazon VPC pricing. Retrieved November
+23, 2026, from \url{https://aws.amazon.com/vpc/pricing/}
+
+Google Cloud. (2026, November 23). Google Cloud Pricing Calculator:
+Cloud Run and Firestore estimate {[}CSV export supplied with this
+report{]}. \url{https://cloud.google.com/products/calculator}
+
+Google Cloud. (n.d.-a). About instance autoscaling.
+\url{https://docs.cloud.google.com/run/docs/about-instance-autoscaling}
+
+Google Cloud. (n.d.-b). Access control with IAM.
+\url{https://docs.cloud.google.com/run/docs/securing/managing-access}
+
+Google Cloud. (n.d.-c). Cloud Run locations. Retrieved November 23,
+2026, from \url{https://docs.cloud.google.com/run/docs/locations}
+
+Google Cloud. (n.d.-d). Cloud Run pricing. Retrieved November 23, 2026,
+from \url{https://cloud.google.com/run/pricing}
+
+Google Cloud. (n.d.-e). Firestore pricing. Retrieved November 23, 2026,
+from \url{https://cloud.google.com/firestore/pricing}
+
+Google Cloud. (n.d.-f). Monitor health and performance.
+\url{https://docs.cloud.google.com/run/docs/monitoring}
+
+Mell, P., \& Grance, T. (2011). The NIST definition of cloud computing
+(NIST Special Publication 800-145). National Institute of Standards and
+Technology. \url{https://doi.org/10.6028/NIST.SP.800-145}
+
+\textbf{Appendix A. Pricing Calculator Evidence}
+
+The following values are taken from the actual exported calculator files
+dated 23 November 2026. Screenshots and exports are used as pricing
+evidence, not as proof of deployment or load testing.
+
+\textbf{A1. AWS Pricing Calculator PDF export (extract)}
+
+\includegraphics[width=0.92\linewidth,height=\textheight,keepaspectratio]{assets/aws-calculator.png}
+
+Source: AWS Pricing Calculator exported PDF, 23 November 2026; EC2/EBS
+USD 21.19, DynamoDB USD 0.04, subtotal USD 21.23. Public IPv4 is not
+itemised in this export.
+
+\textbf{A2. Google Cloud Pricing Calculator CSV export (verbatim numeric
+values)}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5555}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1852}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2593}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Exported service / SKU}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Quantity}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Exported USD}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Cloud Run --- Services CPU Tier 2 & 10,000,000 & 0.3360 \\
+Cloud Run --- Services Memory Tier 2 & 5,000,000 & 0.0175 \\
+Cloud Run --- Requests & 50,000 & 0.0000 \\
+Firestore --- reads, Singapore & 45,625 & 0.0000 \\
+Firestore --- writes, Singapore & 45,625 & 0.0000 \\
+Firestore --- deletes, Singapore & 0 & 0.0000 \\
+Firestore --- storage, Singapore (GiB) & 0.05 & 0.0000 \\
+Total from export & --- & 0.3535 \\
+\end{longtable}
+}

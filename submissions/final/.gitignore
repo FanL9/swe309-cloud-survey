@@ -1,0 +1,8 @@
+# Build LaTeX previews locally. Keep the paper directory source-only.
+*.pdf
+*.aux
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz

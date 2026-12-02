@@ -8,5 +8,5 @@
 
 ## 当前文件
 
-- `report.md`：C-I 原型部分的报告正文（英文，约 290 词）及参考文献。
+- [report.tex](report.tex)：C-I 原型部分的 LaTeX 正文及参考文献。原始 [report.md](report.md) 保留。
 - 证据和图注见 `evidence/C1/README.md`。

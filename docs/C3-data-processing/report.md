@@ -178,7 +178,7 @@ To run the tests alone after configuring Java and Python as above:
 | Actual sanitized command output and edge-test results | [run.txt](../../evidence/C3/run.txt) |
 | Automated comparisons and observed versions | [verification.json](../../evidence/C3/verification.json) |
 | Upstream revision and protected-file check | [sync-check.json](../../evidence/C3/sync-check.json) |
-| PDF report and its builder | `docs/C3-data-processing/c3-working-notes.pdf`, `build_notes.py` |
+| LaTeX report and supporting material | [report.tex](report.tex), [appendix.tex](appendix.tex) |
 
 Paths in the table are repository-relative. The CSVs and text records are primary
 evidence, not synthetic terminal screenshots. To reproduce: run
@@ -195,13 +195,8 @@ Do not substitute this C-II packet for the complete 2,250-2,750-word group repor
 signed contribution record or marking rubric. C-I prototype/XMDrive/cloud evidence
 belongs to C1/C2 and was not modified or marked complete by this work.
 
-## PDF build
+## LaTeX source
 
-The PDF contains results, the Table 2 trace, the complete row audit, runtime evidence, references and the executed program appendix. After successful verification:
-
-```powershell
-.venv/c3-runtime/Scripts/python.exe -m pip install reportlab==4.4.9
-.venv/c3-runtime/Scripts/python.exe docs/C3-data-processing/build_notes.py
-```
-
-[Open the C-II PDF report](c3-working-notes.pdf).
+[Member 3's LaTeX entry point](../../submissions/final/member3/main.tex)
+includes the C-II results and reproduction notes. The trace, row audit,
+runtime evidence and executed program are linked above.

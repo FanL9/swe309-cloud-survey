@@ -1,0 +1,23 @@
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=22mm]{geometry}
+\usepackage{array,booktabs,calc,graphicx,longtable,tabularx,tikz}
+\usetikzlibrary{arrows.meta,backgrounds,calc}
+\usepackage[font=small,labelfont=bf]{caption}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\newif\ifcountonly
+% Pandoc uses this counter for uncaptioned tables with manual source labels.
+\newcounter{none}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\IfFileExists{fvextra.sty}{%
+  \usepackage{fvextra}%
+  \RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines=true,fontsize=\small}%
+}{%
+  \usepackage{fancyvrb}%
+  \DefineVerbatimEnvironment{verbatim}{Verbatim}{fontsize=\scriptsize}%
+}

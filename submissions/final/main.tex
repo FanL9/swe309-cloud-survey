@@ -1,0 +1,28 @@
+\documentclass[a4paper,11pt]{article}
+\input{latex-preamble.tex}
+\graphicspath{{../../docs/B1-platform-comparison/}}
+% The B-II section also compiles from Member 2's original standalone project.
+\makeatletter
+\def\input@path{{member2/latex/}}
+\makeatother
+\title{SWE309 Cloud Survey Platform}
+\author{Group 12}
+\date{}
+
+\begin{document}
+\maketitle
+\input{../../docs/A1-cloud-concepts/report.tex}
+\input{member2/latex/sections/a2.tex}
+\input{../../docs/A3-foundational-systems/report.tex}
+\input{../../docs/B1-platform-comparison/report.tex}
+\suppressfloats[t]
+\input{member2/latex/sections/b2.tex}
+\input{../../docs/C1-system-implementation/report.tex}
+\input{../../docs/C2-cloud-deployment/report.tex}
+\input{../../docs/C3-data-processing/report.tex}
+\input{member2/latex/references.tex}
+\clearpage
+\appendix
+\section{C-II supporting material}
+\input{../../docs/C3-data-processing/appendix.tex}
+\end{document}
