@@ -17,7 +17,7 @@ title/.style={font=\sffamily\fontsize{8}{9.5}\selectfont,text=black,fill=white,i
 \draw[boundary,draw=violet!55,fill=violet!3] (6.1,.55) rectangle (10.1,5.0);
 \end{scope}
 \node[title,anchor=west] at (3.45,9.3) {Google Cloud project};
-\node[title,anchor=west] at (11.3,8.8) {Private SQL access};
+\node[title,anchor=west] at (11.3,8.8) {Firestore access (IAM)};
 \node[title,anchor=west,text=violet!75!black] at (6.4,.86) {Daily Cloud Run job};
 \node[box,minimum width=2.5cm,minimum height=1.25cm] (respondent) at (1.4,8.5)
 {\textbf{Respondent}\\500/day; 1 KB\\Peak 50 req/s; 10 min};
@@ -27,12 +27,12 @@ title/.style={font=\sffamily\fontsize{8}{9.5}\selectfont,text=black,fill=white,i
 {\textbf{HTTPS endpoint}\\Cloud Run ingress};
 \node[box,minimum width=3cm,minimum height=1.5cm] (app) at (8,7.5)
 {\textbf{Cloud Run application}\\Validate; authorise\\Persist; retrieve};
-\node[box,minimum width=3.5cm,minimum height=1.5cm] (sql) at (13.3,7.5)
-{\textbf{Cloud SQL}\\PostgreSQL 17\\Live store; regional HA};
+\node[box,minimum width=3.5cm,minimum height=1.5cm] (firestore) at (13.3,7.5)
+{\textbf{Firestore Standard}\\Native mode\\Live response documents};
 \node[box,minimum width=2.5cm,minimum height=1.35cm] (scheduler) at (4.3,2.45)
 {\textbf{Cloud Scheduler}\\00:15\\Asia/Kuala\_Lumpur};
 \node[box,minimum width=3.1cm,minimum height=1cm] (export) at (8,4.1)
-{\textbf{Snapshot export}};
+{\textbf{Previous-day CSV export}};
 \node[box,minimum width=3.1cm,minimum height=1.2cm] (spark) at (8,1.8)
 {\textbf{PySpark 3.5.7}\\Validate; deduplicate; count};
 \node[box,minimum width=3.5cm,minimum height=1cm] (csv) at (13.3,4.1)
@@ -42,9 +42,9 @@ title/.style={font=\sffamily\fontsize{8}{9.5}\selectfont,text=black,fill=white,i
 \draw[data] (respondent.east) -- (4.6,8.5) -- (endpoint.north);
 \draw[both] (staff.east) -- (3.0,6.35) -- (3.0,7.5) -- (endpoint.west);
 \draw[both] (endpoint.east) -- (app.west);
-\draw[both] (app.east) -- node[flowlabel,above=3pt] {SQL/TLS} (sql.west);
-\draw[data] (sql.south) -- (13.3,5.55) --
-node[flowlabel,above=3pt] {snapshot} (8,5.55) -- (export.north);
+\draw[both] (app.east) -- node[flowlabel,above=3pt] {HTTPS / IAM} (firestore.west);
+\draw[data] (firestore.south) -- (13.3,5.55) --
+node[flowlabel,above=3pt] {day-range query} (8,5.55) -- (export.north);
 \draw[control] (scheduler.east) -- (5.72,2.45) --
 node[flowlabel,left=3pt,pos=.7] {OAuth} (5.72,4.1) -- (export.west);
 \draw[data] (export.east) -- (csv.west);

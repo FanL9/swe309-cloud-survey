@@ -44,15 +44,12 @@ C1 每日报告页已接入：读取 `rating,count` 格式的 CSV（即 C3 现�
 | `SECRET_KEY` | 开发环境随机生成 | 会话签名密钥，生产环境必须设置，放在密钥管理服务里；多实例必须相同 | 现在（员工登录已上线） |
 | `STAFF_USERNAME` | 空 | 员工后台用户名；生产环境未设置则后台不可用 | 现在 |
 | `STAFF_PASSWORD_HASH` | 空 | 员工密码的哈希值（不存明文），在 `app/` 下运行 `python hash_password.py` 生成；放在密钥管理服务里 | 现在 |
-| `STORAGE_BACKEND` | `sqlite` | 存储后端；`firestore` 为预留值，尚未实现 | 若改用 Firestore |
+| `STORAGE_BACKEND` | `sqlite` | 存储后端；`firestore` 为预留值，尚未实现 | 部署 Cloud Run 前 |
 | `C3_COUNTS_PATH` | 空（开发环境默认读取仓库中的 C3 结果） | C3 聚合结果 CSV 路径；云上未设置时报告页显示“未配置” | 可选 |
 
-### 已知限制（需 C2 决定）
+### 已知限制与生产存储
 
-Cloud Run 的实例磁盘是临时的，实例重启或缩到零后 SQLite 数据会丢失。若在 Cloud Run 上演示，需要：
-1. 接受数据不持久（仅演示用），或
-2. 改用 Firestore（B1 推荐的存储），需在 `backend/storage.py` 增加一个实现，路由代码不用改，或
-3. 选用带持久磁盘的平台（如 PythonAnywhere 免费版、Azure App Service）。
+Cloud Run 的实例磁盘是临时的。B-I、B-II 和 C-I 的生产方案使用 Firestore Standard（Native mode）。部署前须实现 Firestore 存储适配器并验证查询和导出。当前本地与 PythonAnywhere 演示仍使用 SQLite。
 
 ## B1/B2 ↔ C2
 

@@ -92,8 +92,8 @@ Design calculation (not measured; see E12):
 
 - Peak arrival rate 50 req/s for 600 s gives 30,000 requests.
 - At 0.5 s per request, required concurrency is 25.
-- The B2 Cloud Run design provides 4 instances x 20 concurrency = 80, which absorbs the peak with headroom.
-- Database connections: 5 per instance x 4 = 20, within the Cloud SQL connection limit.
+- The B-II Cloud Run design allows up to 4 instances x 20 concurrency = 80 theoretical slots. This does not verify throughput.
+- Firestore peak planning assumes up to 50 document writes per second if every peak request is a valid submission. Monitor reads, writes, latency and errors.
 
 Applied on the live deployment:
 
@@ -134,8 +134,8 @@ Evidence: E05.
 ## 8. Remaining Dependencies
 
 - The application runtime, entry point, health endpoint and environment variable names are confirmed and recorded in `deployment-basics.md`.
-- The production platform decision still depends on B1/B2: the report presents Cloud Run as the production design and PythonAnywhere as the verification environment.
-- Any move to Cloud Run requires a storage backend other than SQLite; `STORAGE_BACKEND=firestore` is currently a reserved value with no implementation behind it.
+- B-I and B-II select Cloud Run with Firestore for production. PythonAnywhere remains the verification environment.
+- The Cloud Run plan requires the Firestore adapter. `STORAGE_BACKEND=firestore` is currently reserved, and the adapter remains planned.
 
 ## 9. Gaps and Improvements
 

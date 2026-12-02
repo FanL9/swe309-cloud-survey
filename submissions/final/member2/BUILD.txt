@@ -10,9 +10,9 @@ Optional audit:
 
 The paper uses newtxtext/newtxmath, geometry, booktabs, tabularx, caption, hyperref and TikZ.
 Only the diagram uses colour. The paper is proposed design work, not a deployment claim.
-Course-scope conservative count: 696, excluding table bodies and references per assignment p.5.
+Course-scope conservative count: 670, excluding table bodies and references per assignment p.5.
 This additionally counts headings, captions, figure words, numeric citations and page numbers.
-Full PDF displayed tokens including tables/references: 921. These two scopes must not be confused.
+Full PDF displayed tokens including tables/references: 831. These two scopes must not be confused.
 The optional audit/source register is supporting material, not extra paper prose.
 Other group tasks, genuine evidence and signed contributions remain team responsibilities.
 The assignment prohibits AI-generated writing; no authorship or detector-score guarantee is made.

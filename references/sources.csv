@@ -3,12 +3,11 @@ A2,NIST cloud reference architecture,https://www.nist.gov/publications/nist-clou
 A2,XMUM LINC Online Storage,https://linc.xmu.edu.my/online-storage/,Managed service; version undisclosed,Hosting undisclosed,2026-11-18,Public university documentation,5 GB; campus login; browser and off-campus access; deployment inference only
 B2,Cloud Run autoscaling,https://docs.cloud.google.com/run/docs/about-instance-autoscaling,Managed service; GA,asia-southeast1,2026-11-18,GA,Scale to zero; instance maximum may briefly be exceeded
 B2,Cloud Run locations,https://docs.cloud.google.com/run/docs/locations,Managed service; GA,asia-southeast1,2026-11-18,GA,Singapore selected; standard HTTPS endpoint
-B2,Cloud SQL versions,https://docs.cloud.google.com/sql/docs/postgres/db-versions,PostgreSQL 17; provider-managed minor,asia-southeast1,2026-11-18,GA,Selected major version; not a deployment claim
-B2,Cloud SQL high availability,https://docs.cloud.google.com/sql/docs/postgres/high-availability,Enterprise; regional HA; GA,asia-southeast1,2026-11-18,GA,Zonal failure; backups and PITR; not regional disaster recovery
-B2,Cloud SQL editions,https://docs.cloud.google.com/sql/docs/postgres/choose-edition,Enterprise explicitly selected,asia-southeast1,2026-11-18,GA,Avoid assuming default edition
-B2,Cloud SQL locations,https://docs.cloud.google.com/sql/docs/postgres/locations,Managed service; GA,asia-southeast1,2026-11-18,GA,Singapore availability
-B2,Cloud Run SQL connections,https://docs.cloud.google.com/sql/docs/postgres/connect-run,Private IP; GA,asia-southeast1,2026-11-18,GA,VPC route and TLS configuration
-B2,Direct VPC egress,https://docs.cloud.google.com/run/docs/configuring/vpc-direct-vpc,Managed feature; GA,asia-southeast1,2026-11-18,GA,App and job private SQL access
+B2,Firestore locations,https://docs.cloud.google.com/firestore/native/docs/locations,"Standard edition, Native mode",asia-southeast1,2026-12-02,GA,Proposed Singapore regional document database
+B2,Firestore server-client IAM,https://docs.cloud.google.com/firestore/native/docs/security/iam,Managed IAM,asia-southeast1,2026-12-02,GA,Separate runtime and job identities
+B2,Firestore disaster recovery,https://docs.cloud.google.com/firestore/native/docs/disaster-recovery,Managed replication and scheduled backups,asia-southeast1,2026-12-02,GA,Regional replication and backup address different failures
+B2,Authenticate to Firestore,https://docs.cloud.google.com/firestore/native/docs/authentication,Application Default Credentials,asia-southeast1,2026-12-02,GA,Use attached Cloud Run service account with the server client
+B2,Firestore pricing,https://cloud.google.com/firestore/pricing,Standard edition,asia-southeast1,2026-12-02,GA,Include dashboard queries and daily export reads
 B2,Scheduled Cloud Run jobs,https://docs.cloud.google.com/run/docs/execute/jobs-on-schedule,Cloud Run jobs; GA,asia-southeast1,2026-11-18,GA,Cloud Scheduler OAuth jobs API invocation
 B2,Cloud Scheduler locations,https://docs.cloud.google.com/scheduler/docs/locations,Managed service; GA,asia-southeast1,2026-11-18,GA,Proposed 00:15 Asia/Kuala_Lumpur schedule
 B2,Cloud Storage locations,https://docs.cloud.google.com/storage/docs/locations,Standard regional buckets; GA,asia-southeast1,2026-11-18,GA,Private CSV and summary objects

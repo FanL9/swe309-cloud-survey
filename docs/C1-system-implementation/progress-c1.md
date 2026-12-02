@@ -21,8 +21,8 @@ About 220 words; the leader can shorten or merge it into the group table.
 ## Problems encountered
 
 - Cloud Run's disk is temporary, so SQLite data would be lost on restart.
-  Storage is isolated in one module; C2 must choose Firestore or a platform
-  with a persistent disk.
+  The Cloud Run plan selects Firestore. The current SQLite prototype still
+  needs a Firestore storage adapter before a production deployment.
 - No Docker on the local machine: solved by building and testing the image on
   GitHub Actions.
 
@@ -30,6 +30,6 @@ About 220 words; the leader can shorten or merge it into the group table.
 
 | Action | Owner | Target |
 |---|---|---|
-| Support the C2 deployment; add a Firestore store if C2 chooses it | Member 4, with Member 5 | 10 Dec |
+| Specify the Firestore adapter for the planned Cloud Run deployment | Member 4, with Member 5 | 10 Dec |
 | Prepare the live demo and a backup screen recording | Member 4 | 20 Dec |
 | Final check of the C-I write-up against the deployed version | Member 4 | 22 Dec |

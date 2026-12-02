@@ -22,7 +22,7 @@
 
 - 已演示：本地 Flask/SQLite、PythonAnywhere 部署、CSV 手动上传 XMDrive、单机 PySpark `local[2]` 处理和后台读取已有批处理结果。
 - 拟采用的生产托管平台：Google Cloud Run，公有云/serverless PaaS，Singapore `asia-southeast1`。
-- 存储尚待统一：B-I 推荐 Firestore，旧 B-II 文档使用 Cloud SQL。当前进度报告以 Firestore 为暂定方案，需确认后统一原文、架构图、成本和部署计划；尚未实现 Firestore 后端。
+- 生产方案统一为 Cloud Run + Firestore Standard（Native mode，Singapore），私有 Cloud Storage 存放按日导出和统计文件。B-I、B-II、架构图与 C-I 部署计划采用同一选型。Firestore 后端和定时导出仍为计划。
 - 尚未演示：Cloud Run 实际部署、生产峰值容量、自动每日导出/调度，以及完整的按日 C1 → C3 → 报表流程。现有看板能读取结果文件，不等于自动管线已经完成。
 - 作业必需的是本地原型、XMDrive 证据和云部署计划；实际公有云部署是可选补充，不要求购买云服务。自动管线和托管存储迁移属于计划或增强内容。
 
@@ -32,7 +32,7 @@
 
 | 目标日期 | 主要负责人 | 已遇问题 / 下一步 | 风险与应对 |
 |---|---|---|---|
-| 11 月 27 日 | Fan Li | 解决 Firestore/Cloud SQL 文档不一致，统一 B-I、B-II、架构图及 C2 计划。 | 避免按不同设计实施；确定存储后联合检查成本和访问控制。 |
+| 已完成 | Fan Li | Firestore 已定为生产存储，B-I、B-II、架构图与 C2 计划已对齐。 | 实施前核查额外读取成本和服务账号权限。 |
 | 11 月 30 日 | Li Jingqi | 归档两家厂商原始计算器导出，核对 B-I 的 Firestore 输入。 | 避免低估费用；保留日期、区域、假设与未计入项目。 |
 | 12 月 10 日 | Cheng Shaozhe | Cloud Run 的临时磁盘不能持久保存本地 SQLite；制定外部存储和备份方案。 | 防止数据丢失；使用外部存储并验证重启持久化。 |
 | 12 月 12 日 | Wang Zhaoyang | C3 未按日期过滤；使用按日 C1 导出，核对员工报表集成。 | 防止每日统计范围错误；与独立手算核对。 |
