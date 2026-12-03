@@ -7,6 +7,22 @@
 {% block content %}
 {% set diff = today_total - yesterday_total %}
 
+<div class="card mb-4">
+  <div class="card-body px-4 py-3 d-flex flex-wrap align-items-center gap-2 small">
+    <span class="fw-bold" style="color: var(--ink)">Automated daily job</span>
+    {% if job.last_day %}
+    <span class="text-secondary">· latest report: <a href="{{ url_for('staff.report', date=job.last_day.isoformat()) }}">{{ job.last_day.isoformat() }}</a></span>
+    {% else %}
+    <span class="text-secondary">· no daily report yet</span>
+    {% endif %}
+    {% if job.late %}
+    <span class="text-warning fw-semibold ms-auto">Yesterday's report is missing: check the scheduled task log.</span>
+    {% else %}
+    <span class="text-success fw-semibold ms-auto">Up to date</span>
+    {% endif %}
+  </div>
+</div>
+
 <div class="bento bento-dash">
 
   <section class="tile tile-solid tone-brand a-hero">

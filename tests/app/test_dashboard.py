@@ -126,6 +126,7 @@ def test_report_for_specific_day(client, app):
 def test_report_shows_c3_batch(tmp_path):
     (tmp_path / "counts.csv").write_text("rating,count\nGood,7\nOK,2\nPoor,1\n", encoding="utf-8")
     app = create_app({"DATABASE_PATH": str(tmp_path / "s.db"), "LOG_FILE": "",
+                      "REPORT_DIR": str(tmp_path / "reports"),
                       "C3_COUNTS_PATH": str(tmp_path / "counts.csv")})
     client = app.test_client()
     _login(client)

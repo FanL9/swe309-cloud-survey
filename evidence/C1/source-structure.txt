@@ -5,8 +5,10 @@ app/   (Flask application, deploy root)
   app/README.md
   app/backend/README.md
   app/backend/__init__.py
+  app/backend/aggregate.py
   app/backend/auth.py
   app/backend/config.py
+  app/backend/daily.py
   app/backend/export.py
   app/backend/logging_setup.py
   app/backend/reports.py
@@ -14,6 +16,7 @@ app/   (Flask application, deploy root)
   app/backend/staff.py
   app/backend/storage.py
   app/backend/validation.py
+  app/daily_job.py
   app/export_csv.py
   app/frontend/README.md
   app/frontend/static/css/theme.css
@@ -41,6 +44,7 @@ app/   (Flask application, deploy root)
 tests/app/
   tests/app/README.md
   tests/app/conftest.py
+  tests/app/test_daily.py
   tests/app/test_dashboard.py
   tests/app/test_staff.py
   tests/app/test_survey.py

@@ -92,8 +92,13 @@
   <div class="col-12 col-xl-5">
     <div class="card h-100">
       <div class="card-header px-4 pt-4 pb-0">
+        {% if batch_is_daily %}
+        <h2 class="h6 fw-bold mb-0">Daily batch result · {{ day }}</h2>
+        <p class="small text-secondary mb-0">Automated daily job: cleaned count of this day's exported CSV, not live data</p>
+        {% else %}
         <h2 class="h6 fw-bold mb-0">Batch result (C3, PySpark)</h2>
-        <p class="small text-secondary mb-0">Cleaned rating count from the exported CSV, not live data</p>
+        <p class="small text-secondary mb-0">Whole exported file, not filtered to {{ day }}; no daily job result for this day yet</p>
+        {% endif %}
       </div>
       <div class="card-body px-4 pb-4">
         {% if batch.error %}
@@ -111,10 +116,19 @@
         {% if batch.cleaning %}
         <p class="small text-secondary mb-1">
           {{ batch.cleaning.input_rows }} input rows → {{ batch.cleaning.accepted }} accepted,
-          {{ batch.cleaning.duplicate }} duplicates and {{ batch.cleaning.invalid_rating }} invalid ratings removed.
+          {{ batch.cleaning.duplicate }} duplicates, {{ batch.cleaning.invalid_rating }} invalid ratings
+          and {{ batch.cleaning.invalid_id or 0 }} missing IDs removed.
         </p>
         {% endif %}
+        {% if batch_is_daily %}
+        <p class="small mb-1 {{ 'text-secondary' if batch_matches_live else 'text-warning' }}">
+          {% if batch_matches_live %}Matches the live counts above.{% else %}Differs from the live counts above: responses changed after the job ran.{% endif %}
+        </p>
+        <p class="small text-secondary mb-0">Engine: {{ batch.engine }} · generated {{ batch.generated_at.strftime("%Y-%m-%d %H:%M") }} MYT
+          {% if daily_csv %}· <a class="no-print" href="{{ url_for('staff.daily_csv', day=day) }}">Download the exported CSV</a>{% endif %}</p>
+        {% else %}
         <p class="small text-secondary mb-0">Source: <span class="mono">{{ batch.file }}</span> · generated {{ batch.generated_at.strftime("%Y-%m-%d %H:%M") }} MYT</p>
+        {% endif %}
         {% endif %}
       </div>
     </div>

@@ -1,18 +1,24 @@
-"""Read the C3 batch result (PySpark rating counts) for the report page.
+"""Read batch results (rating counts) for the report page.
 
-C3 writes `counts.csv` (rating,count) and, next to it, `summary.json` with the
-cleaning totals. The path comes from C3_COUNTS_PATH. In development, if it is
-unset, the repository copy under data/aggregated/c3/extended/ is used.
+Two sources, both a `counts.csv` (rating,count) with `summary.json` next to it:
+
+- the automated daily job (daily_job.py) writes REPORT_DIR/YYYY-MM-DD/ for each
+  day; the report page shows that day's result when it exists;
+- otherwise the page falls back to the C3 PySpark result named by
+  C3_COUNTS_PATH (in development, if unset, the repository copy under
+  data/aggregated/c3/extended/), which covers a whole exported file.
+
 These figures are batch results over an exported file, not live data.
 """
 
 import csv
 import json
 import logging
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from .config import APP_DIR
+from .daily import report_dir, report_days
 from .logging_setup import LOGGER_NAME
 from .storage import MYT
 from .validation import RATINGS
@@ -55,6 +61,9 @@ def load_c3_batch(path):
         "file": Path(path).name,
         "generated_at": None,
         "cleaning": None,
+        "day": None,
+        "engine": None,
+        "scope": None,
     }
     summary_path = Path(path).with_name("summary.json")
     if summary_path.exists():
@@ -62,6 +71,7 @@ def load_c3_batch(path):
             summary = json.loads(summary_path.read_text(encoding="utf-8"))
             result["cleaning"] = {k: summary.get(k) for k in
                                   ("input_rows", "accepted", "duplicate", "invalid_rating", "invalid_id")}
+            result.update({k: summary.get(k) for k in ("day", "engine", "scope")})
             stamp = summary.get("generated_at_utc")
             if stamp:
                 result["generated_at"] = datetime.fromisoformat(stamp).astimezone(MYT)
@@ -71,6 +81,21 @@ def load_c3_batch(path):
         mtime = Path(path).stat().st_mtime
         result["generated_at"] = datetime.fromtimestamp(mtime, timezone.utc).astimezone(MYT)
     return result
+
+
+def load_daily_batch(config, day):
+    """The automated daily result for `day` (a date), or None if there is none."""
+    path = report_dir(config, day) / "counts.csv"
+    if not path.is_file():
+        return None
+    return load_c3_batch(path)
+
+
+def daily_job_status(config, today):
+    """Last day the daily job produced, and whether yesterday's result is missing."""
+    days = report_days(config)
+    last = days[-1] if days else None
+    return {"last_day": last, "late": last is None or last < today - timedelta(days=1)}
 
 
 def percentages(counts):

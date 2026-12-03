@@ -35,6 +35,28 @@ remains Google Cloud Run.
 8. Verify: `GET /health`, submit one response, open `/staff/`, reload again and
    confirm the response count is unchanged.
 
+## Daily job (Scheduled task)
+
+The daily batch runs automatically as a PythonAnywhere **Scheduled task**:
+it exports yesterday's responses to `app/instance/exports/daily/`, counts them
+with the C3 rules and writes `app/instance/reports/<day>/`, which the staff
+report page shows for that day. The dashboard warns if yesterday's result is
+missing.
+
+1. **Tasks** tab -> create a daily scheduled task at **16:15** (task times are
+   in UTC; 16:15 UTC = 00:15 Malaysia time).
+2. Command (one line):
+   `cd /home/CHANGXUZHU/swe309-cloud-survey-main/app && /home/CHANGXUZHU/.virtualenvs/survey-env/bin/python daily_job.py --catch-up 7`
+3. Run the same command once in a Bash console and check that it prints
+   `daily job finished day=...`; open `/staff/report?date=<yesterday>` and
+   confirm the "Daily batch result" card and the dashboard's "Up to date".
+
+The task needs no environment variables: the database, export and report
+paths default to the same `app/instance/` folder that the web app uses.
+`--catch-up 7` also fills in any day missed in the last week. Check the Tasks
+tab for the free plan's current allowance and renewal rules before relying on
+it (recheck: <https://help.pythonanywhere.com/pages/ScheduledTasks/>).
+
 ## Configuration
 
 Environment variables are set in the platform WSGI file only, never in the repository.

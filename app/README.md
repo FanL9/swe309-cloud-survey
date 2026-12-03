@@ -16,6 +16,8 @@ app/
 │   ├── validation.py   评分校验（只接受 Good / OK / Poor）
 │   ├── storage.py      存储层（当前为 SQLite；以后可加 Firestore）
 │   ├── export.py       CSV 导出
+│   ├── daily.py        每日任务：按天导出、计数、写入 REPORT_DIR/日期/
+│   ├── aggregate.py    与 C3 相同规则的清洗计数（纯 Python）
 │   └── logging_setup.py
 ├── frontend/
 │   ├── templates/      页面模板（partials/head.html 统一引入样式；staff/ 为后台页面）
@@ -27,6 +29,7 @@ app/
 ├── run.py              本地启动
 ├── wsgi.py             生产服务器入口（gunicorn）
 ├── export_csv.py       导出 CSV 的命令
+├── daily_job.py        自动每日任务：导出前一天 CSV、清洗计数、发布到报告页
 ├── hash_password.py    生成员工密码哈希
 ├── seed_demo.py        生成演示用合成数据（仅开发环境）
 ├── requirements.txt    运行依赖
@@ -65,6 +68,7 @@ python run.py
 | GET | `/staff/lookup?id=` | 按完整 ID 跳到详情页 |
 | GET | `/staff/responses/<response_id>` | 单条记录详情（客服查询） |
 | GET | `/staff/export.csv` | 下载 CSV |
+| GET | `/staff/daily/<YYYY-MM-DD>.csv` | 下载每日任务导出的当天 CSV |
 | POST | `/staff/logout` | 退出登录 |
 
 用 PowerShell 测试非法评分被拒绝：
@@ -123,3 +127,20 @@ python -m pytest ..\tests\app
 ## 部署
 
 启动命令、端口、环境变量和健康检查见 `coordination/interfaces.md` 的 “C1 → C2” 一节。
+
+## 自动每日任务
+
+`daily_job.py` 每天运行一次（PythonAnywhere 的 Scheduled task，或拟议设计中由 Cloud Scheduler 触发的 Cloud Run job），无需人工操作：
+
+1. 导出前一天（马来西亚时间）的回复到 `instance/exports/daily/responses-YYYY-MM-DD.csv`；
+2. 按 C3 规则清洗计数（每个 ID 只取第一条，评分必须精确为 Good/OK/Poor）；
+3. 结果写入 `instance/reports/YYYY-MM-DD/`，员工报告页自动显示该日结果，并与实时数据核对；看板显示任务是否按时完成。
+
+```bash
+python daily_job.py                    # 前一天
+python daily_job.py --date 2026-11-23  # 指定日期（重跑会覆盖）
+python daily_job.py --catch-up 7       # 前一天，以及近 7 天里缺失的日期
+python daily_job.py --engine spark     # 改用 C3 的 PySpark 作业（需要 pyspark 和 Java）
+```
+
+默认计数引擎是纯 Python：PythonAnywhere 免费版无法运行 Spark，而且每天约 500 条回复，单进程足够。它与 PySpark 作业使用同一组参考数据测试（`tests/app/test_daily.py`），结果一致。上传 XMDrive 仍是手动步骤（作业要求的证据）；拟议的云端设计中由 Cloud Storage 存储桶替代。

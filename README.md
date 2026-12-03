@@ -9,7 +9,7 @@
 | A-I、B-I | Li Jingqi | NIST 概念分析、EC2 与 Cloud Run 比较、区域成本表与推荐初稿：[A-I](docs/A1-cloud-concepts/A1.docx)、[B-I](docs/B1-platform-comparison/B1.docx)。原始价格计算器导出文件仍需集中归档。 |
 | A-II、B-II | Fan Li | 云参与者与服务模型、架构、安全、弹性及 OpenStack 替代方案初稿：[论文 LaTeX](submissions/final/member2/latex/main.tex)、[图源](diagrams/member2/)。已整理本地进度报告并核对作业要求和仓库证据，提交版尚待上传。 |
 | A-III、C3 | Wang Zhaoyang | 基础系统研究、手算与 PySpark 作业完成。Table 2 的 Good/OK/Poor 为 5/3/2；扩展数据 40 条，接受 30 条（12/10/8），排除 5 条重复及 5 条无效评分：[手算](docs/C3-data-processing/hand-trace.md)、[运行验证](evidence/C3/verification.json)。 |
-| C1 | Cheng Shaozhe | Flask/SQLite 原型、评分校验、重启持久化、日志、CSV 导出与 XMDrive 上传、员工后台及批处理结果展示：[证据](evidence/C1/README.md)。[测试记录](evidence/C1/pytest-output.txt)显示 70 项通过；[CI](.github/workflows/c1-app.yml)包含测试和 Docker 构建检查。 |
+| C1 | Cheng Shaozhe | Flask/SQLite 原型、评分校验、重启持久化、日志、CSV 导出与 XMDrive 上传、员工后台及批处理结果展示：[证据](evidence/C1/README.md)。[测试记录](evidence/C1/pytest-output.txt)显示 85 项通过；[CI](.github/workflows/c1-app.yml)包含测试和 Docker 构建检查。 |
 | C2 | Zhu Changxu | 部署计划和 PythonAnywhere HTTPS 演示，六条数据在重载后保留，登录权限、CSRF、请求日志有验证记录：[部署报告](docs/C2-cloud-deployment/report.md)、[证据](evidence/C2/README.md)、[检查记录](tests/deployment/README.md)。 |
 
 以上为仓库已有文件和运行记录所支持的完成情况，不代表所有最终提交材料已完成。五位成员的进度报告暂定贡献比例均为 **20%**，合计 **100%**；最终各评分组件的贡献记录需另行完成并签名。
@@ -20,10 +20,10 @@
 
 ## 已演示与仅设计的边界
 
-- 已演示：本地 Flask/SQLite、PythonAnywhere 部署、CSV 手动上传 XMDrive、单机 PySpark `local[2]` 处理和后台读取已有批处理结果。
+- 已演示：本地 Flask/SQLite、PythonAnywhere 部署、CSV 手动上传 XMDrive、单机 PySpark `local[2]` 处理，以及**自动每日任务**（`app/daily_job.py`：按天导出 CSV → 按 C3 规则计数 → 报告页显示当天结果并与实时数据核对，看板显示任务状态；本地运行记录见 [evidence/C1/daily-job.txt](evidence/C1/daily-job.txt)）。在 PythonAnywhere 上设为每日 Scheduled task 的步骤见 [部署说明](deploy/alternative/pythonanywhere/README.md)，待 Member 5 配置并截图。
 - 拟采用的生产托管平台：Google Cloud Run，公有云/serverless PaaS，Singapore `asia-southeast1`。
-- 生产方案统一为 Cloud Run + Firestore Standard（Native mode，Singapore），私有 Cloud Storage 存放按日导出和统计文件。B-I、B-II、架构图与 C-I 部署计划采用同一选型。Firestore 后端和定时导出仍为计划。
-- 尚未演示：Cloud Run 实际部署、生产峰值容量、自动每日导出/调度，以及完整的按日 C1 → C3 → 报表流程。现有看板能读取结果文件，不等于自动管线已经完成。
+- 生产方案统一为 Cloud Run + Firestore Standard（Native mode，Singapore），私有 Cloud Storage 存放按日导出和统计文件，Cloud Scheduler 每日触发 Cloud Run job 运行同一个 `daily_job.py`。B-I、B-II、架构图与 C-I 部署计划采用同一选型。Firestore 后端和 Cloud Storage 写入仍为计划。
+- 尚未演示：Cloud Run 实际部署、Firestore/Cloud Storage、Cloud Scheduler、生产峰值容量。XMDrive 上传仍为手动（作业要求的证据）。
 - 作业必需的是本地原型、XMDrive 证据和云部署计划；实际公有云部署是可选补充，不要求购买云服务。自动管线和托管存储迁移属于计划或增强内容。
 
 ## 已遇问题、后续计划与风险

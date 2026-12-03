@@ -16,6 +16,8 @@
 | C1-8 | `c1-08-daily-report.jpg` | Fig. C1-8. Daily report for management, with the C-II batch result shown separately. | 增强功能 |
 | C1-9 | `c1-09-filter-poor.jpg` | Fig. C1-9. Staff response list filtered to Poor ratings. | 增强功能 |
 | C1-10 | `c1-10-xmdrive-upload.png` | Fig. C1-10. The exported CSV stored in the author's XMDrive personal space (178 B, same size as the local file; the uploader's name is masked). | CSV 已上传 XMDrive |
+| C1-11 | `c1-11-daily-report-automated.png` | Fig. C1-11. Daily report for 2026-12-03 showing the automated daily batch result (28 responses: 18/3/7), checked against the live counts, with a link to the day's exported CSV. Synthetic data. | 自动每日任务结果接入报告页 |
+| C1-12 | `c1-12-dashboard-daily-job-status.png` | Fig. C1-12. Dashboard with the daily-job status bar ("Up to date", latest report 2026-12-03). Synthetic data. | 每日任务监控 |
 
 截图来自浏览器预览，宽度 800 像素。报告里需要更清晰的图，可以按同样步骤用 Win+Shift+S 重新截取。
 
@@ -26,7 +28,8 @@
 | `db-before-restart.txt` | 重启前直接查询 SQLite `responses` 表的结果（3 条） |
 | `db-after-restart.txt` | 重启后再次查询，同样 3 条，内容一致 |
 | `app-log.txt` | 本次运行的完整日志（已去掉本机路径）。可以看到：第 1 条通过表单提交成功（303）；`Excellent` 两次被拒绝（400，第一次是修改提示框样式前的截图尝试）；2 条通过 API 提交成功（201）；小写 `good` 被拒绝（400）；重启时启动日志显示 `responses=3` |
-| `pytest-output.txt` | 70 个自动测试全部通过 |
+| `pytest-output.txt` | 85 个自动测试全部通过（含每日任务与 PySpark 结果一致性测试） |
+| `daily-job.txt` | 自动每日任务运行记录：导出、计数、与 SQLite 独立核对、补跑缺失日期、PySpark 引擎结果一致、非法日期被拒绝 |
 | `source-structure.txt` | 源代码文件结构 |
 | `../../data/exports/c1-responses-20261123.csv` | 导出的 CSV（3 条，字段 `response_id,rating,submitted_at`），这就是要上传到 XMDrive 的文件 |
 

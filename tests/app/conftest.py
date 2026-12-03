@@ -17,6 +17,7 @@ def make_app(tmp_path):
             "DATABASE_PATH": str(tmp_path / "survey.db"),
             "LOG_FILE": str(tmp_path / "app.log"),
             "EXPORT_DIR": str(tmp_path / "exports"),
+            "REPORT_DIR": str(tmp_path / "reports"),
         })
     return _make
 

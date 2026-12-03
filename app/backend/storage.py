@@ -100,12 +100,26 @@ class SQLiteResponseStore:
         finally:
             conn.close()
 
-    def list_all(self):
-        """All responses, oldest first."""
+    def list_all(self, date_from=None, date_to=None):
+        """All responses, oldest first, optionally for an inclusive date range.
+
+        Dates are 'YYYY-MM-DD' strings compared against the Malaysia-time date
+        part of submitted_at (used by the daily job to export one day).
+        """
+        where, params = [], []
+        if date_from:
+            where.append("substr(submitted_at, 1, 10) >= ?")
+            params.append(date_from)
+        if date_to:
+            where.append("substr(submitted_at, 1, 10) <= ?")
+            params.append(date_to)
+        clause = (" WHERE " + " AND ".join(where)) if where else ""
         conn = self._connect()
         try:
             rows = conn.execute(
-                "SELECT response_id, rating, comment, submitted_at FROM responses ORDER BY id"
+                "SELECT response_id, rating, comment, submitted_at FROM responses"
+                f"{clause} ORDER BY id",
+                params,
             ).fetchall()
             return [dict(r) for r in rows]
         finally:

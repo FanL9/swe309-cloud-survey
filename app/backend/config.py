@@ -25,6 +25,8 @@ def load_config(overrides=None):
         "LOG_LEVEL": _env("LOG_LEVEL", "INFO").upper(),
         "LOG_FILE": _env("LOG_FILE", str(APP_DIR / "logs" / "app.log")),
         "EXPORT_DIR": _env("EXPORT_DIR", str(APP_DIR / "instance" / "exports")),
+        # Results of the automated daily job (daily_job.py), one folder per day.
+        "REPORT_DIR": _env("REPORT_DIR", str(APP_DIR / "instance" / "reports")),
         "SECRET_KEY": _env("SECRET_KEY", ""),
         "STORAGE_BACKEND": _env("STORAGE_BACKEND", "sqlite").lower(),
         # Staff area account and the C3 batch result shown on the report page.

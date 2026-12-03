@@ -16,6 +16,7 @@ from flask import (
     redirect,
     render_template,
     request,
+    send_file,
     session,
     url_for,
 )
@@ -23,7 +24,8 @@ from flask import (
 from .auth import check_login, current_staff, login_required, safe_next, verify_csrf
 from .export import export_text
 from .logging_setup import LOGGER_NAME, clean
-from .reports import load_c3_batch, percentages, resolve_c3_path
+from .daily import export_path
+from .reports import daily_job_status, load_c3_batch, load_daily_batch, percentages, resolve_c3_path
 from .storage import now_myt
 from .validation import RATINGS
 
@@ -112,6 +114,7 @@ def dashboard():
         total=total, counts=all_counts, pct=percentages(all_counts),
         today_total=today_total, yesterday_total=yesterday_total,
         days=days, trend_days=TREND_DAYS, ratings=RATINGS,
+        job=daily_job_status(current_app.config, today),
         chart_data={
             "labels": [d["day"][5:] for d in days],
             "series": {r: [d[r] for d in days] for r in RATINGS},
@@ -132,7 +135,11 @@ def report():
     counts = store.rating_counts(day_text, day_text)
     prev_counts = store.rating_counts(prev.isoformat(), prev.isoformat())
     week = store.daily_counts(day - timedelta(days=6), day)
-    batch = load_c3_batch(resolve_c3_path(current_app.config))
+    config = current_app.config
+    # Prefer the automated daily result for this day; otherwise show the C3
+    # PySpark result for a whole exported file, labelled as such.
+    daily = load_daily_batch(config, day)
+    batch = daily or load_c3_batch(resolve_c3_path(config))
     log.info("staff viewed report user=%s date=%s", current_staff(), day_text)
     return render_template(
         "staff/report.html",
@@ -140,7 +147,10 @@ def report():
         is_today=day >= today, errors=errors, ratings=RATINGS,
         counts=counts, total=sum(counts.values()), pct=percentages(counts),
         prev_counts=prev_counts, prev_total=sum(prev_counts.values()),
-        week=week, batch=batch,
+        week=week, batch=batch, batch_is_daily=daily is not None,
+        # True when nothing arrived for this day after the job ran.
+        batch_matches_live=daily is not None and daily.get("counts") == counts,
+        daily_csv=export_path(config, day).is_file(),
         batch_pct=percentages(batch["counts"]) if "counts" in batch else None,
         generated_at=now_myt(),
     )
@@ -213,3 +223,18 @@ def export_csv():
         mimetype="text/csv",
         headers={"Content-Disposition": f'attachment; filename="{filename}"'},
     )
+
+
+@bp.get("/daily/<day>.csv")
+@login_required
+def daily_csv(day):
+    """Download the CSV that the daily job exported for one day."""
+    try:
+        parsed = date.fromisoformat(day)
+    except ValueError:
+        return render_template("error.html", code=404, message="No export for that day."), 404
+    path = export_path(current_app.config, parsed)
+    if parsed.isoformat() != day or not path.is_file():
+        return render_template("error.html", code=404, message="No export for that day."), 404
+    log.info("staff export daily user=%s day=%s", current_staff(), day)
+    return send_file(path.resolve(), mimetype="text/csv", as_attachment=True, download_name=path.name)
