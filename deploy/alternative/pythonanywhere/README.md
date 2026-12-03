@@ -29,7 +29,8 @@ remains Google Cloud Run.
 5. Set Source code and Working directory to `/home/CHANGXUZHU/swe309-cloud-survey-main/app`,
    and Virtualenv to `/home/CHANGXUZHU/.virtualenvs/survey-env`.
 6. Replace `/var/www/CHANGXUZHU_pythonanywhere_com_wsgi.py` with the content of
-   `wsgi.example` in this folder, filling in the three secret values.
+   `wsgi.example` in this folder, filling in the three secret values and the
+   `C3_COUNTS_PATH` username.
 7. Set **Force HTTPS** to Enabled, press **Reload**.
 8. Verify: `GET /health`, submit one response, open `/staff/`, reload again and
    confirm the response count is unchanged.
@@ -44,6 +45,7 @@ Environment variables are set in the platform WSGI file only, never in the repos
 | `SECRET_KEY` | 64 hex characters from `secrets.token_hex(32)` |
 | `STAFF_USERNAME` | staff login name |
 | `STAFF_PASSWORD_HASH` | output of `python hash_password.py` (scrypt) |
+| `C3_COUNTS_PATH` | `.../data/aggregated/c3/extended/counts.csv` (C3 batch result for `/staff/report`; not a secret) |
 
 `DATABASE_PATH`, `LOG_FILE` and `EXPORT_DIR` keep their defaults from
 `app/backend/config.py`, which resolve inside the application directory on the
