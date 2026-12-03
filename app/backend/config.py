@@ -27,7 +27,7 @@ def load_config(overrides=None):
         "EXPORT_DIR": _env("EXPORT_DIR", str(APP_DIR / "instance" / "exports")),
         "SECRET_KEY": _env("SECRET_KEY", ""),
         "STORAGE_BACKEND": _env("STORAGE_BACKEND", "sqlite").lower(),
-        # Reserved for the staff area (step 4) and report page (step 5).
+        # Staff area account and the C3 batch result shown on the report page.
         "STAFF_USERNAME": _env("STAFF_USERNAME", ""),
         "STAFF_PASSWORD_HASH": _env("STAFF_PASSWORD_HASH", ""),
         "C3_COUNTS_PATH": _env("C3_COUNTS_PATH", ""),

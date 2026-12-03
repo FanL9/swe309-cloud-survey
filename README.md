@@ -9,7 +9,7 @@
 | A-I、B-I | Li Jingqi | NIST 概念分析、EC2 与 Cloud Run 比较、区域成本表与推荐初稿：[A-I](docs/A1-cloud-concepts/A1.docx)、[B-I](docs/B1-platform-comparison/B1.docx)。原始价格计算器导出文件仍需集中归档。 |
 | A-II、B-II | Fan Li | 云参与者与服务模型、架构、安全、弹性及 OpenStack 替代方案初稿：[论文 LaTeX](submissions/final/member2/latex/main.tex)、[图源](diagrams/member2/)。已整理本地进度报告并核对作业要求和仓库证据，提交版尚待上传。 |
 | A-III、C3 | Wang Zhaoyang | 基础系统研究、手算与 PySpark 作业完成。Table 2 的 Good/OK/Poor 为 5/3/2；扩展数据 40 条，接受 30 条（12/10/8），排除 5 条重复及 5 条无效评分：[手算](docs/C3-data-processing/hand-trace.md)、[运行验证](evidence/C3/verification.json)。 |
-| C1 | Cheng Shaozhe | Flask/SQLite 原型、评分校验、重启持久化、日志、CSV 导出与 XMDrive 上传、员工后台及批处理结果展示：[证据](evidence/C1/README.md)。[测试记录](evidence/C1/pytest-output.txt)显示 67 项通过；[CI](.github/workflows/c1-app.yml)包含测试和 Docker 构建检查。 |
+| C1 | Cheng Shaozhe | Flask/SQLite 原型、评分校验、重启持久化、日志、CSV 导出与 XMDrive 上传、员工后台及批处理结果展示：[证据](evidence/C1/README.md)。[测试记录](evidence/C1/pytest-output.txt)显示 70 项通过；[CI](.github/workflows/c1-app.yml)包含测试和 Docker 构建检查。 |
 | C2 | Zhu Changxu | 部署计划和 PythonAnywhere HTTPS 演示，六条数据在重载后保留，登录权限、CSRF、请求日志有验证记录：[部署报告](docs/C2-cloud-deployment/report.md)、[证据](evidence/C2/README.md)、[检查记录](tests/deployment/README.md)。 |
 
 以上为仓库已有文件和运行记录所支持的完成情况，不代表所有最终提交材料已完成。五位成员的进度报告暂定贡献比例均为 **20%**，合计 **100%**；最终各评分组件的贡献记录需另行完成并签名。

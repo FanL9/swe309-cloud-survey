@@ -13,6 +13,18 @@ LOGGER_NAME = "survey"
 FORMAT = "%(asctime)s %(levelname)s %(name)s %(message)s"
 
 
+def clean(value, limit=40):
+    """Make user-typed text safe to put in a log line.
+
+    Control characters (e.g. a newline in a typed username) are replaced so a
+    request cannot forge extra log lines, and long values are truncated.
+    """
+    text = "".join(ch if ch.isprintable() else "?" for ch in str(value or ""))
+    if len(text) > limit:
+        text = text[: limit - 3] + "..."
+    return text or "-"
+
+
 def setup_logging(config):
     logger = logging.getLogger(LOGGER_NAME)
     logger.setLevel(config["LOG_LEVEL"])

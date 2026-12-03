@@ -29,7 +29,7 @@ Staff passwords are stored only as salted hashes [5].
 
 ## Executed and proposed
 
-Executed locally: all of the above, plus 67 automated tests and a Docker image
+Executed locally: all of the above, plus 70 automated tests and a Docker image
 build and smoke test run by GitHub Actions. The production plan moves live responses from SQLite to Firestore Standard
 (Native mode). A daily job would write a date-scoped CSV to private Cloud Storage,
 replacing the manual XMDrive upload in that design. The adapter and scheduled

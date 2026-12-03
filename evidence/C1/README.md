@@ -26,7 +26,7 @@
 | `db-before-restart.txt` | 重启前直接查询 SQLite `responses` 表的结果（3 条） |
 | `db-after-restart.txt` | 重启后再次查询，同样 3 条，内容一致 |
 | `app-log.txt` | 本次运行的完整日志（已去掉本机路径）。可以看到：第 1 条通过表单提交成功（303）；`Excellent` 两次被拒绝（400，第一次是修改提示框样式前的截图尝试）；2 条通过 API 提交成功（201）；小写 `good` 被拒绝（400）；重启时启动日志显示 `responses=3` |
-| `pytest-output.txt` | 67 个自动测试全部通过 |
+| `pytest-output.txt` | 70 个自动测试全部通过 |
 | `source-structure.txt` | 源代码文件结构 |
 | `../../data/exports/c1-responses-20261123.csv` | 导出的 CSV（3 条，字段 `response_id,rating,submitted_at`），这就是要上传到 XMDrive 的文件 |
 

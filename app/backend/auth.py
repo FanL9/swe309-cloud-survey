@@ -19,7 +19,7 @@ import time
 from flask import abort, current_app, redirect, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from .logging_setup import LOGGER_NAME
+from .logging_setup import LOGGER_NAME, clean
 
 log = logging.getLogger(LOGGER_NAME)
 
@@ -100,7 +100,7 @@ def verify_csrf():
     sent = request.form.get("csrf_token", "")
     expected = session.get("csrf_token", "")
     if not expected or not hmac.compare_digest(sent, expected):
-        log.warning("request rejected reason=csrf path=%s", request.path)
+        log.warning("request rejected reason=csrf path=%s", clean(request.path, 200))
         abort(400)
 
 

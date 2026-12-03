@@ -22,7 +22,7 @@ from flask import (
 
 from .auth import check_login, current_staff, login_required, safe_next, verify_csrf
 from .export import export_text
-from .logging_setup import LOGGER_NAME
+from .logging_setup import LOGGER_NAME, clean
 from .reports import load_c3_batch, percentages, resolve_c3_path
 from .storage import now_myt
 from .validation import RATINGS
@@ -69,18 +69,18 @@ def login():
     if not enabled:
         error = "Staff login is not configured on this server."
     elif _throttle().locked(username):
-        log.warning("staff login blocked reason=locked user=%s", username or "-")
+        log.warning("staff login blocked reason=locked user=%s", clean(username))
         error = "Too many failed attempts. Try again in 15 minutes."
     elif check_login(username, password):
         _throttle().reset(username)
         session.clear()
         session.permanent = True
         session["staff_user"] = username
-        log.info("staff login success user=%s", username)
+        log.info("staff login success user=%s", clean(username))
         return redirect(safe_next(next_url))
     else:
         _throttle().fail(username)
-        log.warning("staff login failed user=%s", username or "-")
+        log.warning("staff login failed user=%s", clean(username))
         error = "Incorrect username or password."
     return render_template("staff/login.html", enabled=enabled, error=error,
                            username=username, next=next_url), 401
@@ -186,7 +186,7 @@ def lookup():
     response_id = request.args.get("id", "").strip().upper()
     if response_id and _store().get(response_id):
         return redirect(url_for("staff.response_detail", response_id=response_id))
-    log.info("staff lookup not_found user=%s response_id=%s", current_staff(), response_id[:40] or "-")
+    log.info("staff lookup not_found user=%s response_id=%s", current_staff(), clean(response_id))
     flash(f"No response found with ID {response_id[:40]!s}." if response_id else "Enter a response ID.")
     return redirect(url_for("staff.responses"))
 
@@ -196,9 +196,9 @@ def lookup():
 def response_detail(response_id):
     record = _store().get(response_id)
     if record is None:
-        log.info("staff lookup not_found user=%s response_id=%s", current_staff(), response_id[:40])
+        log.info("staff lookup not_found user=%s response_id=%s", current_staff(), clean(response_id))
         return render_template("error.html", code=404, message="Response not found."), 404
-    log.info("staff viewed response user=%s response_id=%s", current_staff(), response_id)
+    log.info("staff viewed response user=%s response_id=%s", current_staff(), clean(response_id))
     return render_template("staff/response_detail.html", r=record)
 
 

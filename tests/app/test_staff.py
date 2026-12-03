@@ -102,6 +102,39 @@ def test_production_without_account_disables_staff_area(tmp_path):
     assert resp.status_code == 401
 
 
+def test_production_with_account_but_no_secret_key_disables_staff_area(tmp_path):
+    # Without a fixed SECRET_KEY each worker would sign sessions with its own
+    # random key, so logins and CSRF tokens would fail at random.
+    app = create_app({
+        "DATABASE_PATH": str(tmp_path / "s.db"), "LOG_FILE": "", "APP_ENV": "production",
+        "STAFF_USERNAME": "alice", "STAFF_PASSWORD_HASH": generate_password_hash("correct horse"),
+    })
+    assert app.config["STAFF_ACCOUNT_USERNAME"] is None
+    client = app.test_client()
+    assert "not configured" in client.get("/staff/login").get_data(as_text=True)
+
+
+def test_production_with_account_and_secret_key_enables_staff_area(tmp_path):
+    app = create_app({
+        "DATABASE_PATH": str(tmp_path / "s.db"), "LOG_FILE": "", "APP_ENV": "production",
+        "SECRET_KEY": "x" * 64,
+        "STAFF_USERNAME": "alice", "STAFF_PASSWORD_HASH": generate_password_hash("correct horse"),
+    })
+    assert app.config["STAFF_ACCOUNT_USERNAME"] == "alice"
+
+
+def test_typed_values_cannot_forge_log_lines(client, app):
+    forged = "x\n2026-11-23 21:26:05,653 INFO survey staff login success user=admin"
+    _login(client, forged, "wrong")
+    _login(client)
+    client.get("/staff/lookup", query_string={"id": "A\nFAKE LINE"})
+    client.get("/staff/responses/R1%0AFAKE%20LINE")
+    lines = open(app.config["LOG_FILE"], encoding="utf-8").read().splitlines()
+    assert not any(line.startswith(("2026-11-23", "FAKE")) for line in lines)
+    assert any("staff login failed user=x?2026-11-23" in line for line in lines)
+    assert any("response_id=A?FAKE LINE" in line for line in lines)
+
+
 # --- list, filters, lookup, export ----------------------------------------------
 
 def test_list_shows_newest_first(staff, app):

@@ -7,7 +7,7 @@ from flask import Flask, g, jsonify, render_template, request
 from . import staff
 from .auth import DEV_USERNAME, LoginThrottle, csrf_token, current_staff, resolve_staff_account
 from .config import APP_DIR, load_config
-from .logging_setup import setup_logging
+from .logging_setup import clean, setup_logging
 from .routes import bp
 from .storage import make_store
 
@@ -32,15 +32,18 @@ def create_app(overrides=None):
     app.register_blueprint(staff.bp)
 
     staff_user, staff_hash = resolve_staff_account(config)
-    app.config["STAFF_ACCOUNT_USERNAME"] = staff_user
-    app.config["STAFF_ACCOUNT_HASH"] = staff_hash
-    if staff_user is None:
+    if config.get("SECRET_KEY_GENERATED") and config["APP_ENV"] == "production":
+        # Each worker/instance would generate a different random key, so a
+        # session (and its CSRF token) signed by one worker is rejected by the
+        # next. Keep the staff area off until a fixed SECRET_KEY is configured.
+        log.warning("staff area disabled: SECRET_KEY is not set in production")
+        staff_user, staff_hash = None, None
+    elif staff_user is None:
         log.warning("staff area disabled: set STAFF_USERNAME and STAFF_PASSWORD_HASH")
     elif staff_user == DEV_USERNAME and not config["STAFF_USERNAME"]:
         log.warning("using the development demo staff account (never in production)")
-
-    if config.get("SECRET_KEY_GENERATED") and config["APP_ENV"] == "production":
-        log.warning("SECRET_KEY is not set; using a random key (set it before enabling staff login)")
+    app.config["STAFF_ACCOUNT_USERNAME"] = staff_user
+    app.config["STAFF_ACCOUNT_HASH"] = staff_hash
 
     app.jinja_env.globals.update(csrf_token=csrf_token, current_staff=current_staff)
 
@@ -54,7 +57,7 @@ def create_app(overrides=None):
             elapsed_ms = (time.perf_counter() - g.get("started", time.perf_counter())) * 1000
             log.info(
                 "request method=%s path=%s status=%s duration_ms=%.1f",
-                request.method, request.path, response.status_code, elapsed_ms,
+                request.method, clean(request.path, 200), response.status_code, elapsed_ms,
             )
         return response
 
@@ -76,14 +79,14 @@ def create_app(overrides=None):
 
     @app.errorhandler(413)
     def _too_large(_err):
-        log.warning("request rejected reason=too_large path=%s", request.path)
+        log.warning("request rejected reason=too_large path=%s", clean(request.path, 200))
         if _wants_json():
             return jsonify(error="too_large"), 413
         return render_template("error.html", code=413, message="Submission too large."), 413
 
     @app.errorhandler(500)
     def _server_error(_err):
-        log.exception("unhandled error path=%s", request.path)
+        log.exception("unhandled error path=%s", clean(request.path, 200))
         if _wants_json():
             return jsonify(error="server_error"), 500
         return render_template("error.html", code=500, message="Something went wrong."), 500
