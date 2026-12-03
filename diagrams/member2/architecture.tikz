@@ -34,7 +34,7 @@ title/.style={font=\sffamily\fontsize{8}{9.5}\selectfont,text=black,fill=white,i
 \node[box,minimum width=3.1cm,minimum height=1cm] (export) at (8,4.1)
 {\textbf{Previous-day CSV export}};
 \node[box,minimum width=3.1cm,minimum height=1.2cm] (spark) at (8,1.8)
-{\textbf{PySpark 3.5.7}\\Validate; deduplicate; count};
+{\textbf{daily\_job.py}\\Validate; deduplicate; count};
 \node[box,minimum width=3.5cm,minimum height=1cm] (csv) at (13.3,4.1)
 {\textbf{Private Cloud Storage}\\Dated CSV};
 \node[box,minimum width=3.5cm,minimum height=1cm] (summary) at (13.3,1.8)
