@@ -1,0 +1,56 @@
+C1 -> C3 -> report page integration check (single local machine, run 2026-12-03).
+
+Purpose: show that the CSV exported by the C1 prototype is accepted unchanged by
+the C3 PySpark job, and that the C1 staff report page can read the result.
+The Table 2 and extended datasets are verified separately (verification.json).
+
+Input: data/exports/c1-responses-20261123.csv (exported by C1 on 2026-11-23)
+  response_id,rating,submitted_at
+  R20261123-H9TE2Y,Good,2026-11-23T21:25:19+08:00
+  R20261123-YFADEB,OK,2026-11-23T21:25:54+08:00
+  R20261123-SXC9DS,Poor,2026-11-23T21:25:54+08:00
+  sha256 9615b6a7d2f0e6c0f2b6e4b14fac951bc11b9e6d3c7baec01d851db11d9cd528
+
+Manual count: 3 rows, 3 distinct IDs, all ratings exactly Good/OK/Poor
+  -> Good 1, OK 1, Poor 1; nothing excluded. This matches the three
+  "response accepted" lines in evidence/C1/app-log.txt.
+
+$ python processing/spark/rating_count.py --input data/exports/c1-responses-20261123.csv --output-dir data/aggregated/c3/c1-export
+{
+  "input_name": "c1-responses-20261123.csv",
+  "input_rows": 3,
+  "accepted": 3,
+  "duplicate": 0,
+  "invalid_rating": 0,
+  "invalid_id": 0,
+  "counts": {
+    "Good": 1,
+    "OK": 1,
+    "Poor": 1
+  },
+  "runtime": {
+    "spark": "3.5.7",
+    "python": "3.13.18",
+    "java": "21.0.13.1",
+    "os": "Linux",
+    "master": "local[2]",
+    "repartitioned_input": 4,
+    "shuffle_partitions": 4,
+    "adaptive_execution": "false",
+    "region": "local computer; no cloud region"
+  }
+}
+Exit code: 0
+Outputs: data/aggregated/c3/c1-export/{counts,cleaned,audit}.csv, summary.json, execution-plan.txt
+summary.json input_sha256 equals the input sha256 above.
+
+Report page read (C1 backend, from app/):
+$ C3_COUNTS_PATH=../data/aggregated/c3/c1-export/counts.csv python -c "...load_c3_batch(resolve_c3_path(load_config()))"
+{'counts': {'Good': 1, 'OK': 1, 'Poor': 1}, 'total': 3, 'file': 'counts.csv',
+ 'cleaning': {'input_rows': 3, 'accepted': 3, 'duplicate': 0, 'invalid_rating': 0, 'invalid_id': 0}}
+
+Result: PASS. Spark result = manual count = C1 log; the report page reads it.
+
+Limits: the export was moved between the steps by hand (no scheduler), and the
+whole file is counted with no per-day filter. Automated daily export and
+scheduling remain proposed only (see the C2 deployment plan).

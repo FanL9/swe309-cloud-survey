@@ -1,0 +1,29 @@
+{
+  "input_rows": 3,
+  "accepted": 3,
+  "duplicate": 0,
+  "invalid_rating": 0,
+  "invalid_id": 0,
+  "counts": {
+    "Good": 1,
+    "OK": 1,
+    "Poor": 1
+  },
+  "input_sha256": "9615b6a7d2f0e6c0f2b6e4b14fac951bc11b9e6d3c7baec01d851db11d9cd528",
+  "input_name": "c1-responses-20261123.csv",
+  "generated_at_utc": "2026-12-03T10:16:36.696243+00:00",
+  "scope": "whole supplied CSV; no implicit day filter",
+  "deduplication": "first CSV record per exact response_id, before rating validation",
+  "rating_policy": "exact Good, OK, Poor; no trimming or case folding",
+  "runtime": {
+    "spark": "3.5.7",
+    "python": "3.13.18",
+    "java": "21.0.13.1",
+    "os": "Linux",
+    "master": "local[2]",
+    "repartitioned_input": 4,
+    "shuffle_partitions": 4,
+    "adaptive_execution": "false",
+    "region": "local computer; no cloud region"
+  }
+}
