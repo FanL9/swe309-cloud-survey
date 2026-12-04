@@ -21,7 +21,7 @@ Auditor & Independent assessor (optional) & Independent assessor (optional) \\
 \fi
 \end{table}
 
-Table~\ref{tab:responsibility} applies the three service models to the same workload. Moving from IaaS to PaaS hands the operating system and scaling execution to the vendor; SaaS also hands over the application, but Company A always keeps its data and access policies. Cloud Run still runs Company A's container, so the team patches its image and dependencies~\cite{container}.
+Table~\ref{tab:responsibility} applies the three service models to the same workload. PaaS hands the operating system and scaling execution to the vendor; SaaS also hands over the application, but Company A always keeps its data and access policies. Cloud Run still runs Company A's container, so the team patches its image and dependencies~\cite{container}.
 
 \begin{table}[htbp]
 \centering
@@ -47,4 +47,4 @@ Scaling execution & Company A & Vendor & Vendor \\
 
 The service model decides who operates each layer; the deployment model decides who may use the infrastructure~\cite{nist145}. They are separate choices: the same container could run as PaaS on a public cloud or on a private OpenStack cloud (B-II). Combining SaaS, PaaS and IaaS is therefore not hybrid cloud, which combines deployment models, and a virtual private cloud inside a public cloud is still public infrastructure with isolated networking~\cite{nist145}.
 
-XMDrive is SaaS: students use a finished storage application in a browser and control only their files~\cite{xmdrive}. It is most likely a private cloud, because access requires an XMUM campus ID and is limited to university members, although dedicated hardware is unconfirmed. Broad network access is clear, with browser access on and off campus. Other characteristics are partial: self-service covers uploading and sharing, but students cannot enlarge their fixed 5~GB allocation; the quota implies metering without visible usage reports; and resource pooling and rapid elasticity are not observable to users.
+XMDrive is SaaS: students use a finished storage application in a browser and control only their files~\cite{xmdrive}. It is most likely a private cloud: access requires an XMUM campus ID, although dedicated hardware is unconfirmed. Broad network access is clear (browser access on and off campus). Others are partial: self-service covers uploading and sharing, but students cannot enlarge their fixed 5~GB allocation; the quota implies metering without visible usage reports; and resource pooling and rapid elasticity are not observable to users.
