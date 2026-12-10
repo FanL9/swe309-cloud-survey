@@ -8,5 +8,6 @@
 
 ## 当前文件
 
-- [report.tex](report.tex)：C-I 原型部分的 LaTeX 正文及参考文献。原始 [report.md](report.md) 保留。
+- [report.tex](report.tex)：论文 C-I(a) 章节正文（英文，257 词），合稿直接载入；引用见全组 `references.tex`。[report.md](report.md) 是同内容的 Markdown 副本。
+- [appendix.tex](appendix.tex)：附录中的原型截图、日志节选及说明。
 - 证据和图注见 `evidence/C1/README.md`。
