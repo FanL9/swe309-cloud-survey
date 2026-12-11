@@ -16,43 +16,34 @@ root}\label{reproduce-from-the-repository-root}
 \begin{verbatim}
 py -3.12 -m venv .venv/c3-runtime
 .venv/c3-runtime/Scripts/python.exe -m pip install -r processing/spark/requirements.txt
+.venv/c3-runtime/Scripts/python.exe -m pip install -r app/requirements-dev.txt
 # If Java is not already configured, set JAVA_HOME to your Java 17 directory.
 # This computer also has a checksum-verified portable Temurin in .venv/java/.
-.venv/c3-runtime/Scripts/python.exe processing/spark/verify_c3.py
+.venv/c3-runtime/Scripts/python.exe processing/spark/verify_c3.py --with-staff-report
 \end{verbatim}
 
-The runner executes \textbf{both} datasets, verifies the explicit
-reference totals and all row dispositions, runs the edge-case tests, and
-records sanitized real output under \texttt{evidence/C3/}. It exits
-nonzero if any command/check fails. It overwrites only the named C3
-result/evidence files; input CSVs and other members\textquotesingle{}
-files are not changed. \texttt{verification.json} records source hashes
-and is invalidated before each run so a failed rerun cannot retain a
-stale passing result. Windows/PySpark may emit nonfatal native-Hadoop or
-socket ResourceWarnings; use exit codes and the checks, not the absence
-of warnings, as evidence of success. Scoped \texttt{.gitattributes}
-preserve C3 text as LF so source/input hashes survive a Windows
-checkout, and mark the C3 PDF binary. The synthetic-data attributes name
-only the two C3 CSV files; they do not change other
-members\textquotesingle{} files.
+The runner checks the two reference datasets and writes the verification
+transcript to \path{evidence/C3/run.txt}. With \texttt{--with-staff-report},
+it also runs the C1 daily command with \texttt{--engine spark} against a
+temporary local SQLite database and verifies the staff report and CSV
+download. Spark-only reproduction requires the first dependency file
+and uses the command without \texttt{--with-staff-report}.
 
-For a separate export (keep the shell\textquotesingle s Java/Python
-configuration from the runner):
+Set \texttt{JAVA\_HOME} to Java 17 before processing an existing C1 export
+directly for a specified day.
 
 \begin{verbatim}
 $env:PYSPARK_PYTHON = (Resolve-Path .venv/c3-runtime/Scripts/python.exe).Path
+$env:SPARK_HOME = (Resolve-Path .venv/c3-runtime/Lib/site-packages/pyspark).Path
 .venv/c3-runtime/Scripts/python.exe processing/spark/rating_count.py `
-    --input path/to/export.csv --output-dir path/to/new-results --partitions 4
+    --input data/exports/c1-responses-20261123.csv --date 2026-11-23 `
+    --output-dir .venv/c3-dated-export
 \end{verbatim}
 
-CSV needs \texttt{response\_id,rating,submitted\_at} (UTF-8, optional
-BOM; extra columns are ignored). These are the existing
-\textbf{provisional}, not team-approved, C1 fields.
-
-No changes to
-\path{coordination/interfaces.md} or C1 were made. Missing/extra cells
-and duplicate headers fail explicitly; a header-only CSV returns zero
-for each rating.
+The C1 export contains \texttt{response\_id,rating,submitted\_at}.
+The CSV reader accepts UTF-8 with an optional BOM. Rows with inconsistent
+widths and duplicate column headers fail validation. A header-only export
+returns zero for each rating.
 
 The adapter assigns a one-based \texttt{source\_row} in physical
 CSV-record order. Spark \texttt{row\_number} over each exact response ID
@@ -65,15 +56,16 @@ repair data. An invalid first occurrence is not replaced by a later
 valid duplicate. The row audit gives exactly one disposition per input
 record.
 
-\texttt{submitted\_at} is preserved, not validated or used to filter
-dates. Results describe the \textbf{whole supplied export}, not
-automatically a previous-day report. The C1/C2 caller must supply a
-consistent, day-scoped export for a daily report. No XMDrive, Cloud
-Storage, scheduler, live database or dashboard integration was executed
-here.
+Daily mode selects the explicit \texttt{--date} or the date in C1's
+\path{responses-YYYY-MM-DD.csv} filename. Spark parses the timestamp's
+explicit offset (or \texttt{Z}) and compares its Malaysia-time date with
+the report date. This includes the opening midnight and excludes the
+following midnight. The audit gives excluded rows the status
+\texttt{outside\_day} or \texttt{invalid\_timestamp} and leaves their
+\texttt{id\_occurrence} blank. First-record-per-ID ranking runs on the
+in-day rows. Other filenames with no date option use whole-file mode.
 
-\subsubsection{Result contract (C3 proposal
-only)}\label{result-contract-c3-proposal-only}
+\subsubsection{Result contract}\label{result-contract-c3-proposal-only}
 
 Each output folder contains:
 
@@ -98,8 +90,9 @@ original order \\
 \texttt{audit.csv} &
 \texttt{source\_row,\allowbreak response\_id,\allowbreak rating,\allowbreak
 submitted\_at,\allowbreak id\_occurrence,\allowbreak status} \\
-\texttt{summary.json} & Totals, rules, input SHA-256, UTC run time and
-observed runtime \\
+\texttt{summary.json} & Totals, rules, input SHA-256, UTC run time and runtime.
+Daily results include the report date, time zone, in-day row count and the
+two date exclusion counts. \\
 \texttt{execution-plan.txt} & Actual Spark formatted plan, including
 exchanges and aggregation \\
 \end{longtable}
@@ -120,19 +113,43 @@ audit.
 
 \subsection{Test coverage}\label{test-coverage}
 
-Eight real-Spark tests cover reference totals and every row disposition,
-Table 2 prefix preservation, partition/order invariance (2, 4 and 5
-partitions), conflicting duplicates, invalid-first deduplication, strict
-ratings and missing IDs, empty input, malformed/BOM CSV, SQL parameter
-binding, output consistency and unchanged source bytes. Expected
-fixtures are separate from the Spark implementation.
+Ten Spark tests cover reference totals, row dispositions, partition
+invariance, input validation and output consistency. Date tests cover UTC
+offset conversion, both midnight boundaries, invalid timestamps, IDs
+repeated across days and an empty daily export.
 
-To run the tests alone after configuring Java and Python as above:
+Run the Spark tests directly after configuring Java and Python.
 
 \begin{verbatim}
 .venv/c3-runtime/Scripts/python.exe -m unittest discover -s tests/processing -v
 \end{verbatim}
 
+\subsection{C1 daily report check}\label{c3-daily-report-check}
+
+The integration test seeded a temporary C1 SQLite store with six
+responses, including one just before 23 November 2026 (Malaysia time)
+and one at the next midnight. The C1 daily command exported four rows
+and passed them to Spark. The report page for the target date returned
+HTTP 200 after login, displayed the daily result and confirmed the
+live counts. The CSV download returned the original export bytes.
+The next date displayed the labelled whole-file fallback.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Source & Good & OK & Poor & Total \\
+\midrule
+Expected for the seeded day & 2 & 1 & 1 & 4 \\
+PySpark CSV & 2 & 1 & 1 & 4 \\
+Staff daily report & 2 & 1 & 1 & 4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The test is in \path{tests/processing/check_daily_staff_report.py}.\par
+Its recorded output is in \path{evidence/C3/run.txt}.
+
+\newpage
 \subsection{Execution evidence}\label{execution-evidence}
 
 {\def\LTcaptype{none} % do not increment counter
@@ -164,9 +181,9 @@ Actual program, pinned dependency file, reproduction runner &
 Actual counts, cleaned CSV, row audit, runtime, execution plan &
 \texttt{data/aggregated/c3/table2/} and \texttt{extended/} \\
 Actual sanitized command output and edge-test results &
-\href{https://github.com/FanL9/swe309-cloud-survey/blob/250325176b82505e4c833fa4bd83f2aefc9b06c8/evidence/C3/run.txt}{run.txt} \\
+\path{evidence/C3/run.txt} \\
 Automated comparisons and observed versions &
-\href{https://github.com/FanL9/swe309-cloud-survey/blob/250325176b82505e4c833fa4bd83f2aefc9b06c8/evidence/C3/verification.json}{verification.json} \\
+\path{evidence/C3/verification.json} \\
 Upstream revision and protected-file check &
 \href{https://github.com/FanL9/swe309-cloud-survey/blob/250325176b82505e4c833fa4bd83f2aefc9b06c8/evidence/C3/sync-check.json}{sync-check.json} \\
 \end{longtable}
@@ -176,6 +193,7 @@ Paths in the table are repository-relative. The CSVs and text records
 are primary evidence, not synthetic terminal screenshots. To reproduce:
 run
 \path{.venv/c3-runtime/Scripts/python.exe} \path{processing/spark/verify_c3.py}
+\texttt{--with-staff-report}
 from the repository root. Runtime binaries and failed-run raw output
 stay under ignored \texttt{.venv/}.
 

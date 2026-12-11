@@ -26,14 +26,14 @@ $ python processing/spark/rating_count.py --input data/synthetic/c3-table2.csv -
     "region": "local computer; no cloud region"
   }
 }
-SUCCESS: The process with PID 32752 (child process of PID 33324) has been terminated.
-SUCCESS: The process with PID 33324 (child process of PID 24300) has been terminated.
-SUCCESS: The process with PID 24300 (child process of PID 27748) has been terminated.
+SUCCESS: The process with PID 24940 (child process of PID 12252) has been terminated.
+SUCCESS: The process with PID 12252 (child process of PID 26872) has been terminated.
+SUCCESS: The process with PID 26872 (child process of PID 30664) has been terminated.
 The system cannot find the path specified.
-26/11/22 15:35:42 WARN Shell: Did not find winutils.exe: java.io.FileNotFoundException: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset. -see https://wiki.apache.org/hadoop/WindowsProblems
+26/12/11 20:05:54 WARN Shell: Did not find winutils.exe: java.io.FileNotFoundException: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset. -see https://wiki.apache.org/hadoop/WindowsProblems
 Setting default log level to "WARN".
 To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
-26/11/22 15:35:42 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/11 20:05:54 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
 
 Exit code: 0
 
@@ -62,91 +62,133 @@ $ python processing/spark/rating_count.py --input data/synthetic/c3-responses.cs
     "region": "local computer; no cloud region"
   }
 }
-SUCCESS: The process with PID 20312 (child process of PID 10312) has been terminated.
-SUCCESS: The process with PID 10312 (child process of PID 28948) has been terminated.
-SUCCESS: The process with PID 28948 (child process of PID 36632) has been terminated.
+SUCCESS: The process with PID 21936 (child process of PID 35784) has been terminated.
+SUCCESS: The process with PID 35784 (child process of PID 37904) has been terminated.
+SUCCESS: The process with PID 37904 (child process of PID 35036) has been terminated.
 The system cannot find the path specified.
-26/11/22 15:35:48 WARN Shell: Did not find winutils.exe: java.io.FileNotFoundException: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset. -see https://wiki.apache.org/hadoop/WindowsProblems
+26/12/11 20:06:01 WARN Shell: Did not find winutils.exe: java.io.FileNotFoundException: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset. -see https://wiki.apache.org/hadoop/WindowsProblems
 Setting default log level to "WARN".
 To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
-26/11/22 15:35:48 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/11 20:06:02 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
 
 Exit code: 0
 
 $ python -m unittest discover -s tests/processing -p test_*.py -v
-SUCCESS: The process with PID 20824 (child process of PID 27872) has been terminated.
-SUCCESS: The process with PID 27872 (child process of PID 23624) has been terminated.
-SUCCESS: The process with PID 23624 (child process of PID 32392) has been terminated.
+SUCCESS: The process with PID 31056 (child process of PID 28424) has been terminated.
+SUCCESS: The process with PID 28424 (child process of PID 23468) has been terminated.
+SUCCESS: The process with PID 23468 (child process of PID 11096) has been terminated.
 The system cannot find the path specified.
-26/11/22 15:35:55 WARN Shell: Did not find winutils.exe: java.io.FileNotFoundException: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset. -see https://wiki.apache.org/hadoop/WindowsProblems
+26/12/11 20:06:08 WARN Shell: Did not find winutils.exe: java.io.FileNotFoundException: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset. -see https://wiki.apache.org/hadoop/WindowsProblems
 Setting default log level to "WARN".
 To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
-26/11/22 15:35:55 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
-test_artifacts_are_consistent_and_do_not_change_source (test_rating_count.RatingCountTests.test_artifacts_are_consistent_and_do_not_change_source) ... C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1164, family=2, type=1, proto=0, laddr=('127.0.0.1', 5749), raddr=('127.0.0.1', 5748)>
+26/12/11 20:06:09 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+test_artifacts_are_consistent_and_do_not_change_source (test_rating_count.RatingCountTests.test_artifacts_are_consistent_and_do_not_change_source) ... C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1180, family=2, type=1, proto=0, laddr=('127.0.0.1', 1886), raddr=('127.0.0.1', 1885)>
   self._sock = None
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1252, family=2, type=1, proto=0, laddr=('127.0.0.1', 5751), raddr=('127.0.0.1', 5750)>
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1192, family=2, type=1, proto=0, laddr=('127.0.0.1', 1888), raddr=('127.0.0.1', 1887)>
   self._sock = None
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
 test_csv_contract_and_malformed_rows (test_rating_count.RatingCountTests.test_csv_contract_and_malformed_rows) ... ok
-test_empty_export_and_zero_categories (test_rating_count.RatingCountTests.test_empty_export_and_zero_categories) ... C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1196, family=2, type=1, proto=0, laddr=('127.0.0.1', 5753), raddr=('127.0.0.1', 5752)>
+test_daily_filter_uses_malaysia_midnight_before_deduplication (test_rating_count.RatingCountTests.test_daily_filter_uses_malaysia_midnight_before_deduplication) ... C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1236, family=2, type=1, proto=0, laddr=('127.0.0.1', 1890), raddr=('127.0.0.1', 1889)>
   self._sock = None
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1200, family=2, type=1, proto=0, laddr=('127.0.0.1', 5755), raddr=('127.0.0.1', 5754)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-ok
-test_exact_ratings_and_missing_ids (test_rating_count.RatingCountTests.test_exact_ratings_and_missing_ids) ... C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1252, family=2, type=1, proto=0, laddr=('127.0.0.1', 5757), raddr=('127.0.0.1', 5756)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1236, family=2, type=1, proto=0, laddr=('127.0.0.1', 5759), raddr=('127.0.0.1', 5758)>
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1236, family=2, type=1, proto=0, laddr=('127.0.0.1', 1892), raddr=('127.0.0.1', 1891)>
   self._sock = None
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
-test_invalid_first_is_not_repaired_by_later_valid_duplicate (test_rating_count.RatingCountTests.test_invalid_first_is_not_repaired_by_later_valid_duplicate) ... C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1204, family=2, type=1, proto=0, laddr=('127.0.0.1', 5761), raddr=('127.0.0.1', 5760)>
+test_empty_c1_daily_export_infers_date_and_publishes_zeroes (test_rating_count.RatingCountTests.test_empty_c1_daily_export_infers_date_and_publishes_zeroes) ... C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1248, family=2, type=1, proto=0, laddr=('127.0.0.1', 1894), raddr=('127.0.0.1', 1893)>
   self._sock = None
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1212, family=2, type=1, proto=0, laddr=('127.0.0.1', 5763), raddr=('127.0.0.1', 5762)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-ok
-test_parameter_binding_preserves_quotes_unicode_and_sql_text (test_rating_count.RatingCountTests.test_parameter_binding_preserves_quotes_unicode_and_sql_text) ... C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1268, family=2, type=1, proto=0, laddr=('127.0.0.1', 5765), raddr=('127.0.0.1', 5764)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1276, family=2, type=1, proto=0, laddr=('127.0.0.1', 5767), raddr=('127.0.0.1', 5766)>
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1176, family=2, type=1, proto=0, laddr=('127.0.0.1', 1896), raddr=('127.0.0.1', 1895)>
   self._sock = None
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
-test_stable_after_reordering_and_different_partition_counts (test_rating_count.RatingCountTests.test_stable_after_reordering_and_different_partition_counts) ... C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1236, family=2, type=1, proto=0, laddr=('127.0.0.1', 5769), raddr=('127.0.0.1', 5768)>
+test_empty_export_and_zero_categories (test_rating_count.RatingCountTests.test_empty_export_and_zero_categories) ... C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1220, family=2, type=1, proto=0, laddr=('127.0.0.1', 1898), raddr=('127.0.0.1', 1897)>
   self._sock = None
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1268, family=2, type=1, proto=0, laddr=('127.0.0.1', 5771), raddr=('127.0.0.1', 5770)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1252, family=2, type=1, proto=0, laddr=('127.0.0.1', 5774), raddr=('127.0.0.1', 5773)>
-  self._sock = None
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1232, family=2, type=1, proto=0, laddr=('127.0.0.1', 9298), raddr=('127.0.0.1', 9297)>
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1260, family=2, type=1, proto=0, laddr=('127.0.0.1', 1900), raddr=('127.0.0.1', 1899)>
   self._sock = None
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
-test_table2_and_extended_match_reference_and_row_ledger (test_rating_count.RatingCountTests.test_table2_and_extended_match_reference_and_row_ledger) ... C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1292, family=2, type=1, proto=0, laddr=('127.0.0.1', 9300), raddr=('127.0.0.1', 9299)>
+test_exact_ratings_and_missing_ids (test_rating_count.RatingCountTests.test_exact_ratings_and_missing_ids) ... C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1208, family=2, type=1, proto=0, laddr=('127.0.0.1', 1902), raddr=('127.0.0.1', 1901)>
   self._sock = None
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1296, family=2, type=1, proto=0, laddr=('127.0.0.1', 9302), raddr=('127.0.0.1', 9301)>
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1232, family=2, type=1, proto=0, laddr=('127.0.0.1', 1904), raddr=('127.0.0.1', 1903)>
   self._sock = None
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=892, family=2, type=1, proto=0, laddr=('127.0.0.1', 9304), raddr=('127.0.0.1', 9303)>
+ok
+test_invalid_first_is_not_repaired_by_later_valid_duplicate (test_rating_count.RatingCountTests.test_invalid_first_is_not_repaired_by_later_valid_duplicate) ... C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1256, family=2, type=1, proto=0, laddr=('127.0.0.1', 1906), raddr=('127.0.0.1', 1905)>
   self._sock = None
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1208, family=2, type=1, proto=0, laddr=('127.0.0.1', 9306), raddr=('127.0.0.1', 9305)>
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1260, family=2, type=1, proto=0, laddr=('127.0.0.1', 1908), raddr=('127.0.0.1', 1907)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_parameter_binding_preserves_quotes_unicode_and_sql_text (test_rating_count.RatingCountTests.test_parameter_binding_preserves_quotes_unicode_and_sql_text) ... C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1252, family=2, type=1, proto=0, laddr=('127.0.0.1', 1910), raddr=('127.0.0.1', 1909)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1244, family=2, type=1, proto=0, laddr=('127.0.0.1', 1913), raddr=('127.0.0.1', 1912)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_stable_after_reordering_and_different_partition_counts (test_rating_count.RatingCountTests.test_stable_after_reordering_and_different_partition_counts) ... C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1240, family=2, type=1, proto=0, laddr=('127.0.0.1', 1915), raddr=('127.0.0.1', 1914)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1172, family=2, type=1, proto=0, laddr=('127.0.0.1', 1917), raddr=('127.0.0.1', 1916)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1252, family=2, type=1, proto=0, laddr=('127.0.0.1', 1919), raddr=('127.0.0.1', 1918)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1248, family=2, type=1, proto=0, laddr=('127.0.0.1', 1921), raddr=('127.0.0.1', 1920)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_table2_and_extended_match_reference_and_row_ledger (test_rating_count.RatingCountTests.test_table2_and_extended_match_reference_and_row_ledger) ... C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1196, family=2, type=1, proto=0, laddr=('127.0.0.1', 1923), raddr=('127.0.0.1', 1922)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1176, family=2, type=1, proto=0, laddr=('127.0.0.1', 1925), raddr=('127.0.0.1', 1924)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1280, family=2, type=1, proto=0, laddr=('127.0.0.1', 1927), raddr=('127.0.0.1', 1926)>
+  self._sock = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\socket.py:791: ResourceWarning: unclosed <socket.socket fd=1196, family=2, type=1, proto=0, laddr=('127.0.0.1', 1929), raddr=('127.0.0.1', 1928)>
   self._sock = None
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 8.726s
+Ran 10 tests in 10.997s
+
+OK
+
+Exit code: 0
+
+$ python tests/processing/check_daily_staff_report.py
+2026-12-11 20:06:19,936 WARNING survey using the development demo staff account (never in production)
+2026-12-11 20:06:19,938 INFO survey app started env=development storage=sqlite database=<user>\AppData\Local\Temp\tmpjs8frtgn\survey.db responses=0
+2026-12-11 20:06:28,947 INFO survey request method=GET path=/staff/report status=302 duration_ms=0.2
+2026-12-11 20:06:28,947 INFO survey request method=GET path=/staff/daily/2026-11-23.csv status=302 duration_ms=0.1
+2026-12-11 20:06:29,024 INFO survey request method=GET path=/staff/login status=200 duration_ms=74.6
+2026-12-11 20:06:29,146 INFO survey staff login success user=staff
+2026-12-11 20:06:29,147 INFO survey request method=POST path=/staff/login status=302 duration_ms=121.7
+2026-12-11 20:06:29,150 INFO survey staff viewed report user=staff date=2026-11-23
+2026-12-11 20:06:29,224 INFO survey request method=GET path=/staff/report status=200 duration_ms=76.2
+2026-12-11 20:06:29,224 INFO survey staff export daily user=staff day=2026-11-23
+2026-12-11 20:06:29,224 INFO survey request method=GET path=/staff/daily/2026-11-23.csv status=200 duration_ms=1.3
+2026-12-11 20:06:29,250 INFO survey staff viewed report user=staff date=2026-11-24
+2026-12-11 20:06:29,252 INFO survey request method=GET path=/staff/report status=200 duration_ms=24.2
+2026-12-11 20:06:28,502 INFO survey daily job finished day=2026-11-23 engine=spark rows=4 accepted=4 duplicate=0 invalid=0 good=2 ok=1 poor=1 duration_ms=8167.6
+SUCCESS: The process with PID 16432 (child process of PID 9624) has been terminated.
+SUCCESS: The process with PID 9624 (child process of PID 38128) has been terminated.
+SUCCESS: The process with PID 38128 (child process of PID 29544) has been terminated.
+{"adjacent_day_rows_excluded": 2, "counts": {"Good": 2, "OK": 1, "Poor": 1}, "day": "2026-11-23", "download_matches_export": true, "engine": "spark", "exported_rows": 4, "matches_live_counts": true, "next_day_shows_fallback": true, "staff_csv_http": 200, "staff_report_counts": {"Good": 2, "OK": 1, "Poor": 1}, "staff_report_http": 200}
+test_c1_daily_export_spark_and_staff_page_agree (__main__.DailyStaffReportTest.test_c1_daily_export_spark_and_staff_page_agree) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 9.435s
 
 OK
 

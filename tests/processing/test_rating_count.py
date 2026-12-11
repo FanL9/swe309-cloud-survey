@@ -1,5 +1,6 @@
 """End-to-end reference checks and edge cases; run from repository root."""
 import csv
+from datetime import date
 import importlib.util
 import json
 from pathlib import Path
@@ -105,6 +106,48 @@ class RatingCountTests(unittest.TestCase):
             self.assertEqual(json.loads((out / "summary.json").read_text()), summary)
             self.assertIn("HashAggregate", (out / "execution-plan.txt").read_text())
         self.assertEqual(source.read_bytes(), before)
+
+    def test_daily_filter_uses_malaysia_midnight_before_deduplication(self):
+        rows = [
+            ("r01", "Poor", "2026-11-22T15:59:59Z"),  # previous day in MYT
+            ("r01", "Good", "2026-11-22T16:00:00Z"),  # exact start, same ID as row 1
+            ("r01", "Poor", "2026-11-23T01:00:00+08:00"),
+            ("r02", "OK", "2026-11-23T15:59:59.999999999Z"),  # just before end
+            ("r03", "Poor", "2026-11-23T23:59:59+08:00"),
+            ("r04", "Good", "2026-11-23T16:00:00Z"),  # exact end in MYT
+            ("r05", "Good", "2026-11-23T12:00:00"),  # no offset
+            ("r06", "Good", "2026-02-30T12:00:00+08:00"),
+            ("r07", "Good", ""),
+        ]
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "mixed.csv"
+            with source.open("w", newline="", encoding="utf-8") as stream:
+                writer = csv.writer(stream)
+                writer.writerow(job.REQUIRED)
+                writer.writerows(rows)
+            out = Path(folder) / "report"
+            summary = job.run_job(self.spark, source, out, 4, day=date(2026, 11, 23))
+            self.assertEqual(summary["day"], "2026-11-23")
+            self.assertEqual(summary["report_timezone"], "UTC+08:00")
+            self.assertEqual((summary["input_rows"], summary["in_day_rows"]), (9, 4))
+            self.assertEqual((summary["outside_day"], summary["invalid_timestamp"]), (2, 3))
+            self.assertEqual(summary["counts"], {"Good": 1, "OK": 1, "Poor": 1})
+            with (out / "audit.csv").open(newline="", encoding="utf-8") as stream:
+                audit = list(csv.DictReader(stream))
+            self.assertEqual([r["status"] for r in audit], [
+                "outside_day", "accepted", "duplicate", "accepted", "accepted", "outside_day",
+                "invalid_timestamp", "invalid_timestamp", "invalid_timestamp",
+            ])
+            self.assertEqual([r["id_occurrence"] for r in audit[:3]], ["", "1", "2"])
+
+    def test_empty_c1_daily_export_infers_date_and_publishes_zeroes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "responses-2026-11-23.csv"
+            source.write_text(",".join(job.REQUIRED) + "\n", encoding="utf-8")
+            summary = job.run_job(self.spark, source, Path(folder) / "report", 4)
+            self.assertEqual(summary["day"], "2026-11-23")
+            self.assertEqual(summary["in_day_rows"], 0)
+            self.assertEqual(summary["counts"], dict.fromkeys(job.RATINGS, 0))
 
 
 if __name__ == "__main__":

@@ -1,4 +1,5 @@
 """Run real Spark jobs/tests and compare artifacts to the independent fixtures."""
+import argparse
 import csv
 from datetime import datetime, timezone
 import importlib.util
@@ -19,6 +20,10 @@ def read_csv(path):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--with-staff-report", action="store_true",
+                        help="also verify C1 daily export and the staff report (requires Flask)")
+    args = parser.parse_args()
     if sys.version_info[:2] != (3, 12):
         raise SystemExit("Use the tested Python 3.12 environment (.venv/c3-runtime).")
     if not os.environ.get("JAVA_HOME"):
@@ -43,6 +48,8 @@ def main():
         commands.append([sys.executable, "processing/spark/rating_count.py", "--input",
                          f"data/synthetic/c3-{dataset}.csv", "--output-dir", f"data/aggregated/c3/{out}"])
     commands.append([sys.executable, "-m", "unittest", "discover", "-s", "tests/processing", "-p", "test_*.py", "-v"])
+    if args.with_staff_report:
+        commands.append([sys.executable, "tests/processing/check_daily_staff_report.py"])
     run_results = []
     for command in commands:
         display = "python " + " ".join(command[1:])
@@ -84,11 +91,14 @@ def main():
     sources = ("processing/spark/rating_count.py", "processing/spark/verify_c3.py", "processing/spark/requirements.txt",
                "tests/processing/test_rating_count.py", "tests/processing/expected-counts.json",
                "tests/processing/expected-ledger.csv")
+    if args.with_staff_report:
+        sources += ("tests/processing/check_daily_staff_report.py",)
     manifest = {"status": "passed", "verified_at_utc": datetime.now(timezone.utc).isoformat(),
                 "source_sha256": {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in sources},
                 "commands": run_results, "datasets": verified,
                 "table2_preserved_as_prefix": True,
-                "limitations": ["Single machine only", "No C1/C2/cloud integration executed"]}
+                "c1_daily_staff_report": "passed" if args.with_staff_report else "not run",
+                "limitations": ["Single machine only", "Cloud scheduling and deployment were outside this verification"]}
     (EVIDENCE / "verification.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print("PASS: Table 2 5/3/2; extended 12/10/8; all 40 row dispositions and edge tests verified.")
     return 0

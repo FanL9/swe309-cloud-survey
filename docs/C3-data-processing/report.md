@@ -55,14 +55,18 @@ all cleaning and aggregation still execute in Spark. The tested interpreter is
 Python 3.12, with Java 17 and pinned PySpark dependencies.
 The remaining prototype limitation is bounded driver-side CSV ingestion and audit
 collection. A proposed improvement is persistent ingestion ordinals plus distributed
-input/output if measured volume demands it. No multi-node experiment, cloud deployment,
-daily scheduler or C1 database integration was executed.
+input/output if measured volume demands it. Verification used a single local host.
 
-The three-column C1 interface remains provisional and unchanged. The job counts the
-complete supplied CSV; it does not filter timestamps. C1/C2 must provide a consistent
-day-scoped export before this can be called an operational daily report. The local
-PySpark 3.5.7 pin matches Member2's B-II proposed version; Member2's text is preserved.
-This C-II fragment does not claim C-I validation, persistence, logs or XMDrive evidence.
+For daily reporting, C1 exports the requested day to `daily/responses-YYYY-MM-DD.csv`.
+Spark uses the day in that filename or an explicit `--date` and filters offset-bearing
+`submitted_at` values to that Malaysia-time day (UTC+08:00) before deduplication.
+Midnight starts the day and the following midnight starts the next day. The audit
+retains each excluded record as `outside_day` or `invalid_timestamp`.
+
+The local C1 daily job exported four of six seeded responses for 23 November 2026.
+The two adjacent-day records were excluded. The expected counts, Spark output, and
+authenticated staff report each showed **Good 2, OK 1, Poor 1**. The report matched
+its live counts, and the downloaded CSV matched the export byte for byte.
 
 ## Evidence and scope
 
@@ -89,16 +93,17 @@ Set `JAVA_HOME` to that installation. Do not commit the runtime or virtual envir
 
 ```powershell
 py -3.12 -m venv .venv/c3-runtime
-.venv/c3-runtime/Scripts/python.exe -m pip install -r processing/spark/requirements.txt
+.venv/c3-runtime/Scripts/python.exe -m pip install -r processing/spark/requirements.txt -r app/requirements-dev.txt
 # If Java is not already configured, set JAVA_HOME to your Java 17 directory.
 # This computer also has a checksum-verified portable Temurin in .venv/java/.
-.venv/c3-runtime/Scripts/python.exe processing/spark/verify_c3.py
+.venv/c3-runtime/Scripts/python.exe processing/spark/verify_c3.py --with-staff-report
 ```
 
-The runner executes **both** datasets, verifies the explicit reference totals and
-all row dispositions, runs the edge-case tests, and records sanitized real output
-under `evidence/C3/`. It exits nonzero if any command/check fails. It overwrites only
-the named C3 result/evidence files; input CSVs and other members' files are not changed.
+The runner verifies the two reference datasets and the Spark tests. With
+`--with-staff-report`, it also seeds temporary C1 SQLite data, runs the C1 daily
+command with `--engine spark`, and checks the staff report and CSV download.
+The transcript is stored under `evidence/C3/`. Run without the flag and omit the
+app dependencies for Spark-only verification.
 `verification.json` records source hashes and is invalidated before each run so a
 failed rerun cannot retain a stale passing result. Windows/PySpark may emit nonfatal
 native-Hadoop or socket ResourceWarnings; use exit codes and the checks, not the
@@ -107,17 +112,20 @@ Scoped `.gitattributes` preserve C3 text as LF so source/input hashes survive a
 Windows checkout, and mark the C3 PDF binary. The synthetic-data attributes name
 only the two C3 CSV files; they do not change other members' files.
 
-For a separate export (keep the shell's Java/Python configuration from the runner):
+To process the earlier C1 export for a specific day, set `JAVA_HOME` to Java 17
+and run:
 
 ```powershell
 $env:PYSPARK_PYTHON = (Resolve-Path .venv/c3-runtime/Scripts/python.exe).Path
-.venv/c3-runtime/Scripts/python.exe processing/spark/rating_count.py --input path/to/export.csv --output-dir path/to/new-results --partitions 4
+$env:SPARK_HOME = (Resolve-Path .venv/c3-runtime/Lib/site-packages/pyspark).Path
+.venv/c3-runtime/Scripts/python.exe processing/spark/rating_count.py `
+  --input data/exports/c1-responses-20261123.csv --date 2026-11-23 `
+  --output-dir .venv/c3-dated-export
 ```
 
-CSV needs `response_id,rating,submitted_at` (UTF-8, optional BOM; extra columns are
-ignored). These are the existing **provisional**, not team-approved, C1 fields.
-No changes to `coordination/interfaces.md` or C1 were made. Missing/extra cells and
-duplicate headers fail explicitly; a header-only CSV returns zero for each rating.
+The C1 export contains `response_id,rating,submitted_at`. The CSV reader accepts
+UTF-8 with an optional BOM and ignores extra named columns. Inconsistent row widths
+and duplicate headers fail explicitly. A header-only CSV returns zero for each rating.
 
 The adapter assigns a one-based `source_row` in physical CSV-record order. Spark
 `row_number` over each exact response ID keeps the earliest record **before** rating
@@ -127,12 +135,14 @@ Blank/whitespace-only IDs are `invalid_id`. Only exact `Good`, `OK`, `Poor` pass
 first occurrence is not replaced by a later valid duplicate. The row audit gives
 exactly one disposition per input record.
 
-`submitted_at` is preserved, not validated or used to filter dates. Results describe
-the **whole supplied export**, not automatically a previous-day report. The C1/C2
-caller must supply a consistent, day-scoped export for a daily report. No XMDrive,
-Cloud Storage, scheduler, live database or dashboard integration was executed here.
+An explicit `--date` selects the report date. Without it, `responses-YYYY-MM-DD.csv`
+selects the date in the C1 daily filename. Other inputs, including Table 2 and the
+40-row extension, use whole-file mode. In daily mode `submitted_at` requires an ISO 8601
+timestamp with seconds and an explicit offset or `Z`. Fractional seconds are optional.
+The job applies the Malaysia-time window before ranking IDs. Dates outside the window
+and unparseable timestamps appear in the audit with a blank `id_occurrence`.
 
-### Result contract (C3 proposal only)
+### Result contract
 
 Each output folder contains:
 
@@ -141,7 +151,7 @@ Each output folder contains:
 | `counts.csv` | `rating,count`; always Good, OK, Poor, including zeroes |
 | `cleaned.csv` | Original three fields; only accepted unique IDs, original order |
 | `audit.csv` | `source_row,response_id,rating,submitted_at,id_occurrence,status` |
-| `summary.json` | Totals, rules, input SHA-256, UTC run time and observed runtime |
+| `summary.json` | Totals, rules, input SHA-256, UTC run time and runtime. Daily mode adds `day`, `report_timezone`, `in_day_rows`, and the two date exclusion counts. |
 | `execution-plan.txt` | Actual Spark formatted plan, including exchanges and aggregation |
 
 Python reads the small CSV (maximum 10 MiB) to attach stable row order, then uses
@@ -157,7 +167,12 @@ and distributed output, rather than collecting input or the full audit.
 
 ## Test coverage
 
-Eight real-Spark tests cover reference totals and every row disposition, Table 2 prefix preservation, partition/order invariance (2, 4 and 5 partitions), conflicting duplicates, invalid-first deduplication, strict ratings and missing IDs, empty input, malformed/BOM CSV, SQL parameter binding, output consistency and unchanged source bytes. Expected fixtures are separate from the Spark implementation.
+Ten Spark tests cover the reference fixtures, partition invariance, validation and
+artifacts. The date tests include offset conversion, both midnight boundaries,
+missing or malformed timestamps, an ID repeated on two days, and an empty dated export.
+The separate staff integration check exercises the real daily command, login,
+report and CSV download. It also verifies the whole-file fallback is labelled when
+the following day has no daily result.
 
 To run the tests alone after configuring Java and Python as above:
 
@@ -176,13 +191,14 @@ To run the tests alone after configuring Java and Python as above:
 | Actual program, pinned dependency file, reproduction runner | `processing/spark/` |
 | Actual counts, cleaned CSV, row audit, runtime, execution plan | `data/aggregated/c3/table2/` and `extended/` |
 | Actual sanitized command output and edge-test results | [run.txt](../../evidence/C3/run.txt) |
+| C1 daily CLI, Spark and staff report check | [check_daily_staff_report.py](../../tests/processing/check_daily_staff_report.py), [run.txt](../../evidence/C3/run.txt) |
 | Automated comparisons and observed versions | [verification.json](../../evidence/C3/verification.json) |
 | Upstream revision and protected-file check | [sync-check.json](../../evidence/C3/sync-check.json) |
 | LaTeX report and supporting material | [report.tex](report.tex), [appendix.tex](appendix.tex) |
 
 Paths in the table are repository-relative. The CSVs and text records are primary
 evidence, not synthetic terminal screenshots. To reproduce: run
-`.venv/c3-runtime/Scripts/python.exe processing/spark/verify_c3.py` from the repository root.
+`.venv/c3-runtime/Scripts/python.exe processing/spark/verify_c3.py --with-staff-report` from the repository root.
 Runtime binaries and failed-run raw output stay under ignored `.venv/`.
 
 Windows Python-worker ingestion failed (WinError 10038 was observed on Python

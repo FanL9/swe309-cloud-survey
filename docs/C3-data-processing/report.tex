@@ -69,17 +69,17 @@ aggregation still execute in Spark. The tested interpreter is Python
 3.12, with Java 17 and pinned PySpark dependencies. The remaining
 prototype limitation is bounded driver-side CSV ingestion and audit
 collection. A proposed improvement is persistent ingestion ordinals plus
-distributed input/output if measured volume demands it. No multi-node
-experiment, cloud deployment, daily scheduler or C1 database integration
-was executed.
+distributed input/output if measured volume demands it.
 
-The three-column C1 interface remains provisional and unchanged. The job
-counts the complete supplied CSV; it does not filter timestamps. C1/C2
-must provide a consistent day-scoped export before this can be called an
-operational daily report. The local PySpark 3.5.7 pin matches
-Member2\textquotesingle s B-II proposed version;
-Member2\textquotesingle s text is preserved. This C-II fragment does not
-claim C-I validation, persistence, logs or XMDrive evidence.
+\paragraph{Daily report.}
+Spark infers the report date from C1's daily export filename or reads it
+from \texttt{--date}. It converts offset-bearing timestamps to Malaysia
+time (UTC+08:00) and selects the target day before deduplication. The
+audit records malformed timestamps and rows outside the day.
+In the local C1 daily run for 23 November 2026, the export contained four
+of six seeded responses. The expected counts, Spark output and
+authenticated staff report all showed Good 2, OK 1 and Poor 1.
+The report matched the live counts and served the same export for download.
 
 \subsection{Evidence and scope}\label{evidence-and-scope}
 
