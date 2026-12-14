@@ -6,7 +6,6 @@ figures are in `appendix.tex` (Appendix: C-I(a) prototype screenshots and log).
 
 The prototype is a small web application built with Flask 3.1.3 [flask]. It
 runs locally with Python 3.13 and is also deployed on PythonAnywhere (C-I(b)).
-It meets the four requirements of the brief as follows.
 
 **Validation.** Respondents choose Good, OK or Poor on the survey page. The
 server accepts only these three exact values, the same rule C-II uses; any other
@@ -26,8 +25,8 @@ at start-up. Comments and IP addresses are not logged, to protect personal data
 and the file was uploaded to XMDrive [xmdrive] as the shared copy (Fig.
 c1-xmdrive).
 
-Beyond the brief, a daily job exports the previous day's responses and counts
-them with the C-II rules. Signed-in staff see this result beside the live
+A daily job exports the previous day's responses and counts them with the C-II
+rules. Signed-in staff see this result beside the live
 figures (Figs. c1-daily and c1-status), look up a response by its ID and filter
 responses. Staff passwords are stored only as salted hashes [werkzeug].
 
@@ -38,5 +37,5 @@ every code change. Proposed only: Firestore instead of SQLite, and Cloud Storage
 instead of the local export folder and the manual XMDrive upload [firestore,
 storage].
 
-Body: 264 words (headings, figure captions and citations excluded; the four bold
+Body: 251 words (headings, figure captions and citations excluded; the four bold
 labels included).
