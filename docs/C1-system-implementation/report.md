@@ -4,34 +4,39 @@ Markdown copy of `report.tex`, which is the source used in the group paper.
 Citations use the keys of `submissions/final/member2/latex/references.tex`;
 figures are in `appendix.tex` (Appendix: C-I(a) prototype screenshots and log).
 
-The prototype is a Flask 3.1.3 application [flask], run locally with Python
-3.13 and deployed on PythonAnywhere (C-I(b)). Respondents choose Good, OK or
-Poor on the survey page, or a client posts JSON to `/api/responses`. The server
-accepts exactly these three strings, without trimming or case folding, so the
-rule matches C-II; any other value returns HTTP 400 and is not stored (Fig.
-c1-valid).
+The prototype is a small web application built with Flask 3.1.3 [flask]. It
+runs locally with Python 3.13 and is also deployed on PythonAnywhere (C-I(b)).
+It meets the four requirements of the brief as follows.
 
-Valid responses are written to SQLite through Python's `sqlite3` module
-[pysqlite], each with a generated ID and a Malaysia-time timestamp. Because the
-data lives in a file, the three test responses remained after the server was
-stopped and started again (Fig. c1-restart). Python's `logging` module
-[pylogging] records each request, every accepted or rejected submission with
-its reason, and the stored count at start-up; comments and IP addresses are
-never logged (Fig. c1-log). Responses are exported as
-`response_id,rating,submitted_at`, the format C-II reads, and the CSV was
-uploaded to XMDrive [xmdrive] as the shared copy (Fig. c1-xmdrive).
+**Validation.** Respondents choose Good, OK or Poor on the survey page. The
+server accepts only these three exact values, the same rule C-II uses; any other
+value is rejected with HTTP 400 and nothing is stored (Fig. c1-valid).
 
-An automated daily job exports the previous day's responses, counts them with
-the C-II rules and stores the result. The staff report shows that result beside
-the live counts (Fig. c1-daily, in the body), and the dashboard warns when a
-day is missing (Fig. c1-status). Staff also sign in to look up a response by ID
-and filter responses; passwords are stored only as salted hashes [werkzeug].
+**Persistence.** Each valid response is saved in a SQLite database file
+[pysqlite] with a unique ID and a Malaysia-time timestamp. Because the data is
+kept in a file, all three test responses were still there after the server was
+stopped and restarted (Fig. c1-restart).
+
+**Logging.** Python's `logging` module [pylogging] records every request, every
+accepted or rejected rating with the reason, and the number of stored responses
+at start-up. Comments and IP addresses are not logged, to protect personal data
+(Fig. c1-log).
+
+**Export.** Responses are exported as a CSV file with the columns C-II reads,
+and the file was uploaded to XMDrive [xmdrive] as the shared copy (Fig.
+c1-xmdrive).
+
+Beyond the brief, a daily job exports the previous day's responses and counts
+them with the C-II rules. Signed-in staff see this result beside the live
+figures (Figs. c1-daily and c1-status), look up a response by its ID and filter
+responses. Staff passwords are stored only as salted hashes [werkzeug].
 
 ## Executed and proposed
 
-Executed and tested: everything above, with 85 automated tests and a Docker
-build checked by GitHub Actions. Proposed only: Firestore in place of SQLite,
-and Cloud Storage in place of the local export folder and the manual XMDrive
-upload [firestore, storage].
+Executed and tested: all of the above, checked by 85 automated tests that run on
+every code change. Proposed only: Firestore instead of SQLite, and Cloud Storage
+instead of the local export folder and the manual XMDrive upload [firestore,
+storage].
 
-Body: 257 words (headings, figure captions and citations excluded).
+Body: 264 words (headings, figure captions and citations excluded; the four bold
+labels included).
