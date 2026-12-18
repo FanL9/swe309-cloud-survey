@@ -1,39 +1,31 @@
-% LaTeX conversion of A1.docx.
-\section{A-I. Cloud Computing Fundamentals}
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{hyperref}
 
-Company A needs a survey system that remains available throughout the
-day, even when a campaign briefly increases traffic to 50 requests per
-second. The normal workload is about 500 submissions per day. According
-to NIST SP 800-145, a cloud service has five essential characteristics
-(Mell \& Grance, 2011).
+\title{A-I. Cloud Computing Fundamentals}
+\date{}
 
-On-demand self-service allows Company A\textquotesingle s IT team to
-deploy or change its Cloud Run service through the
-provider\textquotesingle s console without asking Google staff to
-install a server. Broad network access allows respondents in Malaysia
-and Southeast Asia to submit ratings using HTTPS on phones or laptops.
-Resource pooling means Google assigns computing capacity to Company A
-from shared infrastructure while separating its workload from other
-customers.
+\begin{document}
 
-Rapid elasticity allows Cloud Run to start extra application instances
-during a campaign and release them when demand falls, subject to
-configured limits. For measured service, Cloud Monitoring can show
-request counts and a billing budget alert can warn the three-person IT
-team about spending. These are practical examples of cloud features used
-by the proposed survey service, rather than simply putting a website on
-the internet.
+\section*{A-I. Cloud Computing Fundamentals}
 
-Scalability means being able to handle additional work after more
-resources are added. Elasticity means adding and removing resources as
-demand changes. Resilience means keeping a service operating, or
-recovering it, when a component fails. More instances can improve
-capacity, but they do not automatically guarantee recovery from a
-failure.
+Company A needs a reliable online survey system capable of handling traffic surges of up to 50 requests per second during small campaigns. The micro-characteristics of cloud services are discussed in NIST SP 800-145 [1].
 
-A local cluster can share work across machines, and a grid can connect
-resources across organisations. Neither automatically provides
-provider-style self-service provisioning, rapid elasticity or
-usage-based metering. Such systems can be extended with cloud-like
-functions, but a network connection alone does not satisfy the five NIST
-characteristics (Mell \& Grance, 2011).
+Company A's team is able to create or refresh their Cloud Run service by way of provider's console service on their own, with no need of a Google expert in server installation. Wide area network access means respondents located in Malaysia and Southeast Asia can assess it via HTTPS access from phones or laptop computers. Resource pooling is the ability for Google to allocate a resource pool to provide computing power for Company A, but keep Company A's workload separate from other customers.
+
+With quick elasticity, Cloud Run can scale out copies of an app for a campaign but also scale them back in at slow times within limits. Measured service: Cloud Monitoring with request counts and a billing budget warning for three-person IT on spend. These are real cloud features for the suggested survey service, and it goes beyond putting a website into the Internet.
+
+Scalability means multiplying workload for added resources. Elasticity means scaling resources in or out in response to demand. Resilience means the recovery of a service when something has failed. More instances might scale capacity but don't automatically help recover from failures.
+
+Local clustering can spread work across machines; grid computing can connect resources across organisations. Neither automatically offers provider-style self-service provisioning, quick elasticity, or consumption-based metering. Such systems can be extended with cloud-like functions, but a network connection alone does not satisfy the five NIST characteristics [1].
+
+\subsection*{References}
+\begin{enumerate}
+    \item[{[1]}] P. Mell and T. Grance, ``The NIST definition of cloud computing,'' \textit{NIST Special Publication 800-145}, National Institute of Standards and Technology, 2011. Accessed: Nov. 23, 2026. [Online]. Available: \url{https://doi.org/10.6028/NIST.SP.800-145}
+\end{enumerate}
+
+\end{document}
