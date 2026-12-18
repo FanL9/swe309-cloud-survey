@@ -1,211 +1,77 @@
-% Supporting reproduction and evidence from report.md.
-\subsection{Reproduction and result
-contract}\label{reproduction-and-result-contract}
+\subsection*{Hand count for the assignment's Table 2}\label{m3-trace}
 
-Tested target: Windows, \textbf{Python 3.12}, Java 17, PySpark 3.5.7 /
-Py4J 0.10.9.7, \texttt{local{[}2{]}}, four shuffle partitions, adaptive
-execution disabled for this demo. No cloud account, Hadoop service, Hive
-installation or third-party \texttt{winutils.exe} is needed. Install
-Java from an official distribution (e.g. Eclipse Temurin). Set
-\texttt{JAVA\_HOME} to that installation. Do not commit the runtime or
-virtual environment.
-
-\subsubsection{Reproduce from the repository
-root}\label{reproduce-from-the-repository-root}
+Row 10 repeats r07 from row 7. Row 12 (r11) contains Gd, which is outside
+the three allowed ratings. Removing these two rows leaves ten pairs.
 
 \begin{verbatim}
-py -3.12 -m venv .venv/c3-runtime
-.venv/c3-runtime/Scripts/python.exe -m pip install -r processing/spark/requirements.txt
-.venv/c3-runtime/Scripts/python.exe -m pip install -r app/requirements-dev.txt
-# If Java is not already configured, set JAVA_HOME to your Java 17 directory.
-# This computer also has a checksum-verified portable Temurin in .venv/java/.
-.venv/c3-runtime/Scripts/python.exe processing/spark/verify_c3.py --with-staff-report
+Map
+Split 1    (Good,1)  (Poor,1)  (Good,1)  (OK,1)
+Split 2    (OK,1)    (Good,1)  (Poor,1)  (Good,1)
+Split 3    (OK,1)    (Good,1)
+
+Shuffle                 Reduce
+Good   [1,1,1,1,1]      (Good,5)
+OK     [1,1,1]          (OK,3)
+Poor   [1,1]            (Poor,2)
 \end{verbatim}
 
-The runner checks the two reference datasets and writes the verification
-transcript to \path{evidence/C3/run.txt}. With \texttt{--with-staff-report},
-it also runs the C1 daily command with \texttt{--engine spark} against a
-temporary local SQLite database and verifies the staff report and CSV
-download. Spark-only reproduction requires the first dependency file
-and uses the command without \texttt{--with-staff-report}.
+The sum \(5 + 3 + 2 = 10\) matches the \(12 - 2 = 10\) accepted rows.
+Of the 28 extra rows, 20 added valid ratings. We counted seven more Good,
+seven more OK and six more Poor.
 
-Set \texttt{JAVA\_HOME} to Java 17 before processing an existing C1 export
-directly for a specified day.
+\subsection*{PySpark code}
 
-\begin{verbatim}
-$env:PYSPARK_PYTHON = (Resolve-Path .venv/c3-runtime/Scripts/python.exe).Path
-$env:SPARK_HOME = (Resolve-Path .venv/c3-runtime/Lib/site-packages/pyspark).Path
-.venv/c3-runtime/Scripts/python.exe processing/spark/rating_count.py `
-    --input data/exports/c1-responses-20261123.csv --date 2026-11-23 `
-    --output-dir .venv/c3-dated-export
-\end{verbatim}
+In \path{processing/spark/rating_count.py}, the CSV reader numbers rows in file order.\par
+\noindent Spark uses those numbers to select the first row for each ID before it checks the rating.
 
-The C1 export contains \texttt{response\_id,rating,submitted\_at}.
-The CSV reader accepts UTF-8 with an optional BOM. Rows with inconsistent
-widths and duplicate column headers fail validation. A header-only export
-returns zero for each rating.
+\begingroup
+\fvset{fontsize=\footnotesize}
+\newcommand{\mThreeCode}[2]{%
+  \VerbatimInput[firstline=#1,lastline=#2]{\memberThreeRoot processing/spark/rating_count.py}}
+\mThreeCode{23}{23}
+\mThreeCode{77}{89}
+\mThreeCode{92}{106}
+\mThreeCode{135}{136}
+\endgroup
 
-The adapter assigns a one-based \texttt{source\_row} in physical
-CSV-record order. Spark \texttt{row\_number} over each exact response ID
-keeps the earliest record \textbf{before} rating validation; other
-occurrences are \texttt{duplicate}, including conflicting ratings.
-Blank/whitespace-only IDs are \texttt{invalid\_id}. Only exact
-\texttt{Good}, \texttt{OK}, \texttt{Poor} pass; \texttt{Gd},
-\texttt{good}, blank and \texttt{Good} do not. This does not silently
-repair data. An invalid first occurrence is not replaced by a later
-valid duplicate. The row audit gives exactly one disposition per input
-record.
+\clearpage
+\subsection*{Extended input and output}\label{m3-output}
 
-Daily mode selects the explicit \texttt{--date} or the date in C1's
-\path{responses-YYYY-MM-DD.csv} filename. Spark parses the timestamp's
-explicit offset (or \texttt{Z}) and compares its Malaysia-time date with
-the report date. This includes the opening midnight and excludes the
-following midnight. The audit gives excluded rows the status
-\texttt{outside\_day} or \texttt{invalid\_timestamp} and leaves their
-\texttt{id\_occurrence} blank. First-record-per-ID ranking runs on the
-in-day rows. Other filenames with no date option use whole-file mode.
+The first 12 rows follow Table 2. The timestamps and the remaining 28 rows are synthetic.
 
-\subsubsection{Result contract}\label{result-contract-c3-proposal-only}
-
-Each output folder contains:
-
-{\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-File
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Fields / meaning
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-\texttt{counts.csv} & \texttt{rating,count}; always Good, OK, Poor,
-including zeroes \\
-\texttt{cleaned.csv} & Original three fields; only accepted unique IDs,
-original order \\
-\texttt{audit.csv} &
-\texttt{source\_row,\allowbreak response\_id,\allowbreak rating,\allowbreak
-submitted\_at,\allowbreak id\_occurrence,\allowbreak status} \\
-\texttt{summary.json} & Totals, rules, input SHA-256, UTC run time and runtime.
-Daily results include the report date, time zone, in-day row count and the
-two date exclusion counts. \\
-\texttt{execution-plan.txt} & Actual Spark formatted plan, including
-exchanges and aggregation \\
-\end{longtable}
+\medskip
+\noindent\begin{minipage}[t]{0.44\linewidth}
+\texttt{c3-responses.csv}
+\VerbatimInput[fontsize=\footnotesize]{\memberThreeRoot data/synthetic/c3-responses.csv}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.54\linewidth}
+\texttt{counts.csv}
+\VerbatimInput[fontsize=\footnotesize]{\memberThreeRoot data/aggregated/c3/extended/counts.csv}
+\medskip
+\texttt{summary.json}
+\IfFileExists{fvextra.sty}{%
+  \VerbatimInput[fontsize=\footnotesize,breaklines,breakanywhere,breakanywheresymbolpre={},breaksymbolleft={}]{\memberThreeRoot data/aggregated/c3/extended/summary.json}%
+}{%
+  \VerbatimInput[fontsize=\footnotesize,lastline=11]{\memberThreeRoot data/aggregated/c3/extended/summary.json}%
 }
+\end{minipage}
 
-Python reads the small CSV (maximum 10 MiB) to attach stable row order,
-then uses parameterized Spark SQL VALUES (CSV values are bound literals,
-never SQL text). This avoids the Python-worker socket failures
-encountered with createDataFrame on this Windows machine. Spark performs
-the window, filtering, shuffles and grouping. Python writes the
-collected small results to ordinary CSV so no native Hadoop Windows
-writer is required. Full input and audit are on the driver; this is a
-bounded local implementation, not a scalable distributed file reader. Do
-not remove the size guard and call this a cluster pipeline. For a large
-export, use a distributed data source with a persistent ingestion
-ordinal and distributed output, rather than collecting input or the full
-audit.
+\medskip
+\noindent The hand count and Spark both give \(5+7=12\) Good, \(3+7=10\) OK
+and \(2+6=8\) Poor. The 30 accepted rows, five duplicates and five invalid
+ratings account for all 40 rows.
 
-\subsection{Test coverage}\label{test-coverage}
+\par\medskip
+\noindent\phantomsection\label{c3-daily-report-check}The daily test placed
+one response just before 23 November and one at midnight on 24 November.
+The export excluded both. The staff download matched the export byte for byte.
 
-Ten Spark tests cover reference totals, row dispositions, partition
-invariance, input validation and output consistency. Date tests cover UTC
-offset conversion, both midnight boundaries, invalid timestamps, IDs
-repeated across days and an empty daily export.
-
-Run the Spark tests directly after configuring Java and Python.
-
+\par\medskip
+\noindent\phantomsection\label{reproduction-and-result-contract}To repeat the checks,
+run these commands from the repository root with Python 3.12 and Java 17.
 \begin{verbatim}
-.venv/c3-runtime/Scripts/python.exe -m unittest discover -s tests/processing -v
+python -m pip install -r processing/spark/requirements.txt -r app/requirements-dev.txt
+python processing/spark/verify_c3.py --with-staff-report
 \end{verbatim}
-
-\subsection{C1 daily report check}\label{c3-daily-report-check}
-
-The integration test seeded a temporary C1 SQLite store with six
-responses, including one just before 23 November 2026 (Malaysia time)
-and one at the next midnight. The C1 daily command exported four rows
-and passed them to Spark. The report page for the target date returned
-HTTP 200 after login, displayed the daily result and confirmed the
-live counts. The CSV download returned the original export bytes.
-The next date displayed the labelled whole-file fallback.
-
-\begin{center}
-\begin{tabular}{lrrrr}
-\toprule
-Source & Good & OK & Poor & Total \\
-\midrule
-Expected for the seeded day & 2 & 1 & 1 & 4 \\
-PySpark CSV & 2 & 1 & 1 & 4 \\
-Staff daily report & 2 & 1 & 1 & 4 \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-The test is in \path{tests/processing/check_daily_staff_report.py}.\par
-Its recorded output is in \path{evidence/C3/run.txt}.
-
-\newpage
-\subsection{Execution evidence}\label{execution-evidence}
-
-{\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Evidence
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Location
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-Original Table 2 ID/rating records with synthetic timestamps &
-\texttt{data/synthetic/c3-table2.csv} \\
-40-record extension, including 30 accepted unique IDs &
-\texttt{data/synthetic/c3-responses.csv} \\
-Explicit trace and extended reference count &
-\texttt{docs/C3-data-processing/hand-trace.md},
-\texttt{reference-count.md} \\
-Per-row expected decisions and totals &
-\texttt{tests/processing/expected-ledger.csv},
-\texttt{expected-counts.json} \\
-Actual program, pinned dependency file, reproduction runner &
-\texttt{processing/spark/} \\
-Actual counts, cleaned CSV, row audit, runtime, execution plan &
-\texttt{data/aggregated/c3/table2/} and \texttt{extended/} \\
-Actual sanitized command output and edge-test results &
-\path{evidence/C3/run.txt} \\
-Automated comparisons and observed versions &
-\path{evidence/C3/verification.json} \\
-Upstream revision and protected-file check &
-\href{https://github.com/FanL9/swe309-cloud-survey/blob/250325176b82505e4c833fa4bd83f2aefc9b06c8/evidence/C3/sync-check.json}{sync-check.json} \\
-\end{longtable}
-}
-
-Paths in the table are repository-relative. The CSVs and text records
-are primary evidence, not synthetic terminal screenshots. To reproduce:
-run
-\path{.venv/c3-runtime/Scripts/python.exe} \path{processing/spark/verify_c3.py}
-\texttt{--with-staff-report}
-from the repository root. Runtime binaries and failed-run raw output
-stay under ignored \texttt{.venv/}.
-
-Windows Python-worker ingestion failed (WinError 10038 was observed on
-Python 3.13); switching to 3.12 alone also failed. Parameterized SQL
-VALUES ingestion avoids those workers. Python 3.12 is the tested
-successful route. Nonfatal Hadoop-native/winutils warnings do not
-establish a Hadoop installation and are retained in the actual
-transcript. This job does not use native Hadoop output writers. No
-external winutils binary was downloaded.
-
-Do not substitute this C-II packet for the complete 2,250-2,750-word
-group report, signed contribution record or marking rubric. C-I
-prototype/XMDrive/cloud evidence belongs to C1/C2 and was not modified
-or marked complete by this work.
+\label{execution-evidence}
+\noindent The run log is in \path{evidence/C3/run.txt}.
