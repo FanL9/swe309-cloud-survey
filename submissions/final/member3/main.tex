@@ -1,9 +1,27 @@
 \documentclass[a4paper,11pt]{article}
 \input{../latex-preamble.tex}
+\newcommand{\memberThreeRoot}{../../../}
 
 \begin{document}
 \input{../../../docs/A3-foundational-systems/report.tex}
 \input{../../../docs/C3-data-processing/report.tex}
+
+% The group bibliography already contains these three papers.
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.5pt}\small
+\bibitem{gfs}
+S. Ghemawat, H. Gobioff and S.-T. Leung,
+\href{https://research.google/pubs/the-google-file-system/}{\emph{The Google File System}},
+in SOSP, 2003, pp.~29--43.
+\bibitem{mapreduce}
+J. Dean and S. Ghemawat,
+\href{https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/}{\emph{MapReduce: Simplified data processing on large clusters}},
+in OSDI, 2004, pp.~137--150.
+\bibitem{bigtable}
+F. Chang \emph{et al.},
+\href{https://research.google/pubs/bigtable-a-distributed-storage-system-for-structured-data/}{\emph{Bigtable: A distributed storage system for structured data}},
+in OSDI, 2006, pp.~205--218.
+\end{thebibliography}
 \clearpage
 \appendix
 \section{C-II supporting material}

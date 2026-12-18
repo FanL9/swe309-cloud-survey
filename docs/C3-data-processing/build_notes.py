@@ -47,6 +47,8 @@ def p(text, style="PacketBody"):
 
 
 def inline(text):
+    # The reading copy uses inline Markdown links. Print just the linked words.
+    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
     text = escape(text)
     text = re.sub(r"`([^`]+)`", r'<font name="Courier">\1</font>', text)
     return re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", text)
@@ -91,17 +93,10 @@ def build():
     runtime = verification["datasets"]["extended"]["runtime"]
     with (ROOT / "data/aggregated/c3/extended/audit.csv").open(encoding="utf-8", newline="") as stream:
         audit = list(csv.DictReader(stream))
-    story = [p("C-II / Rating-count pipeline", "PacketTitle"),
-             p("DATA PROCESSING REPORT  |  22 NOVEMBER 2026", "PacketSmall")]
-    # Preserve the actual technical prose, with references and limitations.
-    text = (HERE / "report.md").read_text(encoding="utf-8")
-    selected = text.split("## Results and interpretation\n\n", 1)[1].split("## Reflection and integration boundary", 1)[0]
-    reflection = text.split("## Reflection and integration boundary\n\n", 1)[1].split("## Evidence and scope", 1)[0]
-    for block in selected.strip().split("\n\n"):
-        if block.startswith("## "):
-            story.append(p(inline(block[3:]), "PacketHeading"))
-        else:
-            story.append(p(inline(" ".join(block.splitlines()))))
+    title, *paragraphs = (HERE / "report.md").read_text(encoding="utf-8").strip().split("\n\n")
+    story = [p(inline(title.removeprefix("# ")), "PacketTitle")]
+    for block in paragraphs:
+        story.append(p(inline(" ".join(block.splitlines()))))
     story.append(PageBreak())
     story += [p("01 / Table 2 reference trace", "PacketTitle"),
               p("Table 2 hand trace. CSV record numbers exclude the header. Synthetic timestamps were added; the assignment provides only IDs and ratings.")]
@@ -137,7 +132,7 @@ def build():
     ], [27, 35, 65, 160, WIDTH-287], compact=True))
     story += [Spacer(1, 8), p("Source: data/aggregated/c3/extended/audit.csv. Every ID/rating/status matches the separate expected-ledger.csv fixture. Source ordinal is assigned before repartitioning; record 40 does not replace record 14.", "PacketSmall"), PageBreak(),
               p("03 / Actual execution evidence", "PacketTitle"),
-              p("The following table is generated from successful verification.json, not from expected values. All three subprocess exit codes were zero.")]
+              p(f"Spark results recorded on {verification['verified_at_utc'][:10]} in verification.json.")]
     story.append(table(["Dataset", "Input", "Accepted", "Duplicate", "Invalid", "Good/OK/Poor"], [
         [label, d["input_rows"], d["accepted"], d["duplicate"], d["invalid_rating"],
          "/".join(str(d["counts"][r]) for r in ("Good", "OK", "Poor"))]
@@ -145,15 +140,12 @@ def build():
     ], [70, 44, 60, 60, 48, WIDTH-282]))
     story += [p("Observed runtime", "PacketHeading"),
               p(f"Windows; Python {runtime['python']}; Spark {runtime['spark']}; Java {runtime['java']}. Master: {runtime['master']}. Input and shuffle partitions: 4; AQE disabled. No cloud region. Verified at {verification['verified_at_utc']}.", "PacketSmall"),
-              p("Eight real-Spark tests passed: reference totals/ledger and prefix; partition and delivery-order invariance; invalid-first duplicate; exact ratings and missing IDs; empty input; quoted/Unicode SQL parameter binding; CSV contract errors; output consistency and unchanged source.", "PacketSmall"),
+              p("The tests cover the reference counts, row order, duplicate IDs, invalid ratings, empty input, CSV validation and the midnight boundaries in Malaysia time.", "PacketSmall"),
               p("Physical plan excerpt", "PacketHeading"),
               Preformatted("LocalTableScan\n  Exchange RoundRobinPartitioning(4)\n    Exchange hashpartitioning(response_id, 4)\n      Sort -> Window row_number -> disposition\n        Cache -> Filter accepted\n          partial_count -> Exchange by rating\n            final HashAggregate count", STYLES["PacketCode"]),
               p("This is a readable outline of execution-plan.txt, not a terminal screenshot. The raw formatted plans, actual sanitized transcript and machine-readable verification are stored alongside the code. Native-Hadoop/winutils and PySpark socket ResourceWarnings in the transcript are nonfatal for the successful route; no native Hadoop writer or external winutils binary was used.", "PacketSmall"),
               p("Reproduction", "PacketHeading"),
-              Preformatted("py -3.12 -m venv .venv/c3-runtime\n$py = '.venv/c3-runtime/Scripts/python.exe'\n& $py -m pip install -r processing/spark/requirements.txt\n# Set JAVA_HOME to Java 17 if not already configured.\n& $py processing/spark/verify_c3.py", STYLES["PacketCode"]),
-              p("The runner can discover this computer's checksum-verified portable JRE in ignored .venv/java/. It changes no global settings.", "PacketSmall"),
-              p("Reflection and integration boundary", "PacketHeading"),
-              p(inline(" ".join(reflection.splitlines())), "PacketSmall"),
+              Preformatted("py -3.12 -m venv .venv/c3-runtime\n$py = '.venv/c3-runtime/Scripts/python.exe'\n& $py -m pip install -r processing/spark/requirements.txt -r app/requirements-dev.txt\n# Set JAVA_HOME to Java 17 if not already configured.\n& $py processing/spark/verify_c3.py --with-staff-report", STYLES["PacketCode"]),
               PageBreak(), p("04 / Sources and evidence map", "PacketTitle")]
     refs = [
         ("[1] Apache Spark 3.5.7. Window functions.", "https://spark.apache.org/docs/3.5.7/sql-ref-syntax-qry-select-window.html"),
@@ -170,7 +162,8 @@ def build():
               p("Files for independent reproduction", "PacketHeading")]
     for item in ["processing/spark/rating_count.py - actual pipeline (complete source follows)",
                  "processing/spark/verify_c3.py - runs jobs/tests and compares every row",
-                 "tests/processing/test_rating_count.py - eight edge and integration tests",
+                 "tests/processing/test_rating_count.py - Spark tests",
+                 "tests/processing/check_daily_staff_report.py - daily export and staff report",
                  "tests/processing/expected-ledger.csv - independent reference disposition",
                  "data/synthetic/c3-table2.csv and c3-responses.csv - immutable input",
                  "data/aggregated/c3/table2/ and extended/ - real complete outputs",

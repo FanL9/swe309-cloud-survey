@@ -1,100 +1,49 @@
-% LaTeX conversion of foundational-systems.md.
-\section{A3. Foundational Systems and Their Modern
-Equivalents}\label{a3.-foundational-systems-and-their-modern-equivalents}
+\section*{A-III. Foundational systems and their modern equivalents}\label{a3.-foundational-systems-and-their-modern-equivalents}
 
-Google\textquotesingle s foundational systems address three
-complementary challenges: storing large files reliably, processing
-distributed datasets, and serving structured records efficiently. Their
-principles remain relevant to Company A\textquotesingle s survey
-service, although modern technologies provide different execution models
-and operational responsibilities.
+At Company A, the help desk looks up responses by ID. A manager might ask how
+many customers chose Poor yesterday. Our proposed design uses Firestore for
+individual lookups and saves a daily CSV in Cloud Storage so staff can repeat
+the count.
 
-\subsection{Original Problems and Core
-Mechanisms}\label{original-problems-and-core-mechanisms}
+The Google File System (GFS) split large files into 64~MB chunks and usually
+stored three copies of each chunk on separate servers. A master kept track of
+each copy and told clients which servers to contact. If one server failed,
+clients could read directly from another~\cite{gfs}. Colossus, Google's
+successor to GFS, distributes that metadata across many servers to handle more
+files~\cite{m3colossus}. Cloud Storage runs on Colossus
+(Table~\ref{tab:member3-systems}).
 
-\textbf{Google File System (GFS)} addressed reliable storage of large
-datasets on inexpensive machines where hardware failures were expected.
-Files were divided into 64 MB chunks distributed across chunkservers,
-normally with three replicas. A single master maintained metadata,
-including the namespace and chunk locations, while clients transferred
-file data directly to chunkservers. Replication and automatic recovery
-maintained availability despite individual server failures. The design
-prioritised throughput for large sequential operations rather than low
-latency for numerous small files.
+MapReduce scheduled tasks across machines and reran any that failed, leaving
+programmers to define the calculation. In a survey count, each map task reads an
+input split and emits a pair such as (Poor, 1) for each valid response. The
+shuffle groups the values by rating, and a reducer adds them
+up~\cite{mapreduce}. Spark also groups records by key and can keep intermediate
+results in memory~\cite{m3spark}.
 
-\textbf{MapReduce} simplified large-scale computation by hiding
-scheduling, communication and worker failure handling. The map function
-transformed input records into intermediate key-value pairs. Shuffle
-transferred and grouped intermediate values by key, and reduce combined
-each group into final results. Failed tasks were scheduled again;
-completed map tasks could also require re-execution when their locally
-stored outputs became unavailable. For survey reporting, mapping each
-valid response to \texttt{(rating,\ 1)} and reducing by addition
-produces rating totals. A MapReduce input split defines a processing
-task\textquotesingle s input; a GFS chunk defines a storage unit. These
-concepts are related but are not identical.
+Bigtable let applications find a single record without scanning a large table.
+It sorted rows by key, grouped related columns into families and used timestamps
+to distinguish versions of each cell~\cite{bigtable}. Cloud Bigtable keeps this
+layout and handles upgrades for users~\cite{m3cloudbt}. In our Firestore design,
+the response ID doubles as the document ID~\cite{m3firestore}.
 
-\textbf{Bigtable} addressed scalable storage and access for structured
-datasets with varied latency requirements. Its data model is a sparse,
-sorted map indexed by row key, column key and timestamp. Row keys
-determine ordering and enable targeted lookups; column families group
-related columns; timestamps distinguish multiple versions of a cell.
-Tables are partitioned into tablets distributed across servers. This
-supports record access and range scans without requiring complete files
-to be processed for every request.
-
-\subsection{Comparison with Modern
-Technologies}\label{comparison-with-modern-technologies}
-
-{\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Historical system
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Current successor or equivalent
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-What stays the same
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-What changed and why
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-GFS & Apache Hadoop HDFS 3.5.0 & Large files are partitioned across
-storage workers; metadata management and replication support reliable
-access. & HDFS uses NameNodes and DataNodes. Configurable active/standby
-NameNodes support failover, reducing metadata-service downtime. HDFS is
-an equivalent design rather than Google\textquotesingle s direct
-successor. \\
-MapReduce & Apache Spark 4.3.0 & Partitioned computation, key-based
-shuffling and recovery through recomputation remain central. & Spark
-uses directed acyclic graphs (DAGs) and supports caching reusable
-datasets in memory, reducing repeated computation and disk access in
-iterative workloads. Shuffles can still involve disk. \\
-Bigtable & Google Cloud Bigtable & Sorted row keys, column families and
-timestamped cell versions retain the original model. & Managed upgrades,
-configurable autoscaling and replication across clusters reduce
-administration and support changing workloads and availability
-requirements. \\
-\end{longtable}
-}
-
-\subsection{Relevance to Company A}\label{relevance-to-company-a}
-
-For Company A, these ideas distinguish durable export storage, daily
-aggregation and individual-response lookup. Exported survey files
-support repeatable reporting, aggregation computes rating totals, and a
-live record store supports the help desk\textquotesingle s response-ID
-queries. However, approximately 500 submissions per day do not justify
-operating large distributed clusters. The systems provide conceptual
-guidance; actual technology selection should match workload size and the
-three-person IT team\textquotesingle s capacity. Distributed processing
-introduces scheduling and communication overhead, so its educational
-value should be distinguished from its practical necessity at this
-scale.
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\captionsetup{type=table}
+\caption{How modern systems build on the original designs}
+\label{tab:member3-systems}
+\small
+\begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Original & Modern system & What stayed the same & What changed and why \\
+\midrule
+GFS & Colossus~\cite{m3colossus} & Clients read data directly from storage servers. &
+Sharing metadata across servers lets Colossus track more files. \\
+GFS & HDFS 3.5.0~\cite{m3hdfs} & DataNodes store replicated blocks. &
+A standby NameNode can take over to shorten outages. \\
+MapReduce & Apache Spark~\cite{m3spark} & Tasks group data by key. &
+Spark plans work as a directed acyclic graph to reduce disk writes. \\
+Bigtable & Cloud Bigtable~\cite{m3cloudbt} & Row keys, column families and cell versions. &
+Google manages upgrades and can adjust capacity as demand changes. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par

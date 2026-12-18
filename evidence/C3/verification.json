@@ -1,13 +1,14 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-11-22T07:36:03.052999+00:00",
+  "verified_at_utc": "2026-12-11T12:06:29.360825+00:00",
   "source_sha256": {
-    "processing/spark/rating_count.py": "74e0cadece42114f2d7d6360c69fe4b34e6394104ebccc3e1ae3767b3acf00a0",
-    "processing/spark/verify_c3.py": "65373ed66fb7720d97e5802c53f95fb056587b52011d44d00a73bccdbe7f76ff",
+    "processing/spark/rating_count.py": "77d2e3afa545708600efa2157ce7f558e4664c23650622a061572195385a0a6d",
+    "processing/spark/verify_c3.py": "f5dc9bfa83d76752d7490694b7277833328cf180c22bf9198c5c8f29515b2ca8",
     "processing/spark/requirements.txt": "b7ff49b7a09bfddd823aa176f72372cd620942dc4b33ad655c374c7e28e5e2f6",
-    "tests/processing/test_rating_count.py": "37f4b94ced849610c19c3bf4fb62dda260251675357ea223dd423bf9e903796f",
+    "tests/processing/test_rating_count.py": "f2e0a6d44c00a496e1fc042d982b5b041d59e3ac076e2cabdfc6e0829608470c",
     "tests/processing/expected-counts.json": "6c5925abf7a87e5d3d8aa526e193ac0ff0cdef4fbe09d977d80e89ca3527b7d5",
-    "tests/processing/expected-ledger.csv": "5f36d5d5eff28bc83e1a6dd756a2981a431dc28e1fd93a281de19a170be12542"
+    "tests/processing/expected-ledger.csv": "5f36d5d5eff28bc83e1a6dd756a2981a431dc28e1fd93a281de19a170be12542",
+    "tests/processing/check_daily_staff_report.py": "595504736a5d5b99c3ba2da407aa403f3748c41516d5dfd378d6002c0fbd9fa0"
   },
   "commands": [
     {
@@ -20,6 +21,10 @@
     },
     {
       "command": "python -m unittest discover -s tests/processing -p test_*.py -v",
+      "exit_code": 0
+    },
+    {
+      "command": "python tests/processing/check_daily_staff_report.py",
       "exit_code": 0
     }
   ],
@@ -76,8 +81,9 @@
     }
   },
   "table2_preserved_as_prefix": true,
+  "c1_daily_staff_report": "passed",
   "limitations": [
     "Single machine only",
-    "No C1/C2/cloud integration executed"
+    "Cloud scheduling and deployment were outside this verification"
   ]
 }
