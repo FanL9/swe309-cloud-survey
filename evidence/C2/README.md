@@ -19,9 +19,15 @@
 | E10 | c2-e10-secret-check.txt | command output | No scrypt hash in the repository; only .env.example exists |
 | E11 | c2-e11-csrf.txt | command output | Login POST without a valid CSRF token returns HTTP 400 |
 | E12 | c2-e12-peak-design.md | design note | Peak arithmetic derived from B2 assumptions; design only, not measured |
+| E13 | c2-e13-report-c3.png | screenshot | C3 batch report shows Good 12, OK 10, Poor 8 (total 30) |
+| E14 | c2-e14-daily-job-console.png | screenshot | Manual daily batch completed for 11–17 December 2026 |
+| E15 | c2-e15-daily-report.png | screenshot | Daily batch report for 17 December 2026 |
+| E16 | c2-e16-dashboard-status.png | screenshot | Dashboard confirms the daily report is up to date |
+| E17 | c2-e17-scheduled-task-limitation.png | screenshot | Native scheduled tasks are unavailable on the free account |
 
 Notes:
 - All data is synthetic. No real respondent data, passwords or keys are included.
 - E01 to E11 were produced on the live deployment; E12 is a design calculation.
 - The PythonAnywhere deployment is the verification environment. The production
   design referenced in B1/B2 remains Google Cloud Run.
+- E13 was captured on 14 December 2026; E14–E17 were captured on 18 December 2026. The daily batch was executed manually. Automatic scheduling at 16:15 UTC remains proposed, not deployed.
