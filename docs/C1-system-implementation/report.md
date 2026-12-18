@@ -1,48 +1,39 @@
-# C-I: survey prototype (C1)
+# C-I(a). Survey prototype
 
-## Implementation and results
+Markdown copy of `report.tex`, which is the source used in the group paper.
+Citations use the keys of `submissions/final/member2/latex/references.tex`;
+figures are in `appendix.tex` (Appendix: C-I(a) prototype screenshots and log).
 
-The prototype is a Flask 3.1.3 web application [1], run locally on Windows with
-Python 3.13.2. A respondent chooses Good, OK or Poor on the survey page, or a
-client posts JSON to `/api/responses`. The server, not the browser, checks the
-rating against exactly those three strings, with no trimming or case folding, so
-the rule matches the C-II pipeline. Any other value returns HTTP 400 and is not
-stored (Fig. C1-4).
+The prototype is a Flask 3.1.3 web application [flask], run locally with Python
+3.13 and deployed on PythonAnywhere (C-I(b)).
 
-Valid responses are written to a SQLite file through Python's `sqlite3` module
-[2], each with a generated response ID and a Malaysia-time timestamp. Because the
-data lives in a file rather than in the running process, the three test responses
-were still present after the server was stopped and started again (Figs. C1-5 and
-C1-6; the startup log reports `responses=3`).
+A respondent chooses Good, OK or Poor on the survey page. Before anything is
+stored, the server checks that the rating is exactly one of these three values,
+the same rule C-II applies, so a value such as "Excellent" is rejected with HTTP
+400 (Fig. c1-valid).
 
-Python's `logging` module [3] records every request with its status code and
-duration, each accepted or rejected submission with the reason, and each start
-with the stored count. Comments and IP addresses are never logged. The stored
-responses are exported as `response_id,rating,submitted_at`, the format C-II
-consumes, and the CSV was uploaded manually to XMDrive as the shared copy for the
-daily report [4] (Fig. C1-10).
+A valid response is then written to a SQLite database file [pysqlite] with a
+Malaysia-time timestamp and a unique ID for support-desk lookup. Because the data
+sits in a file, the three test responses were still present after the server was
+stopped and restarted (Fig. c1-restart).
 
-Beyond the brief, authorised staff can sign in, look up a response by its ID,
-filter responses, view a live dashboard and print a daily report. The report
-shows the C-II batch counts beside the live figures but labels them separately.
-Staff passwords are stored only as salted hashes [5].
+Each step is recorded with Python's `logging` module [pylogging]: every request
+with its status code, every accepted or rejected rating with the reason, and the
+number of stored responses at start-up. Comments and IP addresses are kept out
+of the log to limit personal data (Fig. c1-log).
+
+The stored responses are exported as a CSV file in the format C-II reads and
+uploaded to XMDrive [xmdrive] as the shared copy (Fig. c1-xmdrive). A daily job
+repeats this export for the previous day and counts the ratings with the C-II
+rules. Signed-in staff see that result beside the live figures (Figs. c1-daily
+and c1-status) and can look up or filter responses; their passwords are stored
+only as salted hashes [werkzeug].
 
 ## Executed and proposed
 
-Executed locally: all of the above, plus 85 automated tests and a Docker image
-build and smoke test run by GitHub Actions. The production plan moves live responses from SQLite to Firestore Standard
-(Native mode). A daily job would write a date-scoped CSV to private Cloud Storage,
-replacing the manual XMDrive upload in that design. The adapter and scheduled
-export remain planned.
+Everything above was executed and tested, with 85 automated tests run on every
+code change. Firestore in place of SQLite, and Cloud Storage in place of the
+local export folder and the manual XMDrive upload, remain proposed [firestore,
+storage].
 
-## References
-
-[1] Pallets, "Flask 3.1.3," PyPI. https://pypi.org/project/Flask/3.1.3/ (accessed Nov. 23, 2026).
-
-[2] Python Software Foundation, "sqlite3 — DB-API 2.0 interface for SQLite databases," Python 3.13 Documentation. https://docs.python.org/3.13/library/sqlite3.html (accessed Nov. 23, 2026).
-
-[3] Python Software Foundation, "logging — Logging facility for Python," Python 3.13 Documentation. https://docs.python.org/3.13/library/logging.html (accessed Nov. 23, 2026).
-
-[4] XMUM LINC, "Online Storage." https://linc.xmu.edu.my/online-storage/ (accessed Nov. 18, 2026).
-
-[5] Pallets, "Utilities: werkzeug.security," Werkzeug 3.1.x Documentation. https://werkzeug.palletsprojects.com/en/stable/utils/ (accessed Nov. 23, 2026).
+Body: 262 words (headings, figure captions and citations excluded).
