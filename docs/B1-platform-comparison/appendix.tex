@@ -1,0 +1,36 @@
+% B-I pricing evidence (Member 1, Li Jingqi), shown as Appendix A.
+% Images are found through \graphicspath set by the entry file.
+The following values are taken from the actual exported calculator files dated 23 November 2026. Screenshots and exports are used as pricing evidence, not as proof of deployment or load testing.
+
+\subsection*{A1. AWS Pricing Calculator PDF export (extract)}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{assets/aws-calculator.png}
+\caption{AWS Pricing Calculator export, 23 November 2026: EC2/EBS USD 21.19, DynamoDB USD 0.04, subtotal USD 21.23. Public IPv4 is not itemised in this export.}
+\label{fig:b1-aws-calculator}
+\end{figure}
+
+\subsection*{A2. Google Cloud Pricing Calculator CSV export (verbatim numeric values)}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Google Cloud Pricing Calculator CSV export, 23 November 2026.}
+\label{tab:b1-gcp-export}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedleft\arraybackslash}p{3cm} >{\raggedleft\arraybackslash}p{3cm}}
+\toprule
+\textbf{Exported service / SKU} & \textbf{Quantity} & \textbf{Exported USD} \\
+\midrule
+Cloud Run --- Services CPU Tier 2 & 10,000,000 & 0.3360 \\
+Cloud Run --- Services Memory Tier 2 & 5,000,000 & 0.0175 \\
+Cloud Run --- Requests & 50,000 & 0.0000 \\
+Firestore --- reads, Singapore & 45,625 & 0.0000 \\
+Firestore --- writes, Singapore & 45,625 & 0.0000 \\
+Firestore --- deletes, Singapore & 0 & 0.0000 \\
+Firestore --- storage, Singapore (GiB) & 0.05 & 0.0000 \\
+\midrule
+\textbf{Total from export} & --- & \textbf{0.3535} \\
+\bottomrule
+\end{tabularx}
+\end{table}
