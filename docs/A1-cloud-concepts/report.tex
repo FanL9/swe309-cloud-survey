@@ -1,19 +1,9 @@
-\documentclass[11pt, a4paper]{article}
-\usepackage[a4paper, margin=2.5cm]{geometry}
-\usepackage{fontspec}
-\usepackage[english, bidi=basic, provide=*]{babel}
-\babelprovide[import, onchar=ids fonts]{english}
-\babelfont{rm}{Noto Sans}
-\usepackage{hyperref}
+% A-I (Member 1, Li Jingqi). Body only: it is \input by
+% submissions/final/main.tex and member1/main.tex. Citations use the group
+% bibliography (submissions/final/member2/latex/references.tex).
+\section*{A-I. Cloud computing fundamentals}\label{sec:a1}
 
-\title{A-I. Cloud Computing Fundamentals}
-\date{}
-
-\begin{document}
-
-\section*{A-I. Cloud Computing Fundamentals}
-
-Company A needs a reliable online survey system capable of handling traffic surges of up to 50 requests per second during small campaigns. The micro-characteristics of cloud services are discussed in NIST SP 800-145 [1].
+Company A needs a reliable online survey system capable of handling traffic surges of up to 50 requests per second during small campaigns. The micro-characteristics of cloud services are discussed in NIST SP 800-145~\cite{nist145}.
 
 Company A's team is able to create or refresh their Cloud Run service by way of provider's console service on their own, with no need of a Google expert in server installation. Wide area network access means respondents located in Malaysia and Southeast Asia can assess it via HTTPS access from phones or laptop computers. Resource pooling is the ability for Google to allocate a resource pool to provide computing power for Company A, but keep Company A's workload separate from other customers.
 
@@ -21,11 +11,4 @@ With quick elasticity, Cloud Run can scale out copies of an app for a campaign b
 
 Scalability means multiplying workload for added resources. Elasticity means scaling resources in or out in response to demand. Resilience means the recovery of a service when something has failed. More instances might scale capacity but don't automatically help recover from failures.
 
-Local clustering can spread work across machines; grid computing can connect resources across organisations. Neither automatically offers provider-style self-service provisioning, quick elasticity, or consumption-based metering. Such systems can be extended with cloud-like functions, but a network connection alone does not satisfy the five NIST characteristics [1].
-
-\subsection*{References}
-\begin{enumerate}
-    \item[{[1]}] P. Mell and T. Grance, ``The NIST definition of cloud computing,'' \textit{NIST Special Publication 800-145}, National Institute of Standards and Technology, 2011. Accessed: Nov. 23, 2026. [Online]. Available: \url{https://doi.org/10.6028/NIST.SP.800-145}
-\end{enumerate}
-
-\end{document}
+Local clustering can spread work across machines; grid computing can connect resources across organisations. Neither automatically offers provider-style self-service provisioning, quick elasticity, or consumption-based metering. Such systems can be extended with cloud-like functions, but a network connection alone does not satisfy the five NIST characteristics~\cite{nist145}.
