@@ -1,6 +1,11 @@
 % Cover page and contribution record for the merged report (main.tex).
 % Neither page counts towards the word limit. Student IDs and signatures are
 % filled in by each member; nothing here is signed on anyone's behalf.
+% Student IDs are kept out of the public repository: put them in
+% student-ids.tex next to main.tex (ignored by git), e.g. \renewcommand{\sidFan}{...}.
+\newcommand{\sidLi}{}\newcommand{\sidFan}{}\newcommand{\sidWang}{}
+\newcommand{\sidCheng}{}\newcommand{\sidZhu}{}
+\IfFileExists{student-ids.tex}{\input{student-ids.tex}}{}
 \begin{titlepage}
 \centering
 \vspace*{18mm}
@@ -21,11 +26,11 @@
 \toprule
 \textbf{Member} & \textbf{Student ID} & \textbf{Sections} \\
 \midrule
-Li Jingqi & & A-I, B-I \\
-Fan Li & & A-II, B-II \\
-Wang Zhaoyang & & A-III, C-II \\
-Cheng Shaozhe & & C-I(a) \\
-Zhu Changxu & & C-I(b), Part C reflection \\
+Li Jingqi & \sidLi & A-I, B-I \\
+Fan Li & \sidFan & A-II, B-II \\
+Wang Zhaoyang & \sidWang & A-III, C-II \\
+Cheng Shaozhe & \sidCheng & C-I(a) \\
+Zhu Changxu & \sidZhu & C-I(b), Part C reflection \\
 \bottomrule
 \end{tabular}
 \vfill

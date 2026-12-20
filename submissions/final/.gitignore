@@ -6,3 +6,5 @@
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+# Student IDs stay local; the repository is public.
+student-ids.tex
