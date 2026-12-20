@@ -3,7 +3,7 @@
 % bibliography; the pricing evidence is in appendix.tex (Appendix A).
 \section*{B-I. Comparison of cloud hosting approaches}\label{sec:b1}
 
-Company A has only three IT staff, so the amount of server administration matters. This comparison uses Amazon EC2 (IaaS) and Google Cloud Run (serverless/PaaS) in Singapore, a nearby region for Malaysian users. Both services support a custom survey application, but they place different responsibilities on the customer. Table~\ref{tab:b1-features} compares their features using the vendors' technical documentation~\cite{b1awsregions,b1awsscaling,b1awsiam,scaling,b1runiam,b1runlocations}.
+Company A has only three IT staff, so the amount of server administration matters. This comparison uses Amazon EC2 (IaaS) and Google Cloud Run (serverless/PaaS) in Singapore, a nearby region for Malaysian users. Both services support a custom survey application, but they place different responsibilities on the customer. Table~\ref{tab:b1-features} compares their features using the vendors' technical documentation~\cite{b1awsregions,scaling,b1runlocations}.
 
 \begin{table}[htbp]
 \centering
@@ -25,7 +25,7 @@ Main cost drivers & EC2 running hours, EBS, IPv4, database requests and transfer
 \bottomrule
 \end{tabularx}
 \par\vspace{0.3em}
-\raggedright\footnotesize Note: Information is based on official AWS and Google Cloud documentation~\cite{b1awsscaling,b1awsiam,scaling,b1runiam,b1cloudwatch,b1runmonitoring}.
+\raggedright\footnotesize Note: Information is based on official AWS and Google Cloud documentation~\cite{b1awsregions,scaling,b1runlocations}.
 \end{table}
 
 For cost comparison, the case assumes 500 normal submissions per day for 30 days, plus one 10-minute campaign at 50 requests per second. This represents about 45,000 requests and 45,000 database writes per month. Each response is assumed to be 1 KB, with one later database read and approximately 0.05 GB of data in the first month. Both official calculator exports were checked on 23 November 2026, using Singapore and USD~\cite{b1awscalc,b1gcpcalc}.

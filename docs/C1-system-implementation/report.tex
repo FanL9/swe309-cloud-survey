@@ -13,13 +13,13 @@ these three values, the same rule C-II applies, so a value such as
 ``Excellent'' is rejected with HTTP~400 (Fig.~\ref{fig:c1-valid}).
 
 A valid response is then written to a SQLite database
-file~\cite{pysqlite} with a Malaysia-time timestamp and a unique ID for
+file with a Malaysia-time timestamp and a unique ID for
 support-desk lookup. Because the data sits in a file, the three test
 responses were still present after the server was stopped and restarted
 (Fig.~\ref{fig:c1-restart}).
 
 Each step is recorded with Python's \texttt{logging}
-module~\cite{pylogging}: every request with its status code, every
+module: every request with its status code, every
 accepted or rejected rating with the reason, and the number of stored
 responses at start-up. Comments and IP addresses are kept out of the log
 to limit personal data (Fig.~\ref{fig:c1-log}).
@@ -30,7 +30,7 @@ and uploaded to XMDrive~\cite{xmdrive} as the shared copy
 previous day and counts the ratings with the C-II rules. Signed-in staff see that result beside the live figures
 (Figs.~\ref{fig:c1-daily} and~\ref{fig:c1-status}) and can look up or
 filter responses; their passwords are stored only as salted
-hashes~\cite{werkzeug}.
+hashes.
 
 \begin{figure}[!htbp]
   \centering
