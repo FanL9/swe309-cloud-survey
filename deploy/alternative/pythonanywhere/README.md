@@ -12,7 +12,7 @@ did not allow waiting for billing verification.
 | Plan | Beginner (free), no payment card required |
 | Limits | 100 CPU seconds/day, 512 MiB disk, 1 web app, 1 worker |
 | Account expiry | One month after signup |
-| Public endpoint | https://changxuzhu.pythonanywhere.com |
+| Public endpoint | https://<account>.pythonanywhere.com |
 | Python | 3.10.12 |
 | Dependencies | Flask 3.1.3, gunicorn 27.0.1 (from `app/requirements.txt`) |
 
@@ -26,9 +26,9 @@ remains Google Cloud Run.
 3. Install dependencies: `cd ~/swe309-cloud-survey-main/app && pip install -r requirements.txt`.
 4. **Web** -> Add a new web app -> **Manual configuration** (not the Flask template,
    which would create its own entry point) -> Python 3.10.
-5. Set Source code and Working directory to `/home/CHANGXUZHU/swe309-cloud-survey-main/app`,
-   and Virtualenv to `/home/CHANGXUZHU/.virtualenvs/survey-env`.
-6. Replace `/var/www/CHANGXUZHU_pythonanywhere_com_wsgi.py` with the content of
+5. Set Source code and Working directory to `/home/<account>/swe309-cloud-survey-main/app`,
+   and Virtualenv to `/home/<account>/.virtualenvs/survey-env`.
+6. Replace `/var/www/<account>_pythonanywhere_com_wsgi.py` with the content of
    `wsgi.example` in this folder, filling in the three secret values and the
    `C3_COUNTS_PATH` username.
 7. Set **Force HTTPS** to Enabled, press **Reload**.
@@ -46,7 +46,7 @@ missing.
 1. **Tasks** tab -> create a daily scheduled task at **16:15** (task times are
    in UTC; 16:15 UTC = 00:15 Malaysia time).
 2. Command (one line):
-   `cd /home/CHANGXUZHU/swe309-cloud-survey-main/app && /home/CHANGXUZHU/.virtualenvs/survey-env/bin/python daily_job.py --catch-up 7`
+   `cd /home/<account>/swe309-cloud-survey-main/app && /home/<account>/.virtualenvs/survey-env/bin/python daily_job.py --catch-up 7`
 3. Run the same command once in a Bash console and check that it prints
    `daily job finished day=...`; open `/staff/report?date=<yesterday>` and
    confirm the "Daily batch result" card and the dashboard's "Up to date".

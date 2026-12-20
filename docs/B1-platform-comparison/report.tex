@@ -3,7 +3,7 @@
 % bibliography; the pricing evidence is in evidence.tex.
 \section*{B-I. Comparison of cloud hosting approaches}\label{sec:b1}
 
-Company A has only three IT staff, so the amount of server administration matters. This comparison uses Amazon EC2 (IaaS) and Google Cloud Run (serverless/PaaS) in Singapore, a nearby region for Malaysian users. Both services support a custom survey application, but they place different responsibilities on the customer. Table~\ref{tab:b1-features} compares their features using the vendors' technical documentation~\cite{b1awsregions,scaling,b1runlocations}.
+Company A has only three IT staff, so the amount of server administration matters. This comparison uses Amazon EC2 (IaaS) and Google Cloud Run (serverless/PaaS) in Singapore, a nearby region for Malaysian users. Both services support a custom survey application, but they place different responsibilities on the customer. Table~\ref{tab:b1-features} compares their features; each row cites the vendor documentation that supports it.
 
 \begin{table}[htbp]
 \centering
@@ -13,26 +13,24 @@ Company A has only three IT staff, so the amount of server administration matter
 \toprule
 \textbf{Criteria} & \textbf{Amazon EC2 (AWS)} & \textbf{Google Cloud Run} \\
 \midrule
-Service model & IaaS & Serverless / PaaS \\
-OS and runtime & Company A maintains the VM OS, runtime and application. & Google maintains the hosting platform; Company A maintains application code and dependencies. \\
-Scaling & Auto Scaling requires configuration; a continuously running VM does not scale to zero on HTTP requests. & Automatically adds or removes service instances; can scale to zero when minimum instances = 0. \\
-Persistent storage & 20 GB EBS volume; DynamoDB Standard used as the comparison response store. & Firestore Standard proposed as the selected live response store. \\
-Identity and access & AWS IAM and security groups; staff login still needs application controls. & Google Cloud IAM and service accounts; staff login still needs application controls. \\
-Logging / monitoring & Amazon CloudWatch (requires appropriate configuration). & Cloud Logging and Cloud Monitoring. \\
-Deployment region & Singapore (ap-southeast-1); AWS Malaysia is an additional available region. & Singapore (asia-southeast1, Tier 2 pricing). \\
+Service model & IaaS~\cite{nist145} & Serverless / PaaS~\cite{container} \\
+OS and runtime & Company A maintains the VM OS, runtime and application~\cite{nist145}. & Google maintains the hosting platform; Company A maintains application code and dependencies~\cite{container}. \\
+Scaling & Auto Scaling requires configuration; a continuously running VM does not scale to zero on HTTP requests~\cite{b1awsscaling}. & Automatically adds or removes service instances; can scale to zero when minimum instances = 0~\cite{scaling}. \\
+Persistent storage & 20 GB EBS volume; DynamoDB Standard used as the comparison response store~\cite{b1awscalc}. & Firestore Standard proposed as the selected live response store~\cite{firestore,b1firestorepricing}. \\
+Identity and access & AWS IAM and security groups; staff login still needs application controls~\cite{b1awsiam}. & Google Cloud IAM and service accounts; staff login still needs application controls~\cite{b1runiam}. \\
+Logging / monitoring & Amazon CloudWatch (requires appropriate configuration)~\cite{b1cloudwatch}. & Cloud Logging and Cloud Monitoring~\cite{b1runmonitoring}. \\
+Deployment region & Singapore (ap-southeast-1); AWS Malaysia is an additional available region~\cite{b1awsregions}. & Singapore (asia-southeast1, Tier 2 pricing)~\cite{b1runlocations,b1runpricing}. \\
 Operating effort & Higher: OS patching, runtime, scaling and failure recovery. & Lower: mainly code, configuration and data controls. \\
-Main cost drivers & EC2 running hours, EBS, IPv4, database requests and transfer. & CPU/memory usage, requests, Firestore operations and transfer. \\
+Main cost drivers & EC2 running hours, EBS, IPv4, database requests and transfer~\cite{b1awscalc,b1vpcpricing}. & CPU/memory usage, requests, Firestore operations and transfer~\cite{b1runpricing,b1firestorepricing}. \\
 \bottomrule
 \end{tabularx}
-\par\vspace{0.3em}
-\raggedright\footnotesize Note: Information is based on official AWS and Google Cloud documentation~\cite{b1awsregions,scaling,b1runlocations}.
 \end{table}
 
-For cost comparison, the case assumes 500 normal submissions per day for 30 days, plus one 10-minute campaign at 50 requests per second. This represents about 45,000 requests and 45,000 database writes per month. Each response is assumed to be 1 KB, with one later database read and approximately 0.05 GB of data in the first month. Both official calculator exports were checked on 23 November 2026, using Singapore and USD~\cite{b1awscalc,b1gcpcalc} (Fig.~\ref{fig:b1-aws-calculator} and Table~\ref{tab:b1-gcp-export}).
+For cost comparison, the case assumes 500 normal submissions per day for 30 days, plus one 10-minute campaign at 50 requests per second. This represents about 45,000 requests and 45,000 database writes per month, treating every peak request as a submission (an upper bound). Each response is assumed to be 1 KB, with one later database read and approximately 0.05 GB of data in the first month. Both official calculator exports were checked on 23 November 2026, using Singapore and USD~\cite{b1awscalc,b1gcpcalc} (Fig.~\ref{fig:b1-aws-calculator} and Table~\ref{tab:b1-gcp-export}).
 
 The AWS export quotes USD 21.19 for one Linux t3.small EC2 instance with 20 GB EBS and USD 0.04 for DynamoDB, a combined USD 21.23. At 100\% utilisation, the AWS calculator uses a standard 730-hour month. The export does not separately list a public IPv4 address, so one address is added at the published USD 0.005/hour rate: USD 3.65~\cite{b1vpcpricing}. This gives a baseline estimate of USD 24.88.
 
-The Google Cloud CSV export reports USD 0.3535 for Cloud Run and USD 0 for Firestore. Its calculator uses the nearest preset of 50,000 requests instead of the case's 45,000, with 1 vCPU, 512 MiB, 200 milliseconds per request and a minimum of zero instances. Firestore was entered as 1,500 daily reads and writes, so the CSV reflects an average day rather than the single campaign peak. Table~\ref{tab:b1-cost} records the calculator amounts and the separate adjustments.
+The Google Cloud CSV export reports USD 0.3535 for Cloud Run and USD 0 for Firestore. Its calculator uses the nearest preset of 50,000 requests instead of the case's 45,000, with 1 vCPU, 512 MiB, 200 milliseconds per request and a minimum of zero instances. Firestore was entered as 1,500 daily reads and writes, so the CSV reflects an average day rather than the single campaign peak. The 200~ms is an assumed billed time per request for cost; B-II sizes concurrency with a slower 0.5~s. Neither is measured. Table~\ref{tab:b1-cost} records the calculator amounts, the separate adjustments and what each estimate covers.
 
 \begin{table}[htbp]
 \centering
@@ -52,7 +50,7 @@ Total baseline estimate & 24.88 & 0.3651235 ($\sim$0.37) \\
 \bottomrule
 \end{tabularx}
 \par\vspace{0.3em}
-\raggedright\footnotesize Note: The exported calculator subtotals are primary evidence; the adjustments were calculated separately and are not part of those exports. On the assumed campaign day, Firestore receives about 30,500 writes, exceeding its 20,000 free daily writes by 10,500; at USD 0.1107 per 100,000 additional writes, the difference is about USD 0.012~\cite{b1firestorepricing}. The Google CSV uses 45,625 estimated operations because its monthly conversion differs slightly from the 30-day case assumption; its preset traffic shape also uses a one-hour spike, rather than the case's 10-minute event. Neither estimate includes internet egress, backups, additional recovery infrastructure, taxes or three-year retention growth. Free-tier eligibility and other activity in the same billing account can change actual charges.
+\raggedright\footnotesize Note: The exported calculator subtotals are primary evidence; the adjustments were calculated separately and are not part of those exports. On the assumed campaign day, Firestore receives about 30,500 writes, exceeding its 20,000 free daily writes by 10,500; at USD 0.1107 per 100,000 additional writes, the difference is about USD 0.012~\cite{b1firestorepricing}. The Google CSV uses 45,625 estimated operations because its monthly conversion differs slightly from the 30-day case assumption; its preset traffic shape also uses a one-hour spike, rather than the case's 10-minute event. Neither estimate includes internet egress, backups, additional recovery infrastructure, taxes or three-year retention growth. Free-tier eligibility and other activity in the same billing account can change actual charges~\cite{b1runpricing}. \emph{Scope of the Google estimate.} Included: Cloud Run service requests, CPU and memory; Firestore writes (average day plus the peak-day excess) and one later read per response, which covers the daily export. Not included: the daily Cloud Run job, Cloud Scheduler, Cloud Storage for dated CSVs and summaries (about 0.5~MB a day) and extra staff look-ups. The roughly 30,500 export reads on the day after the campaign were not priced separately. The AWS estimate likewise excludes equivalent batch services, so both sides use the same scope.
 \end{table}
 
 Cloud Run is recommended because its automatic scaling and managed infrastructure fit Company A's small IT team and brief traffic peaks. A low baseline estimate supports the choice, but the large price difference should not be treated as an equal-capacity benchmark: EC2 runs continuously with 2 vCPUs and 2 GiB RAM, while the Cloud Run example uses 1 vCPU and 512 MiB only as needed. EC2 offers more server control, but OS patching, scaling configuration and failure recovery would increase the workload of Company A's three-person IT team. Cloud Run may also have a cold-start delay. Neither estimate represents a tested, highly available production system.

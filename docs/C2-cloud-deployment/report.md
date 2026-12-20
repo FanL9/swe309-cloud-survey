@@ -2,7 +2,7 @@
 
 ### 1. Platform and eligibility
 
-The service was verified on PythonAnywhere's free Beginner tier, selected because registration requires no payment card and a public HTTPS endpoint at https://changxuzhu.pythonanywhere.com was available the same day. The tier allows 100 CPU seconds per day, 512 MiB of disk, one web app and one worker, so it is used as a verification environment while Cloud Run remains the production recommendation from B1.
+The service was verified on PythonAnywhere's free Beginner tier, selected because registration requires no payment card and a public HTTPS endpoint at https://<account>.pythonanywhere.com was available the same day. The tier allows 100 CPU seconds per day, 512 MiB of disk, one web app and one worker, so it is used as a verification environment while Cloud Run remains the production recommendation from B1.
 
 ### 2. Configuration
 

@@ -1,4 +1,4 @@
-$ curl -i -sS -X POST "https://changxuzhu.pythonanywhere.com/staff/login" \
+$ curl -i -sS -X POST "https://<account>.pythonanywhere.com/staff/login" \
     -d "username=staff&password=wrongpass&csrf_token=x"
 
 HTTP/1.1 400 BAD REQUEST

@@ -7,15 +7,35 @@ PythonAnywhere's free Beginner tier was selected because it requires no payment 
 \subsection*{Configuration}
 The Flask app uses Python 3.10 and WSGI. HTTP redirects to HTTPS with status 302. SQLite persists on account storage; seven synthetic responses survived the latest reload. The staff password hash and secret key remain in the platform WSGI configuration. C3 batch counts were integrated into the staff report.
 
-On 18 December 2026, \texttt{daily\_job.py} was run manually with \texttt{--catch-up 7}. Results for 11--17 December contained no new submissions, and the dashboard showed Up to date. Native scheduling is unavailable on the free account.
+On 18 December 2026, \texttt{daily\_job.py} was run manually with \texttt{-{}-catch-up 7}. Results for 11--17 December contained no new submissions, and the dashboard showed Up to date. Native scheduling is unavailable on the free account.
 
 \subsection*{Proposed Cloud Run and Firestore deployment}
-The production design uses Firestore Standard in Singapore and private Cloud Storage. Each response is keyed by its response ID, with a submission timestamp. A Firestore adapter and least-privilege service accounts are required~\cite{firestore,storage}. Cloud Scheduler will trigger a Cloud Run job at 00:15 Malaysia time to run the same \texttt{daily\_job.py}, export the previous day's records and publish counts, replacing manual XMDrive uploads~\cite{schedule}.
+The production design uses Firestore Standard in Singapore and private Cloud Storage. Each response is keyed by its response ID, with a submission timestamp. A Firestore adapter and least-privilege service accounts are required~\cite{firestore,firestoreiam,storage}. Cloud Scheduler will trigger a Cloud Run job at 00:15 Malaysia time to run the same \texttt{daily\_job.py}, export the previous day's records and publish counts, replacing manual XMDrive uploads~\cite{schedule}. Table~\ref{tab:c2-steps} lists the configuration order; every step is proposed.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Proposed Cloud Run configuration, in order (not deployed)}
+\label{tab:c2-steps}
+\begin{tabularx}{\linewidth}{@{}p{0.03\linewidth}p{0.47\linewidth}X@{}}
+\toprule
+ & Configuration & Identity and access \\
+\midrule
+1 & Project in \texttt{asia-southeast1}; build the existing \texttt{app/Dockerfile} image. & IT administrators only. \\
+2 & Firestore Standard, Native mode, \texttt{asia-southeast1}, with scheduled backups~\cite{firestore,firestorebackup}. & App account: read and write; job account: read~\cite{firestoreiam}. \\
+3 & Two private buckets (dated CSVs, daily summaries); public access prevention; delete objects after three years~\cite{storage}. & Job account: write both; app account: read summaries. \\
+4 & Cloud Run service: \texttt{-{}-min-instances 0}, \texttt{-{}-max-instances 4}, \texttt{-{}-concurrency 20}; secret key and staff credentials as runtime secrets, never in the image~\cite{scaling}. & Survey routes public over HTTPS; staff routes need sign-in (SSO proposed). \\
+5 & Cloud Run job running \texttt{daily\_job.py} once a Firestore adapter replaces SQLite. & Job account. \\
+6 & Cloud Scheduler: \texttt{15 0 * * *}, time zone Asia/Kuala\_Lumpur~\cite{schedule}. & Scheduler account may only run this job (OAuth). \\
+7 & Alerts on latency, 5xx rate, instance count and Firestore writes; budget alert~\cite{b1runmonitoring,budgets}. & IT team notified. \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \subsection*{Peak handling}
 Following B-II, set a four-instance maximum and concurrency 20, and monitor latency, errors and database operations~\cite{scaling}. Peak throughput remains untested.
 
-Table~\ref{tab:c2-deployment} compares demonstrated and proposed features. Figures~\ref{fig:c2-free}--\ref{fig:c2-daily} show deployment screenshots; the complete evidence index is E01--E17.
+Table~\ref{tab:c2-deployment} compares demonstrated and proposed features. Appendix~C gives the PythonAnywhere steps, the evidence index E01--E17 and screenshots (Figs.~\ref{fig:c2-free}--\ref{fig:c2-daily}).
 
 \begin{table}[htbp]
 \centering

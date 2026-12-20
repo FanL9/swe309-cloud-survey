@@ -1,13 +1,19 @@
 % Group bibliography, in IEEE order of first citation in submissions/final/main.tex.
 % Member 3's entries are included here; member3/references.tex still serves member3/main.tex.
 \begin{thebibliography}{99}
-\setlength{\itemsep}{2pt}\ifdefined\setstretch\setstretch{1.05}\fi
+\setlength{\itemsep}{0pt}\small\ifdefined\setstretch\setstretch{0.97}\fi
 \bibitem{nist145}
 P. Mell and T. Grance, \href{https://doi.org/10.6028/NIST.SP.800-145}{\emph{The NIST Definition of Cloud Computing}}, NIST SP~800-145, 2011.
 \bibitem{scaling}
 Google Cloud, \href{https://docs.cloud.google.com/run/docs/about-instance-autoscaling}{\emph{About instance autoscaling in Cloud Run services}}. Accessed: Nov.~18, 2026.
+\bibitem{budgets}
+Google Cloud, \href{https://docs.cloud.google.com/billing/docs/how-to/budgets}{\emph{Create, edit, or delete budgets and budget alerts}}. Accessed: Nov.~18, 2026.
+\bibitem{firestorebackup}
+Google Cloud, \href{https://docs.cloud.google.com/firestore/native/docs/disaster-recovery}{\emph{Firestore disaster recovery}}. Accessed: Dec.~2, 2026.
 \bibitem{nist}
 F. Liu \emph{et al.}, \href{https://www.nist.gov/publications/nist-cloud-computing-reference-architecture}{\emph{NIST Cloud Computing Reference Architecture}}, NIST SP~500-292, 2011.
+\bibitem{container}
+Google Cloud, \href{https://docs.cloud.google.com/run/docs/container-contract}{\emph{Container runtime contract}}. Accessed: Nov.~18, 2026.
 \bibitem{xmdrive}
 XMUM LINC, \href{https://linc.xmu.edu.my/online-storage/}{\emph{Online Storage}}. Accessed: Nov.~18, 2026.
 \bibitem{gfs}
@@ -24,31 +30,53 @@ Apache Spark 3.5.7,
 \href{https://spark.apache.org/docs/3.5.7/submitting-applications.html}{\emph{Submitting Applications}}. Accessed Dec.~14, 2026.
 \bibitem{bigtable}
 F. Chang \emph{et al.}, \href{https://research.google/pubs/bigtable-a-distributed-storage-system-for-structured-data/}{\emph{Bigtable: A distributed storage system for structured data}}, in OSDI, 2006, pp.~205--218.
+\bibitem{m3cloudbt}
+Google Cloud, \href{https://docs.cloud.google.com/bigtable/docs/overview}{\emph{Bigtable overview}}.
+Accessed Dec.~14, 2026.
+\bibitem{m3firestore}
+Google Firebase, \href{https://firebase.google.com/docs/firestore/data-model}{\emph{Cloud Firestore data model}}.
+Accessed Dec.~14, 2026.
 \bibitem{m3hdfs}
 Apache Software Foundation,
 \href{https://hadoop.apache.org/docs/r3.5.0/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html}{\emph{HDFS Architecture}} and
 \href{https://hadoop.apache.org/docs/r3.5.0/hadoop-project-dist/hadoop-hdfs/HDFSHighAvailabilityWithQJM.html}{\emph{HDFS High Availability Using the Quorum Journal Manager}},
 Apache Hadoop 3.5.0. Accessed Dec.~14, 2026.
+\bibitem{b1awsscaling}
+Amazon Web Services, \href{https://docs.aws.amazon.com/autoscaling/ec2/userguide/scaling-overview.html}{\emph{Choose your scaling method}}, Amazon EC2 Auto Scaling User Guide. Accessed: Nov.~23, 2026.
+\bibitem{b1awscalc}
+Amazon Web Services, \emph{AWS Pricing Calculator: Amazon EC2 and DynamoDB estimate}, PDF export, Nov.~23, 2026.
+\bibitem{firestore}
+Google Cloud, \href{https://docs.cloud.google.com/firestore/native/docs/locations}{\emph{Firestore in Native mode locations}}. Accessed: Dec.~2, 2026.
+\bibitem{b1firestorepricing}
+Google Cloud, \href{https://cloud.google.com/firestore/pricing}{\emph{Firestore pricing}}. Accessed: Nov.~23, 2026.
+\bibitem{b1awsiam}
+Amazon Web Services, \href{https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-iam.html}{\emph{Identity and access management for Amazon EC2}}. Accessed: Nov.~23, 2026.
+\bibitem{b1runiam}
+Google Cloud, \href{https://docs.cloud.google.com/run/docs/securing/managing-access}{\emph{Access control with IAM}}, Cloud Run documentation. Accessed: Nov.~23, 2026.
+\bibitem{b1cloudwatch}
+Amazon Web Services, \href{https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-cloudwatch.html}{\emph{Monitor your instances using CloudWatch}}. Accessed: Nov.~23, 2026.
+\bibitem{b1runmonitoring}
+Google Cloud, \href{https://docs.cloud.google.com/run/docs/monitoring}{\emph{Monitor health and performance}}, Cloud Run documentation. Accessed: Nov.~23, 2026.
 \bibitem{b1awsregions}
 Amazon Web Services, \href{https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html}{\emph{AWS Regions and Availability Zones}}. Accessed: Nov.~23, 2026.
 \bibitem{b1runlocations}
 Google Cloud, \href{https://docs.cloud.google.com/run/docs/locations}{\emph{Cloud Run locations}}. Accessed: Nov.~23, 2026.
-\bibitem{b1awscalc}
-Amazon Web Services, \emph{AWS Pricing Calculator: Amazon EC2 and DynamoDB estimate}, PDF export, Nov.~23, 2026.
-\bibitem{b1gcpcalc}
-Google Cloud, \href{https://cloud.google.com/products/calculator}{\emph{Google Cloud Pricing Calculator: Cloud Run and Firestore estimate}}, CSV export, Nov.~23, 2026.
+\bibitem{b1runpricing}
+Google Cloud, \href{https://cloud.google.com/run/pricing}{\emph{Cloud Run pricing}}. Accessed: Nov.~23, 2026.
 \bibitem{b1vpcpricing}
 Amazon Web Services, \href{https://aws.amazon.com/vpc/pricing/}{\emph{Amazon VPC pricing}}. Accessed: Nov.~23, 2026.
-\bibitem{b1firestorepricing}
-Google Cloud, \href{https://cloud.google.com/firestore/pricing}{\emph{Firestore pricing}}. Accessed: Nov.~23, 2026.
-\bibitem{firestore}
-Google Cloud, \href{https://docs.cloud.google.com/firestore/native/docs/locations}{\emph{Firestore in Native mode locations}}. Accessed: Dec.~2, 2026.
+\bibitem{b1gcpcalc}
+Google Cloud, \href{https://cloud.google.com/products/calculator}{\emph{Google Cloud Pricing Calculator: Cloud Run and Firestore estimate}}, CSV export, Nov.~23, 2026.
 \bibitem{schedule}
 Google Cloud, \href{https://docs.cloud.google.com/run/docs/execute/jobs-on-schedule}{\emph{Execute jobs on a schedule}}. Accessed: Nov.~18, 2026.
 \bibitem{storage}
 Google Cloud, \href{https://docs.cloud.google.com/storage/docs/public-access-prevention}{\emph{Public access prevention}}. Accessed: Nov.~18, 2026.
+\bibitem{firestoreiam}
+Google Cloud, \href{https://docs.cloud.google.com/firestore/native/docs/security/iam}{\emph{Security for server client libraries}}. Accessed: Dec.~2, 2026.
 \bibitem{pdpa}
 Personal Data Protection Department, \href{https://www.pdp.gov.my/en/principles-of-personal-data-protection/}{\emph{Principles of Personal Data Protection}}. Accessed: Nov.~18, 2026.
+\bibitem{transfer}
+Personal Data Protection Department, \href{https://www.pdp.gov.my/ppdpv1/wp-content/uploads/2025/08/GP_CBPDT_EN.pdf}{\emph{Cross Border Personal Data Transfer}}, Guideline~3/2025, 2025.
 \bibitem{openstack}
 OpenStack, \href{https://releases.openstack.org/flamingo/}{\emph{2025.2 Flamingo}}. Accessed: Nov.~18, 2026.
 \bibitem{flask}

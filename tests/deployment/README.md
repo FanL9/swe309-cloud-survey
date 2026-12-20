@@ -5,7 +5,7 @@ Evidence files are stored in `evidence/C2/`.
 
 | ID | Test | Expected | Actual | Evidence |
 |----|------|----------|--------|----------|
-| DT-01 | `GET https://changxuzhu.pythonanywhere.com/` | 200 with survey form | 200, form rendered | E02 |
+| DT-01 | `GET https://<account>.pythonanywhere.com/` | 200 with survey form | 200, form rendered | E02 |
 | DT-02 | `GET http://.../` | Redirect to HTTPS | `302` with `Location: https://...` | E07 |
 | DT-03 | Submit a valid response via the form | Stored, redirect to thank-you page | Stored; dashboard count increased | E03 |
 | DT-04 | `POST /api/responses` with rating `Excellent` | Rejected | `400 invalid_rating` | E04 |

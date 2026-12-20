@@ -13,3 +13,5 @@
 从入口所在目录运行两次 `pdflatex -interaction=nonstopmode -halt-on-error main.tex`。合稿直接读取表中的章节。请在章节源码中编辑，并保留仓库目录结构，以便加载图和引用。
 
 当前合稿沿用各成员的现有文稿。定稿时统一引用与图表编号，核对 2,250–2,750 词的正文范围，在封面后放签名贡献表、末尾放评分表，并补齐实验证据。课程规定最终提交文件名为 `Group 12_ASG_SWE309.pdf`。代码 ZIP 可选，且应与论文版本一致。
+
+定稿说明：学号（`student-ids.tex`）和课程评分表（`marking-rubric.pdf`，作业说明 Appendix 1）只放在本地，不上传公开仓库；两个文件放在 `main.tex` 同一目录下编译时会自动加入。证据按作业 Deliverable 2 放在附录 A–D（含操作步骤）。

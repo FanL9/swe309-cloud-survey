@@ -1,6 +1,6 @@
 \section*{C-II. Data processing}\label{c-ii-data-processing}
 
-In the assignment's \hyperref[m3-trace]{Table~2}, r07 appears in splits 2 and 3.
+In the assignment's Table~2 (Fig.~\ref{m3-trace}), r07 appears in splits 2 and 3.
 Checking each split in isolation would count this Poor rating twice. We kept the
 first row for each ID across all three splits, then excluded r11 because Gd is
 invalid. That left 5~Good, 3~OK and 2~Poor.
@@ -10,9 +10,10 @@ rating, OK, and discarded the later Poor entry. Of the 40 rows, five were
 duplicates and five had invalid ratings. PySpark~3.5.7 matched our
 \hyperref[m3-output]{hand count} of 12~Good, 10~OK and 8~Poor.
 
-Spark checks the date in Malaysia time (UTC+08:00) before comparing IDs, so
-entries from other days cannot affect the count. The daily job exported four of
-six test responses for 23~November 2026. Spark, the staff report and the live
+The 40-row test counts the whole file. For a daily report, the app exports only
+one Malaysia-time (UTC+08:00) day, and Spark re-checks that date before comparing
+IDs, so entries from other days cannot affect the count. For 23~November 2026,
+the export kept four of six test responses. Spark, the staff report and the live
 database agreed on 2~Good, 1~OK and 1~Poor.
 
 A partition is a group of rows processed by one Spark task in a

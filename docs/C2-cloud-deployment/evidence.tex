@@ -1,30 +1,72 @@
-% C-I(b) deployment evidence (Member 5), shown in the body after C-I(b).
+% C-I(b) practical evidence (Member 5), shown as Appendix C.
 % Images are found through \graphicspath set by the entry file.
+\subsection*{Walkthrough (PythonAnywhere, free Beginner tier)}
+Full steps: \texttt{deploy/alternative/pythonanywhere/README.md}. Account names are redacted.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Create a free Beginner account; no payment card is needed (E01, Fig.~\ref{fig:c2-free}).
+\item In a Bash console, clone the repository and create a Python~3.10 virtualenv; \texttt{pip install -r app/requirements.txt}.
+\item On the Web tab choose manual configuration, point the WSGI file at \texttt{app/wsgi.py} using \texttt{wsgi.example}, and set the secret key and staff password hash (\texttt{python hash\_password.py}) there only (E10).
+\item Enable Force HTTPS and press Reload; plain HTTP now returns 302 to HTTPS (E02, E07, Fig.~\ref{fig:c2-https}).
+\item Submit valid ratings and one invalid rating, which returns 400 (E03, E04); reload the web app and recount the SQLite rows (E05).
+\item Open \texttt{/staff/} signed out (redirect, E06, Fig.~\ref{fig:c2-access}); post the login form without a CSRF token (400, E11); read the log (E08) and CPU quota (E09).
+\item Daily job: in the Bash console run \texttt{python daily\_job.py -{}-catch-up 7} (E14), then open the report (E15, Fig.~\ref{fig:c2-daily}) and dashboard (E16). Scheduled tasks need a paid account (E17), so this run was manual.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Deployment evidence index (files in \texttt{evidence/C2/})}
+\label{tab:c2-evidence}
+\begin{tabularx}{\linewidth}{@{}p{0.06\linewidth}p{0.42\linewidth}X@{}}
+\toprule
+ID & File & What it shows \\
+\midrule
+E01 & \texttt{c2-e01-pa-free-plan.png}, \texttt{-account.png} & Free Beginner plan; no payment card \\
+E02 & \texttt{c2-e02-survey-home.png} & Survey served by the deployment \\
+E03 & \texttt{c2-e03-dashboard.png}, \texttt{-responses.png} & Cloud submissions in the staff area \\
+E04 & \texttt{c2-e04-invalid-rating.txt} & Invalid rating rejected with HTTP 400 \\
+E05 & \texttt{c2-e05-persist.txt} & Same row count before and after reload \\
+E06 & \texttt{c2-e06-staff-redirect.png} & Signed-out staff access redirected \\
+E07 & \texttt{c2-e07-https-cookie.txt} & HTTP to HTTPS redirect; Secure, HttpOnly cookie \\
+E08 & \texttt{c2-e08-app-log.txt} & Request and audit log; no comments or IPs \\
+E09 & \texttt{c2-e09-quota.png} & CPU use against the 100~s daily quota \\
+E10 & \texttt{c2-e10-secret-check.txt} & No password hash in the repository \\
+E11 & \texttt{c2-e11-csrf.txt} & Login without CSRF token returns 400 \\
+E12 & \texttt{c2-e12-peak-design.md} & Peak arithmetic (design only) \\
+E13 & \texttt{c2-e13-report-c3.png} & C-II batch counts in the staff report \\
+E14 & \texttt{c2-e14-daily-job-console.png} & Manual daily job run, 11--17 December \\
+E15 & \texttt{c2-e15-daily-report.png} & Daily batch report, 17 December \\
+E16 & \texttt{c2-e16-dashboard-status.png} & Dashboard shows the report is up to date \\
+E17 & \texttt{c2-e17-scheduled-task-limitation.png} & Scheduled tasks need a paid account \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.80\linewidth,height=0.33\textheight,keepaspectratio]{c2-e01-pa-free-plan.png}
-\caption{PythonAnywhere free deployment plan.}
+\caption{PythonAnywhere free deployment plan (E01).}
 \label{fig:c2-free}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.80\linewidth,height=0.33\textheight,keepaspectratio]{c2-e02-survey-home.png}
-\caption{Survey page on PythonAnywhere (HTTPS redirect: E07).}
+\caption{Survey page on PythonAnywhere (E02; HTTPS redirect in E07).}
 \label{fig:c2-https}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.80\linewidth,height=0.33\textheight,keepaspectratio]{c2-e06-staff-redirect.png}
-\caption{Unauthenticated access redirected to staff login.}
+\caption{Unauthenticated access redirected to staff login (E06).}
 \label{fig:c2-access}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.90\linewidth,height=0.43\textheight,keepaspectratio]{c2-e15-daily-report.png}
-\caption{Daily batch report from a manual run (logs: E14, E16, E17).}
+\caption{Daily batch report from a manual run (E15).}
 \label{fig:c2-daily}
 \end{figure}
 

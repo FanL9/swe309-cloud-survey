@@ -14,16 +14,34 @@
 \input{member2/latex/sections/a2.tex}
 \input{../../docs/A3-foundational-systems/report.tex}
 \input{../../docs/B1-platform-comparison/report.tex}
-\input{../../docs/B1-platform-comparison/evidence.tex}
 \input{member2/latex/sections/b2.tex}
 \input{../../docs/C1-system-implementation/report.tex}
-\input{../../docs/C1-system-implementation/evidence.tex}
 \input{../../docs/C2-cloud-deployment/report.tex}
-\input{../../docs/C2-cloud-deployment/evidence.tex}
 \input{../../docs/C3-data-processing/report.tex}
-\input{../../docs/C3-data-processing/evidence.tex}
+\input{../../docs/C3-data-processing/trace.tex}
 \input{../../docs/C2-cloud-deployment/reflection.tex}
 % References start on their own page and fit on one page.
 \clearpage
 \input{member2/latex/references.tex}
+
+% Practical evidence (Deliverable 2): screenshots, code, data, output and walkthroughs.
+\clearpage
+\appendix
+\sloppy
+\section{Appendix A. B-I pricing calculator evidence}\label{app:b1}
+\input{../../docs/B1-platform-comparison/evidence.tex}
+\FloatBarrier
+\section{Appendix B. C-I(a) prototype walkthrough and evidence}\label{app:c1a}
+\input{../../docs/C1-system-implementation/evidence.tex}
+\FloatBarrier
+\section{Appendix C. C-I(b) deployment walkthrough and evidence}\label{app:c1b}
+\input{../../docs/C2-cloud-deployment/evidence.tex}
+\FloatBarrier
+\section{Appendix D. C-II commands, data, output and code}\label{app:c2}
+\input{../../docs/C3-data-processing/evidence.tex}
+\FloatBarrier
+
+% Appendix 1 of the brief (marking rubric). Kept out of the public repository:
+% place marking-rubric.pdf next to this file to include it.
+\IfFileExists{marking-rubric.pdf}{\includepdf[pages=-,landscape=false]{marking-rubric.pdf}}{}
 \end{document}

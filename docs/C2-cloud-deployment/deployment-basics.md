@@ -31,13 +31,13 @@ The workflow below was executed, not planned. Each step lists its actual outcome
 
 | Step | Action | Result |
 |---|---|---|
-| 1 | Upload `swe309-cloud-survey-main.zip` via the Files page and unzip | Extracted to `/home/CHANGXUZHU/swe309-cloud-survey-main` |
+| 1 | Upload `swe309-cloud-survey-main.zip` via the Files page and unzip | Extracted to `/home/<account>/swe309-cloud-survey-main` |
 | 2 | Confirm runtime | Python 3.10.12; Flask 3.1.3, gunicorn 27.0.1 from `app/requirements.txt` |
 | 3 | Create virtualenv | `mkvirtualenv --python=/usr/bin/python3.10 survey-env` |
 | 4 | Install dependencies | `pip install -r requirements.txt` succeeded |
 | 5 | Create web app | Manual configuration, Python 3.10, not the Flask template |
 | 6 | Set source code, working directory, virtualenv | `.../app`, `.../app`, `~/.virtualenvs/survey-env` |
-| 7 | Configure WSGI | `/var/www/CHANGXUZHU_pythonanywhere_com_wsgi.py` imports `from wsgi import app as application` |
+| 7 | Configure WSGI | `/var/www/<account>_pythonanywhere_com_wsgi.py` imports `from wsgi import app as application` |
 | 8 | Set environment variables | APP_ENV, SECRET_KEY, STAFF_USERNAME, STAFF_PASSWORD_HASH in the WSGI file only |
 | 9 | Enable Force HTTPS and reload | `http://` returns 302 to `https://` |
 | 10 | Verify | Survey form served, responses stored, staff area reachable after login |
@@ -97,7 +97,7 @@ The system should also release unnecessary resources when demand decreases, wher
 ## 5. Current Project Status
 
 The application is deployed and publicly reachable at
-https://changxuzhu.pythonanywhere.com over HTTPS.
+https://<account>.pythonanywhere.com over HTTPS.
 
 Verified on 2026-11-23:
 

@@ -8,3 +8,5 @@
 *.synctex.gz
 # Student IDs stay local; the repository is public.
 student-ids.tex
+# Course marking rubric (Appendix 1 of the brief) stays local; the repository is public.
+marking-rubric.pdf

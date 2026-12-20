@@ -1,0 +1,17 @@
+% C-II hand trace (Member 3), shown in the body after C-II.
+\begin{figure}[htbp]
+\setstretch{1}
+\begin{verbatim}
+Map
+Split 1    (Good,1)  (Poor,1)  (Good,1)  (OK,1)
+Split 2    (OK,1)    (Good,1)  (Poor,1)  (Good,1)
+Split 3    (OK,1)    (Good,1)
+
+Shuffle                 Reduce
+Good   [1,1,1,1,1]      (Good,5)
+OK     [1,1,1]          (OK,3)
+Poor   [1,1]            (Poor,2)
+\end{verbatim}
+\caption{Hand trace of Table~2 without the repeated r07 and invalid r11.}
+\label{m3-trace}
+\end{figure}

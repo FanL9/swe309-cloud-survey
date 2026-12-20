@@ -4,7 +4,7 @@
 
 This document separates what was actually deployed and verified on the PythonAnywhere free tier on 2026-11-23 from what remains a design proposal for the Cloud Run architecture in B2. Section 7 is the authoritative status table; anything not listed there as implemented is design only.
 
-The deployment under test is the C1 Flask questionnaire application, running at `https://changxuzhu.pythonanywhere.com` on a Beginner (free) account. All data used during testing is synthetic.
+The deployment under test is the C1 Flask questionnaire application, running at `https://<account>.pythonanywhere.com` on a Beginner (free) account. All data used during testing is synthetic.
 
 ## 2. HTTPS and Data Protection
 
@@ -12,7 +12,7 @@ The deployment under test is the C1 Flask questionnaire application, running at 
 
 HTTPS is enforced on the live deployment.
 
-- `http://changxuzhu.pythonanywhere.com/` returns `302` with `Location: https://changxuzhu.pythonanywhere.com/`.
+- `http://<account>.pythonanywhere.com/` returns `302` with `Location: https://<account>.pythonanywhere.com/`.
 - TLS is terminated by PythonAnywhere, which supplies the certificate for the `pythonanywhere.com` subdomain; no certificate was installed by the team.
 - Session cookies are issued with `Secure`, `HttpOnly`, `SameSite=Lax` and `Path=/`.
 - The survey form is therefore only reachable over HTTPS in normal use.
@@ -24,7 +24,7 @@ Evidence: E07.
 What is in place:
 
 - Responses are stored in SQLite at `app/instance/survey.db` on the account disk, not in `/tmp`.
-- The file is readable only by the account owner (`-rw-r--r--`, owner `CHANGXUZHU`).
+- The file is readable only by the account owner (`-rw-r--r--`, owner `<account>`).
 - Configuration values, including the secret key and the password hash, are read from environment variables set in the WSGI file and are not present in the repository.
 - Logs record request metadata and staff actions but not comment text or client IP addresses.
 

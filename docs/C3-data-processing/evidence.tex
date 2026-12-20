@@ -1,21 +1,14 @@
-% C-II evidence (Member 3, Wang Zhaoyang), shown in the body after C-II.
+% C-II practical evidence (Member 3), shown as Appendix D.
 % \memberThreeRoot is set in report.tex.
-\begin{figure}[htbp]
-\setstretch{1}
-\begin{verbatim}
-Map
-Split 1    (Good,1)  (Poor,1)  (Good,1)  (OK,1)
-Split 2    (OK,1)    (Good,1)  (Poor,1)  (Good,1)
-Split 3    (OK,1)    (Good,1)
-
-Shuffle                 Reduce
-Good   [1,1,1,1,1]      (Good,5)
-OK     [1,1,1]          (OK,3)
-Poor   [1,1]            (Poor,2)
-\end{verbatim}
-\caption{Hand trace of Table~2 without the repeated r07 and invalid r11.}
-\label{m3-trace}
-\end{figure}
+\subsection*{Walkthrough}
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Install Python~3.12, Java~17 and the job's dependencies:
+  \texttt{pip install -r processing/\allowbreak spark/\allowbreak requirements.txt -r app/\allowbreak requirements-dev.txt}.
+\item Table~2 trace: \texttt{python processing/\allowbreak spark/\allowbreak rating\_count.py -{}-input data/\allowbreak synthetic/\allowbreak c3-table2.csv -{}-output-dir data/\allowbreak aggregated/\allowbreak c3/\allowbreak table2} gives 5/3/2 (Fig.~\ref{m3-trace}).
+\item Extended data (no date filter): the same command with \texttt{c3-responses.csv} and \texttt{extended} gives 12/10/8 from 40 rows (Fig.~\ref{m3-output}).
+\item Daily run (date filter at export and in Spark): \texttt{python daily\_job.py -{}-date 2026-11-23 -{}-engine spark} (in \texttt{app/}), checked by \texttt{tests/processing/check\_daily\_staff\_report.py}: 4 of 6 rows exported, counts 2/1/1, staff report and CSV download match.
+\item All checks at once: \texttt{python processing/\allowbreak spark/\allowbreak verify\_c3.py -{}-with-staff-report}; transcript in \texttt{evidence/C3/run.txt}, hashes in \texttt{evidence/C3/verification.json}.
+\end{enumerate}
 
 \begin{figure}[htbp]
 \setstretch{1}
@@ -45,7 +38,8 @@ Poor   [1,1]            (Poor,2)
   \VerbatimInput[firstline=#1,lastline=#2]{\memberThreeRoot processing/spark/rating_count.py}}
 \mThreeCode{23}{23}
 \mThreeCode{77}{89}
+\mThreeCode{92}{106}
 \mThreeCode{135}{136}
-\caption{Core of \texttt{rating\_count.py}: the first row per ID wins before rating checks.}
+\caption{Core of \texttt{rating\_count.py}: \texttt{classify} keeps the first row per ID before checking the rating; \texttt{classify\_day} first keeps one Malaysia-time day.}
 \label{fig:m3-code}
 \end{figure}
