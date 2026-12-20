@@ -1,16 +1,18 @@
 \documentclass[a4paper,11pt]{article}
 \input{latex-preamble.tex}
-\graphicspath{{../../docs/B1-platform-comparison/}{../../evidence/C1/}}
+\graphicspath{{../../docs/B1-platform-comparison/}{../../evidence/C1/}{../../evidence/C2/}}
 % The B-II section also compiles from Member 2's original standalone project.
 \makeatletter
 \def\input@path{{member2/latex/}}
 \makeatother
+% Member 3's sources are part of the group bibliography in this build.
+\newcommand{\groupBibHasMemberThree}{}
 \title{SWE309 Cloud Survey Platform}
 \author{Group 12}
 \date{}
 
 \begin{document}
-\maketitle
+\input{front-matter.tex}
 \input{../../docs/A1-cloud-concepts/report.tex}
 \input{member2/latex/sections/a2.tex}
 \input{../../docs/A3-foundational-systems/report.tex}
@@ -20,8 +22,7 @@
 \input{../../docs/C1-system-implementation/report.tex}
 \input{../../docs/C2-cloud-deployment/report.tex}
 \input{../../docs/C3-data-processing/report.tex}
-\section*{Part C. Reflection}
-During deployment, platform-level password protection initially returned HTTP 401 before requests reached Flask. Disabling it restored access to the public survey, while application-level staff authentication remained active. Persistent SQLite storage preserved responses across reloads. The free environment cannot provide scheduled tasks or demonstrate peak scalability, so daily processing was verified manually instead. Future work should implement the Firestore adapter, configure Cloud Scheduler and conduct a controlled load test before production rollout.
+\input{../../docs/C2-cloud-deployment/reflection.tex}
 \input{member2/latex/references.tex}
 \clearpage
 \appendix
@@ -33,36 +34,7 @@ During deployment, platform-level password protection initially returned HTTP 40
 \input{../../docs/C1-system-implementation/appendix.tex}
 \clearpage
 \section{Appendix C. C-I(b) cloud deployment evidence}\label{app:c1b}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.80\linewidth,height=0.33\textheight,keepaspectratio]{../../evidence/C2/c2-e01-pa-free-plan.png}
-\caption{PythonAnywhere free deployment plan.}
-\label{fig:c2-free}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.80\linewidth,height=0.33\textheight,keepaspectratio]{../../evidence/C2/c2-e02-survey-home.png}
-\caption{Survey served over HTTPS.}
-\label{fig:c2-https}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.80\linewidth,height=0.33\textheight,keepaspectratio]{../../evidence/C2/c2-e06-staff-redirect.png}
-\caption{Unauthenticated access redirected to staff login.}
-\label{fig:c2-access}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.90\linewidth,height=0.43\textheight,keepaspectratio]{../../evidence/C2/c2-e15-daily-report.png}
-\caption{Daily batch report produced by manual execution.}
-\label{fig:c2-daily}
-\end{figure}
-
-\noindent Additional execution logs, dashboard status and scheduling restrictions are documented in evidence E14, E16 and E17.
+\input{../../docs/C2-cloud-deployment/appendix.tex}
 \clearpage
 \section{Appendix D. C-II supporting material}\label{app:c2}
 \input{../../docs/C3-data-processing/appendix.tex}

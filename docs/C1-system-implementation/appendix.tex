@@ -5,14 +5,14 @@
 
 \subsection{Prototype running and source structure}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.7\linewidth]{c1-01-survey-page.jpg}
   \caption{The survey page running locally at \texttt{127.0.0.1:8000}.}
   \label{fig:c1-running}
 \end{figure}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \begin{verbatim}
 app/                         Flask application (deploy root)
   backend/__init__.py        app factory, request logging, error pages
@@ -33,7 +33,7 @@ tests/app/                   85 automated tests
 
 \subsection{Valid rating saved, invalid rating rejected}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \begin{minipage}[t]{0.49\linewidth}
     \centering
@@ -50,7 +50,7 @@ tests/app/                   85 automated tests
 
 \subsection{Responses kept after a restart}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.72\linewidth,trim=0 230 0 0,clip]{c1-05-stored-before-restart.jpg}\\[4pt]
   \includegraphics[width=0.72\linewidth,trim=0 230 0 0,clip]{c1-06-stored-after-restart.jpg}
@@ -66,7 +66,7 @@ three rows before and after the restart
 
 \subsection{Log entries for these requests}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \begin{verbatim}
 2026-11-23 21:25:19,756 INFO survey response accepted channel=form response_id=R20261123-H9TE2Y rating=Good
 2026-11-23 21:25:19,756 INFO survey request method=POST path=/ status=303 duration_ms=4.9
@@ -79,16 +79,18 @@ three rows before and after the restart
   \label{fig:c1-log}
 \end{figure}
 
+\begin{sloppypar}
 The accepted line records the new response ID and rating, the rejected
 lines record the reason \texttt{invalid\_rating} and the refused value,
 and each request line shows its status code (303 after a saved form, 400
 after a rejection). The last line, written after the restart, reports
 three stored responses; comments and IP addresses never appear in the
 log.
+\end{sloppypar}
 
 \subsection{Exported CSV stored in XMDrive}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{c1-10-xmdrive-upload.png}
   \caption{The exported CSV in the author's XMDrive personal space (178~B,
@@ -98,7 +100,7 @@ log.
 
 \subsection{Daily job status}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.82\linewidth]{c1-12-dashboard-daily-job-status.png}
   \caption{Staff dashboard with the automated daily job status bar (synthetic data).}

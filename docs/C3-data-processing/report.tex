@@ -30,7 +30,11 @@ The existing Python job can count that volume on one machine.
 
 % Both entry points use the same extra sources. Append them after the
 % existing bibliography entries to preserve the group's citation numbers.
+% The merged paper (submissions/final/main.tex) defines \groupBibHasMemberThree
+% because the group bibliography already contains these entries.
 \providecommand{\memberThreeRoot}{../../}
+\ifdefined\groupBibHasMemberThree\else
 \AddToHookNext{env/thebibliography/end}{%
   \input{\memberThreeRoot submissions/final/member3/references.tex}%
 }
+\fi

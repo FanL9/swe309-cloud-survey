@@ -1,0 +1,3 @@
+% Part C reflection (Member 5, Zhu Changxu), placed after C-II.
+\section*{Part C. Reflection}
+During deployment, platform-level password protection initially returned HTTP 401 before requests reached Flask. Disabling it restored access to the public survey, while application-level staff authentication remained active. Persistent SQLite storage preserved responses across reloads. The free environment cannot provide scheduled tasks or demonstrate peak scalability, so daily processing was verified manually instead. Future work should implement the Firestore adapter, configure Cloud Scheduler and conduct a controlled load test before production rollout.
