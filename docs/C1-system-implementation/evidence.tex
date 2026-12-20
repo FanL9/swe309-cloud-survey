@@ -1,18 +1,18 @@
-% Appendix B: C-I(a) prototype screenshots and log (Member 4).
+% C-I(a) prototype screenshots and log (Member 4), shown in the body after C-I(a).
 % Captured on 23 Nov 2026 from a clean local run on a new, empty database
 % (Windows, Python 3.13.2, Flask 3.1.3); Fig. c1-status from the daily-job
 % run on 4 Dec 2026. All data are synthetic. Source files: evidence/C1/.
 
-\subsection{Prototype running and source structure}
+Figures~\ref{fig:c1-running} and~\ref{fig:c1-source} show the running prototype and its source structure.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \includegraphics[width=0.7\linewidth]{c1-01-survey-page.jpg}
   \caption{The survey page running locally at \texttt{127.0.0.1:8000}.}
   \label{fig:c1-running}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \begin{verbatim}
 app/                         Flask application (deploy root)
   backend/__init__.py        app factory, request logging, error pages
@@ -31,9 +31,7 @@ tests/app/                   85 automated tests
   \label{fig:c1-source}
 \end{figure}
 
-\subsection{Valid rating saved, invalid rating rejected}
-
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \begin{minipage}[t]{0.49\linewidth}
     \centering
@@ -43,30 +41,19 @@ tests/app/                   85 automated tests
     \centering
     \includegraphics[width=\linewidth]{c1-04-invalid-rating-rejected.jpg}
   \end{minipage}
-  \caption{Left: a Good rating saved with its response ID. Right: a tampered
-    value, \texttt{Excellent}, rejected with HTTP~400 and not stored.}
+  \caption{Valid rating saved (left); tampered value \texttt{Excellent} rejected with HTTP~400 (right).}
   \label{fig:c1-valid}
 \end{figure}
 
-\subsection{Responses kept after a restart}
-
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \includegraphics[width=0.72\linewidth,trim=0 230 0 0,clip]{c1-05-stored-before-restart.jpg}\\[4pt]
   \includegraphics[width=0.72\linewidth,trim=0 230 0 0,clip]{c1-06-stored-after-restart.jpg}
-  \caption{The same three stored responses before (top) and after (bottom)
-    the server was stopped and started again.}
+  \caption{Same three responses before (top) and after (bottom) a restart.}
   \label{fig:c1-restart}
 \end{figure}
 
-A direct query of the SQLite \texttt{responses} table returned the same
-three rows before and after the restart
-(\texttt{evidence/C1/db-before-restart.txt},
-\texttt{db-after-restart.txt}).
-
-\subsection{Log entries for these requests}
-
-\begin{figure}[H]
+\begin{figure}[htbp]
 \begin{verbatim}
 2026-11-23 21:25:19,756 INFO survey response accepted channel=form response_id=R20261123-H9TE2Y rating=Good
 2026-11-23 21:25:19,756 INFO survey request method=POST path=/ status=303 duration_ms=4.9
@@ -88,21 +75,16 @@ three stored responses; comments and IP addresses never appear in the
 log.
 \end{sloppypar}
 
-\subsection{Exported CSV stored in XMDrive}
-
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \includegraphics[width=\linewidth]{c1-10-xmdrive-upload.png}
-  \caption{The exported CSV in the author's XMDrive personal space (178~B,
-    matching the local file; the uploader's name is masked).}
+  \caption{Exported CSV in XMDrive (178~B, matches the local file; name masked).}
   \label{fig:c1-xmdrive}
 \end{figure}
 
-\subsection{Daily job status}
-
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \includegraphics[width=0.82\linewidth]{c1-12-dashboard-daily-job-status.png}
-  \caption{Staff dashboard with the automated daily job status bar (synthetic data).}
+  \caption{Staff dashboard with the daily job status bar.}
   \label{fig:c1-status}
 \end{figure}

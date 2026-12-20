@@ -1,0 +1,51 @@
+% C-II evidence (Member 3, Wang Zhaoyang), shown in the body after C-II.
+% \memberThreeRoot is set in report.tex.
+\begin{figure}[htbp]
+\setstretch{1}
+\begin{verbatim}
+Map
+Split 1    (Good,1)  (Poor,1)  (Good,1)  (OK,1)
+Split 2    (OK,1)    (Good,1)  (Poor,1)  (Good,1)
+Split 3    (OK,1)    (Good,1)
+
+Shuffle                 Reduce
+Good   [1,1,1,1,1]      (Good,5)
+OK     [1,1,1]          (OK,3)
+Poor   [1,1]            (Poor,2)
+\end{verbatim}
+\caption{Hand trace of Table~2 without the repeated r07 and invalid r11.}
+\label{m3-trace}
+\end{figure}
+
+\begin{figure}[htbp]
+\setstretch{1}
+\noindent\begin{minipage}[t]{0.44\linewidth}
+\texttt{c3-responses.csv}
+\VerbatimInput[fontsize=\scriptsize]{\memberThreeRoot data/synthetic/c3-responses.csv}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.54\linewidth}
+\texttt{counts.csv}
+\VerbatimInput[fontsize=\scriptsize]{\memberThreeRoot data/aggregated/c3/extended/counts.csv}
+\medskip
+\texttt{summary.json}
+\IfFileExists{fvextra.sty}{%
+  \VerbatimInput[fontsize=\scriptsize,breaklines,breakanywhere,breakanywheresymbolpre={},breaksymbolleft={}]{\memberThreeRoot data/aggregated/c3/extended/summary.json}%
+}{%
+  \VerbatimInput[fontsize=\scriptsize,lastline=11]{\memberThreeRoot data/aggregated/c3/extended/summary.json}%
+}
+\end{minipage}
+\caption{Extended input (40 rows) and PySpark output: 12 Good, 10 OK, 8 Poor.}
+\label{m3-output}
+\end{figure}
+
+\begin{figure}[htbp]
+\setstretch{1}
+\fvset{fontsize=\small}
+\newcommand{\mThreeCode}[2]{%
+  \VerbatimInput[firstline=#1,lastline=#2]{\memberThreeRoot processing/spark/rating_count.py}}
+\mThreeCode{23}{23}
+\mThreeCode{77}{89}
+\mThreeCode{135}{136}
+\caption{Core of \texttt{rating\_count.py}: the first row per ID wins before rating checks.}
+\label{fig:m3-code}
+\end{figure}

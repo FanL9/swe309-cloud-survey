@@ -7,40 +7,22 @@
 \makeatother
 % Member 3's sources are part of the group bibliography in this build.
 \newcommand{\groupBibHasMemberThree}{}
-\title{SWE309 Cloud Survey Platform}
-\author{Group 12}
-\date{}
 
 \begin{document}
 \input{front-matter.tex}
 \input{../../docs/A1-cloud-concepts/report.tex}
 \input{member2/latex/sections/a2.tex}
 \input{../../docs/A3-foundational-systems/report.tex}
-\clearpage
 \input{../../docs/B1-platform-comparison/report.tex}
-\suppressfloats[t]
+\input{../../docs/B1-platform-comparison/evidence.tex}
 \input{member2/latex/sections/b2.tex}
-\clearpage
 \input{../../docs/C1-system-implementation/report.tex}
+\input{../../docs/C1-system-implementation/evidence.tex}
 \input{../../docs/C2-cloud-deployment/report.tex}
+\input{../../docs/C2-cloud-deployment/evidence.tex}
 \input{../../docs/C3-data-processing/report.tex}
-% Keeps the last line of the reflection on the same page as the rest.
-\enlargethispage{2\baselineskip}
+\input{../../docs/C3-data-processing/evidence.tex}
 \input{../../docs/C2-cloud-deployment/reflection.tex}
-\clearpage
+\FloatBarrier
 \input{member2/latex/references.tex}
-\clearpage
-\appendix
-% Appendices follow the order of the paper: B-I, C-I(a), C-I(b), C-II.
-\section{Appendix A. B-I pricing calculator evidence}\label{app:b1}
-\input{../../docs/B1-platform-comparison/appendix.tex}
-\clearpage
-\section{Appendix B. C-I(a) prototype screenshots and log}\label{app:c1a}
-\input{../../docs/C1-system-implementation/appendix.tex}
-\clearpage
-\section{Appendix C. C-I(b) cloud deployment evidence}\label{app:c1b}
-\input{../../docs/C2-cloud-deployment/appendix.tex}
-\clearpage
-\section{Appendix D. C-II supporting material}\label{app:c2}
-\input{../../docs/C3-data-processing/appendix.tex}
 \end{document}
