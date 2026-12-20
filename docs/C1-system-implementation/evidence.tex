@@ -9,7 +9,7 @@ Run on Windows with Python~3.13 from a clean, empty database (23~November 2026; 
 \item Start: in \texttt{app/}, \texttt{python -m venv .venv}, activate it, \texttt{pip install -r requirements-dev.txt}, then \texttt{python run.py} and open \texttt{http://127.0.0.1:8000} (Fig.~\ref{fig:c1-running}; source layout in Fig.~\ref{fig:c1-source}).
 \item Valid rating: choose Good and submit; the thank-you page shows the response ID (Fig.~\ref{fig:c1-valid}, left).
 \item Invalid rating: change the form value to \texttt{Excellent}, or send \texttt{\{"rating":"Excellent"\}} to \texttt{POST /api/responses}; both return HTTP~400 and store nothing (Fig.~\ref{fig:c1-valid}, right).
-\item Stored data: sign in at \texttt{/staff} (development account) and list the responses, or query the \texttt{responses} table in \texttt{app/instance/survey.db} (\texttt{evidence/C1/db-before-restart.txt}).
+\item Stored data: sign in at \texttt{/staff} (development account) and list the responses, or query the \texttt{responses} table in \texttt{app/instance/survey.db} (Fig.~\ref{fig:c1-db}).
 \item Restart: stop the server (Ctrl+C), run \texttt{python run.py} again and repeat the check; the same three rows remain (Fig.~\ref{fig:c1-restart}, \texttt{db-after-restart.txt}).
 \item Logs: open \texttt{app/logs/app.log} (Fig.~\ref{fig:c1-log}; full copy in \texttt{evidence/C1/app-log.txt}).
 \item Export: \texttt{python export\_csv.py -{}-out ../data/exports/c1-responses-20261123.csv}, or download \texttt{/staff/export.csv}.
@@ -66,6 +66,19 @@ tests/app/                   85 automated tests
 \end{figure}
 
 \begin{figure}[htbp]
+\setstretch{1}\footnotesize
+\begin{verbatim}
+SQLite file: app/instance/survey.db   table: responses   (before and after restart)
+id  response_id        rating submitted_at
+1   R20261123-H9TE2Y   Good   2026-11-23T21:25:19+08:00
+2   R20261123-YFADEB   OK     2026-11-23T21:25:54+08:00
+3   R20261123-SXC9DS   Poor   2026-11-23T21:25:54+08:00
+\end{verbatim}
+  \caption{Direct query of the stored rows; identical before and after the restart (\texttt{evidence/C1/db-*-restart.txt}, comments omitted).}
+  \label{fig:c1-db}
+\end{figure}
+
+\begin{figure}[htbp]
 \begin{verbatim}
 2026-11-23 21:25:19,756 INFO survey response accepted channel=form response_id=R20261123-H9TE2Y rating=Good
 2026-11-23 21:25:19,756 INFO survey request method=POST path=/ status=303 duration_ms=4.9
@@ -97,6 +110,6 @@ log.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.82\linewidth]{c1-12-dashboard-daily-job-status.png}
-  \caption{Staff dashboard with the daily job status bar.}
+  \caption{Staff dashboard with the daily job status bar (seeded synthetic data).}
   \label{fig:c1-status}
 \end{figure}

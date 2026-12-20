@@ -22,7 +22,7 @@ title/.style={font=\sffamily\fontsize{8}{9.5}\selectfont,text=black,fill=white,i
 \node[box,minimum width=2.5cm,minimum height=1.25cm] (respondent) at (1.4,8.5)
 {\textbf{Respondent}\\500/day; 1 KB\\Peak 50 req/s; 10 min};
 \node[box,minimum width=2.5cm,minimum height=1.25cm] (staff) at (1.4,6.35)
-{\textbf{Authorised staff}\\SSO; ID lookup\\Daily reports};
+{\textbf{Authorised sta{}f{}f}\\SSO; ID lookup\\Daily reports};
 \node[box,minimum width=2.1cm,minimum height=1.2cm] (endpoint) at (4.6,7.5)
 {\textbf{HTTPS endpoint}\\Cloud Run ingress};
 \node[box,minimum width=3cm,minimum height=1.5cm] (app) at (8,7.5)

@@ -5,7 +5,7 @@ many customers chose Poor yesterday. Our proposed design uses Firestore for
 individual lookups and saves a daily CSV in Cloud Storage so staff can repeat
 the count.
 
-The Google File System (GFS) split large files into 64~MB chunks and usually
+The Google File System (GFS) was built to store very large files on many cheap servers that often failed. It split files into 64~MB chunks and usually
 stored three copies of each chunk on separate servers. A master kept track of
 each copy and told clients which servers to contact. If one server failed,
 clients could read directly from another~\cite{gfs}. Colossus, Google's
@@ -13,9 +13,10 @@ successor to GFS, distributes that metadata across many servers to handle more
 files~\cite{m3colossus}. Cloud Storage runs on Colossus
 (Table~\ref{tab:member3-systems}).
 
-MapReduce scheduled tasks across machines and reran any that failed, leaving
-programmers to define the calculation. In a survey count, each map task reads an
-input split and emits a pair such as (Poor, 1) for each valid response. The
+MapReduce made large batch jobs on such clusters simple to write: it scheduled
+tasks across machines and reran any that failed, so programmers defined only the
+calculation. In a survey count, each map task reads an
+input split (a logical range of records, not a GFS chunk) and emits a pair such as (Poor, 1) for each valid response. The
 shuffle groups the values by rating, and a reducer adds them
 up~\cite{mapreduce}. Spark also groups records by key and can keep intermediate
 results in memory~\cite{m3spark}.

@@ -3,7 +3,7 @@
 % bibliography; the pricing evidence is in evidence.tex.
 \section*{B-I. Comparison of cloud hosting approaches}\label{sec:b1}
 
-Company A has only three IT staff, so the amount of server administration matters. This comparison uses Amazon EC2 (IaaS) and Google Cloud Run (serverless/PaaS) in Singapore, a nearby region for Malaysian users. Both services support a custom survey application, but they place different responsibilities on the customer. Table~\ref{tab:b1-features} compares their features; each row cites the vendor documentation that supports it.
+Company A has only three IT staff, so the amount of server administration matters. This comparison uses Amazon EC2 (IaaS) and Google Cloud Run (serverless/PaaS) in Singapore, a nearby region for Malaysian users. Table~\ref{tab:b1-features} compares their features; each row cites the vendor documentation that supports it.
 
 \begin{table}[htbp]
 \centering
@@ -53,13 +53,13 @@ Total baseline estimate & 24.88 & 0.3651235 ($\sim$0.37) \\
 \raggedright\footnotesize Note: The exported calculator subtotals are primary evidence; the adjustments were calculated separately and are not part of those exports. On the assumed campaign day, Firestore receives about 30,500 writes, exceeding its 20,000 free daily writes by 10,500; at USD 0.1107 per 100,000 additional writes, the difference is about USD 0.012~\cite{b1firestorepricing}. The Google CSV uses 45,625 estimated operations because its monthly conversion differs slightly from the 30-day case assumption; its preset traffic shape also uses a one-hour spike, rather than the case's 10-minute event. Neither estimate includes internet egress, backups, additional recovery infrastructure, taxes or three-year retention growth. Free-tier eligibility and other activity in the same billing account can change actual charges~\cite{b1runpricing}. \emph{Scope of the Google estimate.} Included: Cloud Run service requests, CPU and memory; Firestore writes (average day plus the peak-day excess) and one later read per response, which covers the daily export. Not included: the daily Cloud Run job, Cloud Scheduler, Cloud Storage for dated CSVs and summaries (about 0.5~MB a day) and extra staff look-ups. The roughly 30,500 export reads on the day after the campaign were not priced separately. The AWS estimate likewise excludes equivalent batch services, so both sides use the same scope.
 \end{table}
 
-Cloud Run is recommended because its automatic scaling and managed infrastructure fit Company A's small IT team and brief traffic peaks. A low baseline estimate supports the choice, but the large price difference should not be treated as an equal-capacity benchmark: EC2 runs continuously with 2 vCPUs and 2 GiB RAM, while the Cloud Run example uses 1 vCPU and 512 MiB only as needed. EC2 offers more server control, but OS patching, scaling configuration and failure recovery would increase the workload of Company A's three-person IT team. Cloud Run may also have a cold-start delay. Neither estimate represents a tested, highly available production system.
+Cloud Run is recommended because its automatic scaling and managed infrastructure fit Company A's small IT team and brief traffic peaks. A low baseline estimate supports the choice, but the large price difference should not be treated as an equal-capacity benchmark: EC2 runs continuously with 2 vCPUs and 2 GiB RAM, while the Cloud Run example uses 1 vCPU and 512 MiB only as needed. EC2 offers more control but more server work for three staff. Cloud Run may also have a cold-start delay. AWS also has a Malaysia region~\cite{b1awsregions}, which would keep data in the country; we still prefer Cloud Run in Singapore because it removes server work, and the PDPA allows that transfer with documented grounds~\cite{transfer} (B-II).
 
-The proposed region, release/configuration information, general-availability status and date checked are recorded in Table~\ref{tab:b1-services}. These are planned services and pricing assumptions, not claims that Company A has already deployed or load-tested the application.
+Table~\ref{tab:b1-services} records the version or release, region, availability status and date checked for every service and framework in this report; no preview features are used.
 
 \begin{table}[htbp]
 \centering
-\caption{Proposed service records}\label{tab:b1-services}
+\caption{Service and framework records}\label{tab:b1-services}
 \small
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.6cm}}
 \toprule
@@ -70,6 +70,15 @@ Amazon EBS gp3, 20 GB & ap-southeast-1 & gp3 volume type; GA & 23 November 2026 
 Amazon DynamoDB Standard, On-Demand & ap-southeast-1 & Managed service (no customer-selected version); GA & 23 November 2026 \\
 Google Cloud Run service; request-based & asia-southeast1 & Managed service (no fixed customer-selected platform release); GA & 23 November 2026 \\
 Firestore (Standard pricing assumed) & asia-southeast1 & Standard edition; GA & 23 November 2026 \\
+Cloud Run jobs (daily job) & asia-southeast1 & Managed service; GA & 18 November 2026 \\
+Cloud Scheduler & asia-southeast1 & Managed service; GA & 18 November 2026 \\
+Cloud Storage, private buckets & asia-southeast1 & Managed service; GA & 18 November 2026 \\
+Cloud Logging and Cloud Monitoring & Project-wide & Managed services; GA & 23 November 2026 \\
+OpenStack (alternative only) & On-premises & 2025.2 Flamingo release & 18 November 2026 \\
+PythonAnywhere Beginner (verification) & US (pythonanywhere.com) & Free tier; Python 3.10 & 23 November 2026 \\
+Flask (prototype) & Local computer & 3.1.3 on Python 3.13 & 23 November 2026 \\
+Apache Spark / PySpark (C-II) & Local computer, \texttt{local[2]} & 3.5.7 on Python 3.12, Java 17 & 14 December 2026 \\
+Apache Hadoop HDFS (comparison only) & --- & 3.5.0 release & 14 December 2026 \\
 \bottomrule
 \end{tabularx}
 \end{table}
