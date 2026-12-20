@@ -23,8 +23,8 @@ results in memory~\cite{m3spark}.
 Bigtable let applications find a single record without scanning a large table.
 It sorted rows by key, grouped related columns into families and used timestamps
 to distinguish versions of each cell~\cite{bigtable}. Cloud Bigtable keeps this
-layout and handles upgrades for users~\cite{m3cloudbt}. In our Firestore design,
-the response ID doubles as the document ID~\cite{m3firestore}.
+layout and handles upgrades for users. In our Firestore design,
+the response ID doubles as the document ID.
 
 \par\smallskip
 \noindent\begin{minipage}{\linewidth}
@@ -42,7 +42,7 @@ GFS & HDFS 3.5.0~\cite{m3hdfs} & DataNodes store replicated blocks. &
 A standby NameNode can take over to shorten outages. \\
 MapReduce & Apache Spark~\cite{m3spark} & Tasks group data by key. &
 Spark plans work as a directed acyclic graph to reduce disk writes. \\
-Bigtable & Cloud Bigtable~\cite{m3cloudbt} & Row keys, column families and cell versions. &
+Bigtable & Cloud Bigtable & Row keys, column families and cell versions. &
 Google manages upgrades and can adjust capacity as demand changes. \\
 \bottomrule
 \end{tabularx}

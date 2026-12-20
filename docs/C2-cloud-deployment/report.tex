@@ -10,7 +10,7 @@ The Flask app uses Python 3.10 and WSGI. HTTP redirects to HTTPS with status 302
 On 18 December 2026, \texttt{daily\_job.py} was run manually with \texttt{--catch-up 7}. Results for 11--17 December contained no new submissions, and the dashboard showed Up to date. Native scheduling is unavailable on the free account.
 
 \subsection*{Proposed Cloud Run and Firestore deployment}
-The production design uses Firestore Standard in Singapore and private Cloud Storage. Each response is keyed by its response ID, with a submission timestamp. A Firestore adapter and least-privilege service accounts are required~\cite{firestore,firestoreiam,storage}. Cloud Scheduler will trigger a Cloud Run job at 00:15 Malaysia time to run the same \texttt{daily\_job.py}, export the previous day's records and publish counts, replacing manual XMDrive uploads~\cite{schedule}.
+The production design uses Firestore Standard in Singapore and private Cloud Storage. Each response is keyed by its response ID, with a submission timestamp. A Firestore adapter and least-privilege service accounts are required~\cite{firestore,storage}. Cloud Scheduler will trigger a Cloud Run job at 00:15 Malaysia time to run the same \texttt{daily\_job.py}, export the previous day's records and publish counts, replacing manual XMDrive uploads~\cite{schedule}.
 
 \subsection*{Peak handling}
 Following B-II, set a four-instance maximum and concurrency 20, and monitor latency, errors and database operations~\cite{scaling}. Peak throughput remains untested.
@@ -18,7 +18,7 @@ Following B-II, set a four-instance maximum and concurrency 20, and monitor late
 Table~\ref{tab:c2-deployment} compares demonstrated and proposed features. Appendix C (Figures~\ref{fig:c2-free}--\ref{fig:c2-daily}) provides deployment screenshots; the complete evidence index is E01--E17.
 
 \subsection*{Demonstrated versus design only}
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \small
 \caption{Demonstrated features and proposed production controls}

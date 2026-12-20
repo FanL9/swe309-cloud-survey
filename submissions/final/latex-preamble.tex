@@ -1,6 +1,6 @@
 \usepackage[T1]{fontenc}
 \usepackage{newtxtext,newtxmath}
-\usepackage[margin=22mm]{geometry}
+\usepackage[margin=25mm]{geometry}
 \usepackage{array,booktabs,calc,graphicx,longtable,tabularx,tikz}
 % float: [H] keeps appendix screenshots under their headings.
 \usepackage{float}
@@ -10,8 +10,19 @@
 \usepackage[hidelinks]{hyperref}
 \urlstyle{same}
 \setcounter{secnumdepth}{0}
-\setlength{\parindent}{1em}
-\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+% Readable spacing: looser lines, room around headings, tables and figures.
+\usepackage{setspace}
+\setstretch{1.2}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{20pt}{10pt}
+\titlespacing*{\subsection}{0pt}{14pt}{6pt}
+\renewcommand{\arraystretch}{1.25}
+\captionsetup{skip=6pt}
+\setlength{\textfloatsep}{16pt plus 2pt minus 2pt}
+\setlength{\floatsep}{14pt plus 2pt minus 2pt}
+\setlength{\intextsep}{14pt plus 2pt minus 2pt}
 \newif\ifcountonly
 % Pandoc uses this counter for uncaptioned tables with manual source labels.
 \newcounter{none}
