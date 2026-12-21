@@ -7,21 +7,21 @@
 The prototype is a Flask 3.1.3 web application~\cite{flask}, run locally
 with Python 3.13 and deployed on \mbox{PythonAnywhere} (C-I(b)).
 
-A respondent chooses Good, OK or Poor on the survey page. Before
-anything is stored, the server checks that the rating is exactly one of
-these three values, the same rule C-II applies, so a value such as
+A respondent selects Good,OK or Poor on the survey page.Before
+anything is stored,the server checks that the rating is exactly one of
+these three values,the same rule C-II applies,so a value such as
 ``Excellent'' is rejected with HTTP~400 (Fig.~\ref{fig:c1-valid}).
 
-A valid response is then written to a SQLite database
+A valid response is then written on a SQLite database
 file with a Malaysia-time timestamp and a unique ID for
-support-desk lookup. Because the data sits in a file, the three test
+support-desk lookup.Because the data sits in a file,the three test
 responses were still present after the server was stopped and restarted
 (Fig.~\ref{fig:c1-restart}).
 
 Each step is recorded with Python's \texttt{logging}
-module: every request with its status code, every
-accepted or rejected rating with the reason, and the number of stored
-responses at start-up. Comments and IP addresses are kept out of the log
+module:every request with its status code,every
+accepted or rejected rating with that reason,the number of stored
+responses at start-up.Comments and IP addresses are kept out of the log
 to limit personal data (Fig.~\ref{fig:c1-log}).
 
 The stored responses are exported as a CSV file in the format C-II reads

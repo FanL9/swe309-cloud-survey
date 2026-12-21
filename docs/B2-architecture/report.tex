@@ -1,23 +1,23 @@
 \section*{B-II Architecture and design justification}
 
-Figure~\ref{fig:architecture} places Google Cloud Run in Singapore. The service model is serverless PaaS and the deployment model is public cloud. This removes VM host-OS maintenance and scaling execution. Private infrastructure would add hardware and control-plane administration for three IT staff. Firestore references were checked on 2~December~2026.
+Figure~\ref{fig:architecture} places Google Cloud Run in Singapore. The service model is serverless PaaS and the deployment model is public cloud. This removes VM host-OS maintenance and scaling execution.Private infrastructure would add hardware and control-plane administration for three IT staff. Firestore references were checked on 2~December~2026.
 
 \begin{figure}[tbp]
 \centering
 \resizebox{\linewidth}{!}{\input{figures/architecture.tikz}}
-\caption{Proposed survey architecture in \texttt{asia-southeast1}. Solid arrows carry data; dashed arrows invoke jobs. Dashed enclosures mark trust or service-identity boundaries.}
+\caption{Proposed survey architecture in \texttt{asia-southeast1}. Solid arrows carry data; dashed arrows invoke jobs.Dashed enclosures mark trust or service-identity boundaries.}
 \label{fig:architecture}
 \end{figure}
 
-HTTPS submissions accept only Good, OK or Poor. Firestore Standard (Native mode) stores each response by ID, matching B-I~\cite{firestore}. The app uses its service account to access Firestore~\cite{firestoreiam}. Staff SSO and server-side roles protect lookup and reporting.
+HTTPS submissions accept only Good,OK or Poor.Firestore Standard (Native mode) stores each response by ID,matching B-I~\cite{firestore}.The app uses its service account to access our Firestore~\cite{firestoreiam}.Staff SSO and server-side roles can protect lookup and reporting.
 
-At 00:15 Malaysia time, Cloud Scheduler invokes a Cloud Run job using OAuth~\cite{schedule}. It queries Firestore for the previous Malaysia calendar day, writes a dated CSV to private Cloud Storage and runs PySpark~3.5.7 to validate, deduplicate and count ratings~\cite{storage,spark}. Firestore, export files and Spark fill the serving, storage and processing roles illustrated by Bigtable, GFS and MapReduce~\cite{bigtable,gfs,mapreduce}. Staff read summaries through the application. Cloud Storage replaces manual XMDrive sharing.
+At 00:15 Malaysia time,Cloud Scheduler calls a Cloud Run job using OAuth~\cite{schedule}.It queries Firestore for the previous Malaysia calendar day,and writes a dated CSV to private Cloud Storage and runs PySpark~3.5.7 to validate,deduplicate and count ratings~\cite{storage,spark}. Firestore, export files and Spark fill the serving, storage and processing roles illustrated by Bigtable, GFS and MapReduce~\cite{bigtable,gfs,mapreduce}. Staff read summaries through the application. Cloud Storage replaces manual XMDrive sharing.
 
-Stateless instances scale out during the campaign and can scale to zero when idle~\cite{scaling}. At an assumed 0.5~s per request, 50~requests/s imply 25 concurrent requests. Four instances at concurrency~20 offer 80 theoretical slots. Monitor latency, errors, instance count and Firestore operations. B-I's baseline warrants a check for report and export reads. Budget alerts and instance settings are not hard spending caps~\cite{scaling,budgets}.
+Stateless instances scale out during the campaign and can scale to zero when idle~\cite{scaling}.At an assumed 0.5~s per request,50~requests/s imply 25 concurrent requests.Four instances at concurrency~20 can offer 80 theoretical slots.Monitor latency,errors,instance count and Firestore operations.B-I's baseline warrants a check for report to export reads.Budget alerts and instance settings are not hard spending caps~\cite{scaling,budgets}.
 
-Firestore retains committed documents if an app instance fails. Reuse the same response ID when retrying a submission. Regional replication helps protect against zonal failures. Scheduled backups address accidental deletion and stay in the source location~\cite{firestorebackup}.
+Firestore retains committed documents if an app instance fails.Reuse the same response ID when retrying a submission.Regional replication helps protect against zonal failures,Scheduled backups may address accidental deletion,then stay in the source location~\cite{firestorebackup}.
 
-Use separate service identities, least privilege, encryption at rest, consent/notices, log redaction and correction access. Delete records and retained copies after the case's three-year period. Singapore processing requires documented PDPA transfer grounds~\cite{pdpa,transfer}.
+Use separate service identities,least privilege,encryption at rest,consent/notices,log redaction and correction access.Delete records and retained copies after the case's three-year period.Singapore processing requires documented PDPA transfer grounds~\cite{pdpa,transfer}.
 
-An OpenStack~2025.2 private cloud could use Nova VMs, Neutron networks, Cinder database volumes, Swift exports and Keystone identities~\cite{openstack}. Company A would then own hardware, patching, capacity, database failover and backups. Exclusivity does not justify that operating burden unless it becomes a firm requirement.
+An OpenStack~2025.2 private cloud could use Nova VMs,Neutron networks,Cinder database volumes,Swift exports and Keystone identities~\cite{openstack}. Company A would then own hardware, patching, capacity, database failover and backups. Exclusivity does not justify that operating burden unless it becomes a firm requirement.
 
