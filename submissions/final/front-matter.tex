@@ -6,6 +6,10 @@
 \newcommand{\sidLi}{}\newcommand{\sidFan}{}\newcommand{\sidWang}{}
 \newcommand{\sidCheng}{}\newcommand{\sidZhu}{}
 \IfFileExists{student-ids.tex}{\input{student-ids.tex}}{}
+% The group's XMUM cover page (with the Own Work Declaration) comes first.
+% It holds student IDs, so cover.pdf stays local (git-ignored); without it
+% the plain title page below is used.
+\IfFileExists{cover.pdf}{\includepdf[pages=-]{cover.pdf}}{%
 \begin{titlepage}
 \centering
 \vspace*{18mm}
@@ -37,7 +41,7 @@ Zhu Changxu & \sidZhu & C-I(b), Part C reflection \\
 {\large Submitted 23 December 2026\par}
 \vspace{2mm}
 Body text: about 2,640 words (excluding cover, contribution record, tables, figures, captions, references and appendices)\par
-\end{titlepage}
+\end{titlepage}}
 
 \pagenumbering{roman}
 \begin{landscape}
