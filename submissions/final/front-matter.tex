@@ -9,7 +9,7 @@
 % The group's XMUM cover page (with the Own Work Declaration) comes first.
 % It holds student IDs, so cover.pdf stays local (git-ignored); without it
 % the plain title page below is used.
-\IfFileExists{cover.pdf}{\includepdf[pages=-]{cover.pdf}}{%
+\IfFileExists{cover.pdf}{\includepdf[pages=1]{cover.pdf}}{%
 \begin{titlepage}
 \centering
 \vspace*{18mm}
@@ -70,4 +70,6 @@ No. & Student name & Student ID & Work completed and evidence & Prog. Report & T
 \noindent By signing above, each member confirms that this record is accurate and agrees with the percentages. Overall share $= 0.10\times$ Progress $+ 0.50\times$ Technical $+ 0.25\times$ Practical $+ 0.15\times$ Report \& Presentation.
 \endgroup
 \clearpage
+% The Own Work Declaration (page 2 of the cover file) follows the record.
+\IfFileExists{cover.pdf}{\includepdf[pages=2]{cover.pdf}}{}
 \pagenumbering{arabic}
