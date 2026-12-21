@@ -44,7 +44,6 @@ Body text: about 2,640 words (excluding cover, contribution record, tables, figu
 \end{titlepage}}
 
 \pagenumbering{roman}
-\begin{landscape}
 \section*{Group Contribution Record}
 \noindent Group name: Group 12 \qquad Number of members: 5\par
 \noindent The members agreed equal shares of 20\% in every component, as in the progress report; each member confirms this by signing.
@@ -52,9 +51,10 @@ Body text: about 2,640 words (excluding cover, contribution record, tables, figu
 \setstretch{1}
 \footnotesize
 \renewcommand{\arraystretch}{1.35}
-\begin{tabularx}{\linewidth}{@{}p{5mm}p{23mm}p{20mm}X*{5}{>{\centering\arraybackslash}p{13mm}}p{26mm}@{}}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\linewidth}{@{}p{4mm}p{15mm}p{18mm}>{\raggedright\arraybackslash}X*{5}{>{\centering\arraybackslash}p{9mm}}p{17mm}@{}}
 \toprule
-No. & Student name & Student ID & Work completed and evidence & Progress Report & Technical Report & Practical & Report \& Pres. & Overall share & Signature and date \\
+No. & Student name & Student ID & Work completed and evidence & Prog. Report & Tech. Report & Prac\-tical & Report \& Pres. & Over\-all share & Signature and date \\
 \midrule
 1 & Li Jingqi & \sidLi & A-I; B-I comparison and cost estimate (Tables~\ref{tab:b1-features}--\ref{tab:b1-services}, Appendix A). Evidence: \texttt{docs/A1-cloud-concepts}, \texttt{docs/B1-platform-comparison}. & 20\% & 20\% & 20\% & 20\% & 20\% & \\
 2 & Fan Li & \sidFan & A-II; B-II architecture and Fig.~\ref{fig:architecture}; automated daily job; code review of the C-I prototype and C-II job; report integration and references; progress report; slide template. Evidence: \texttt{submissions/final/member2}, \texttt{app/backend/daily.py}. & 20\% & 20\% & 20\% & 20\% & 20\% & \\
@@ -67,6 +67,5 @@ No. & Student name & Student ID & Work completed and evidence & Progress Report 
 \end{tabularx}
 \par\smallskip
 \noindent By signing above, each member confirms that this record is accurate and agrees with the percentages. Overall share $= 0.10\times$ Progress $+ 0.50\times$ Technical $+ 0.25\times$ Practical $+ 0.15\times$ Report \& Presentation.
-\end{landscape}
 \clearpage
 \pagenumbering{arabic}
