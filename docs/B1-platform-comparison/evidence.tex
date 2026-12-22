@@ -28,3 +28,13 @@ Firestore --- storage, Singapore (GiB) & 0.05 & 0.0000 \\
 \bottomrule
 \end{tabularx}
 \end{table}
+
+\subsection*{Notes to Table~\ref{tab:b1-cost}}
+
+\textbf{Adjustments.} The exported calculator subtotals are primary evidence; the adjustments were calculated separately and are not part of those exports. On the assumed campaign day, Firestore receives about 30,500 writes, exceeding its 20,000 free daily writes by 10,500; at USD 0.1107 per 100,000 additional writes, the difference is about USD 0.012~\cite{b1firestorepricing}.
+
+\textbf{Differences from the case.} The Google CSV uses 45,625 estimated operations because its monthly conversion differs slightly from the 30-day case assumption; its preset traffic shape also uses a one-hour spike, rather than the case's 10-minute event.
+
+\textbf{Exclusions on both sides.} Neither estimate includes internet egress, backups, additional recovery infrastructure, taxes or three-year retention growth. Free-tier eligibility and other activity in the same billing account can change actual charges~\cite{b1runpricing}.
+
+\textbf{Scope of the Google estimate.} Included: Cloud Run service requests, CPU and memory; Firestore writes (average day plus the peak-day excess) and one later read per response, which covers the daily export. Not included: the daily Cloud Run job, Cloud Scheduler, Cloud Storage for dated CSVs and summaries (about 0.5~MB a day) and extra staff look-ups. The roughly 30,500 export reads on the day after the campaign were not priced separately. The AWS estimate likewise excludes equivalent batch services, so both sides use the same scope.
