@@ -14,7 +14,7 @@ Run on Windows with Python~3.13 from a clean, empty database (23~November 2026; 
 \item Logs: open \texttt{app/logs/app.log} (Fig.~\ref{fig:c1-log}; full copy in \texttt{evidence/C1/app-log.txt}).
 \item Export: \texttt{python export\_csv.py -{}-out} followed by the output path, e.g.\ \path{../data/exports/c1-responses-20261123.csv}, or download \texttt{/staff/export.csv}.
 \item XMDrive: upload the CSV to the personal space at \texttt{box.xmu.edu.my} and compare the size, 178~B (Fig.~\ref{fig:c1-xmdrive}).
-\item Daily job and tests: \texttt{python daily\_job.py} (Figs.~\ref{fig:c1-daily} and~\ref{fig:c1-status}); \texttt{python -m pytest} passes 85 tests (\texttt{evidence/C1/pytest-output.txt}).
+\item Daily job and tests: \texttt{python daily\_job.py} (Figs.~\ref{fig:c1-daily} and~\ref{fig:c1-status}); \texttt{python -m pytest ../tests/app} passes 85 tests (\texttt{evidence/C1/pytest-output.txt}).
 \end{enumerate}
 
 \begin{figure}[htbp]

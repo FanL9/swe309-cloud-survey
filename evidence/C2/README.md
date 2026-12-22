@@ -15,7 +15,7 @@
 | E06 | c2-e06-staff-redirect.png | screenshot | Unauthenticated /staff/ redirects to the login page |
 | E07 | c2-e07-https-cookie.txt | command output | HTTP redirects to HTTPS; session cookie is Secure, HttpOnly, SameSite=Lax |
 | E08 | c2-e08-app-log.txt | log excerpt | Request/audit logging: method, path, status, duration, staff actions; no comments or IPs |
-| E09 | c2-e09-quota.png | screenshot | CPU seconds used today against the 100 s/day free quota |
+| E09 | c2-e09-quota.png | screenshot | Site traffic (hits this month, today and this hour) on the free account |
 | E10 | c2-e10-secret-check.txt | command output | No scrypt hash in the repository; only .env.example exists |
 | E11 | c2-e11-csrf.txt | command output | Login POST without a valid CSRF token returns HTTP 400 |
 | E12 | c2-e12-peak-design.md | design note | Peak arithmetic derived from B2 assumptions; design only, not measured |

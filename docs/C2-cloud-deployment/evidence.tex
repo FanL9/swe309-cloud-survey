@@ -8,7 +8,7 @@ Full steps: \texttt{deploy/alternative/pythonanywhere/README.md}. Account names 
 \item On the Web tab choose manual configuration, point the WSGI file at \texttt{app/wsgi.py} using \texttt{wsgi.example}, and set the secret key and staff password hash (\texttt{python hash\_password.py}) there only (E10).
 \item Enable Force HTTPS and press Reload; plain HTTP now returns 302 to HTTPS (E02, E07, Fig.~\ref{fig:c2-https}).
 \item Submit valid ratings and one invalid rating, which returns 400 (E03, E04); reload the web app and recount the SQLite rows (E05).
-\item Open \texttt{/staff/} signed out (redirect, E06, Fig.~\ref{fig:c2-access}); post the login form without a CSRF token (400, E11); read the log (E08) and CPU quota (E09).
+\item Open \texttt{/staff/} signed out (redirect, E06, Fig.~\ref{fig:c2-access}); post the login form without a CSRF token (400, E11); read the log (E08) and site traffic (E09).
 \item Daily job: in the Bash console run \texttt{python daily\_job.py -{}-catch-up 7} (E14), then open the report (E15, Fig.~\ref{fig:c2-daily}) and dashboard (E16). Scheduled tasks need a paid account (E17), so this run was manual.
 \end{enumerate}
 
@@ -29,7 +29,7 @@ E05 & \texttt{c2-e05-persist.txt} & Same row count before and after reload \\
 E06 & \texttt{c2-e06-staff-redirect.png} & Signed-out staff access redirected \\
 E07 & \texttt{c2-e07-https-cookie.txt} & HTTP to HTTPS redirect; Secure, HttpOnly cookie \\
 E08 & \texttt{c2-e08-app-log.txt} & Request and audit log; no comments or IPs \\
-E09 & \texttt{c2-e09-quota.png} & CPU use against the 100~s daily quota \\
+E09 & \texttt{c2-e09-quota.png} & Site traffic on the free account \\
 E10 & \texttt{c2-e10-secret-check.txt} & No password hash in the repository \\
 E11 & \texttt{c2-e11-csrf.txt} & Login without CSRF token returns 400 \\
 E12 & \texttt{c2-e12-peak-design.md} & Peak arithmetic (design only) \\
